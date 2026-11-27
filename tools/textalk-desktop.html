@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TexTalk Desktop — Offline AI Text-to-Speech & Voice Cloning Studio</title>
-  <meta name="description" content="Download TexTalk Desktop v1.0.0 — an offline, NVIDIA CUDA GPU-accelerated AI Text-to-Speech and Voice Cloning desktop studio powered by VoxCPM2." />
-  <meta name="theme-color" content="#070a13" />
-  <meta property="og:title" content="TexTalk Desktop — Offline AI Voice Synthesis Studio" />
+  <title>TexTalk Desktop — 3D Parallax AI Voice Studio by Pheak Pheasa</title>
+  <meta name="description" content="Download TexTalk Desktop v1.0.0 by Pheak Pheasa — an offline, NVIDIA CUDA GPU-accelerated AI Text-to-Speech and Voice Cloning desktop studio powered by VoxCPM2." />
+  <meta name="theme-color" content="#060913" />
+  <meta property="og:title" content="TexTalk Desktop — Offline AI Voice Synthesis Studio by Pheak Pheasa" />
   <meta property="og:description" content="Studio-grade 24kHz AI Text-to-Speech, zero-shot voice cloning, and batch synthesis running 100% offline on your NVIDIA GPU." />
   <meta property="og:type" content="website" />
 
-  <!-- Fonts: Inter + JetBrains Mono + Noto Sans Khmer -->
+  <!-- Fonts: Inter + Space Grotesk + JetBrains Mono + Noto Sans Khmer -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -23,9 +23,9 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#070a13',
-            surface: '#0f1626',
-            surfaceLight: '#172036',
+            obsidian: '#060913',
+            surface: '#0e1424',
+            surfaceLight: '#161f36',
             line: '#1e293b',
             brand: {
               400: '#818cf8',
@@ -38,33 +38,37 @@
               500: '#a855f7',
               600: '#9333ea',
             },
+            crimson: {
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#be123c',
+            },
           },
           fontFamily: {
             sans: ['Inter', 'Noto Sans Khmer', 'Segoe UI', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'Noto Sans Khmer', 'sans-serif'],
             mono: ['JetBrains Mono', 'Consolas', 'monospace'],
           },
           boxShadow: {
-            glow: '0 0 45px -10px rgba(99, 102, 241, 0.55)',
+            glow: '0 0 50px -10px rgba(99, 102, 241, 0.55)',
+            glowCrimson: '0 0 55px -12px rgba(244, 63, 94, 0.45)',
             glowPurple: '0 0 50px -12px rgba(168, 85, 247, 0.5)',
-            card: '0 24px 60px -22px rgba(0, 0, 0, 0.85)',
+            card: '0 28px 70px -22px rgba(0, 0, 0, 0.88)',
           },
           animation: {
-            'float-slow': 'floatSlow 6s ease-in-out infinite',
-            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-            'beam': 'beamSlide 5s linear infinite',
+            'spin-slow': 'spin 28s linear infinite',
+            'spin-reverse': 'spinReverse 22s linear infinite',
+            'float-gentle': 'floatGentle 5.5s ease-in-out infinite',
+            'float-delayed': 'floatGentle 6.5s ease-in-out 1.4s infinite',
           },
           keyframes: {
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-10px)' },
+            spinReverse: {
+              '0%': { transform: 'rotate(360deg)' },
+              '100%': { transform: 'rotate(0deg)' },
             },
-            pulseGlow: {
-              '0%, 100%': { opacity: '0.65' },
-              '50%': { opacity: '1' },
-            },
-            beamSlide: {
-              '0%': { backgroundPosition: '0% 50%' },
-              '100%': { backgroundPosition: '200% 50%' },
+            floatGentle: {
+              '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
+              '50%': { transform: 'translate3d(0, -10px, 0)' },
             },
           },
         },
@@ -85,7 +89,7 @@
     }
 
     body {
-      background-color: #070a13;
+      background-color: #060913;
       color: #f8fafc;
       overflow-x: hidden;
       font-family: 'Inter', 'Noto Sans Khmer', 'Segoe UI', sans-serif;
@@ -95,32 +99,32 @@
       font-family: 'Noto Sans Khmer', 'Inter', 'Segoe UI', sans-serif;
     }
 
-    /* Subtle architectural dot + grid overlay */
+    /* Architectural depth grid */
     .bg-grid-pattern {
       background-image:
         linear-gradient(to right, rgba(99, 102, 241, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(99, 102, 241, 0.055) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
+        linear-gradient(to bottom, rgba(244, 63, 94, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 88% 72% at 50% 28%, #000 50%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 88% 72% at 50% 28%, #000 50%, transparent 100%);
     }
 
     /* Glassmorphism panels */
     .glass-panel {
-      background: linear-gradient(180deg, rgba(15, 22, 38, 0.78) 0%, rgba(11, 16, 29, 0.72) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(165deg, rgba(16, 23, 42, 0.8) 0%, rgba(10, 14, 28, 0.72) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .glass-nav {
-      background: rgba(7, 10, 19, 0.82);
+      background: rgba(6, 9, 19, 0.84);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-bottom: 1px solid rgba(99, 102, 241, 0.18);
     }
 
-    /* Mouse-following radial spotlight card */
+    /* Mouse-following spotlight card */
     .spotlight-card {
       position: relative;
       overflow: hidden;
@@ -134,7 +138,7 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.35s ease;
-      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(99, 102, 241, 0.16), transparent 60%);
+      background: radial-gradient(440px circle at var(--mx) var(--my), rgba(244, 63, 94, 0.14), rgba(99, 102, 241, 0.12) 38%, transparent 65%);
       z-index: 0;
     }
     .spotlight-card:hover::before {
@@ -145,45 +149,95 @@
       z-index: 1;
     }
 
-    /* Gradient text */
+    /* Editorial gradient typography harmonized with developer portrait */
     .text-gradient {
-      background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 40%, #c084fc 80%, #34d399 100%);
-      background-size: 200% auto;
+      background: linear-gradient(125deg, #ffffff 0%, #e0e7ff 32%, #f472b6 68%, #fb7185 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    /* Primary button glow + sweep */
+    .text-gradient-cool {
+      background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 42%, #c084fc 80%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Giant kinetic watermark typography */
+    .watermark-stroke {
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.12);
+      color: transparent;
+      user-select: none;
+    }
+
+    /* Primary button shimmer */
     .btn-primary-glow {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 45%, #9333ea 100%);
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 48%, #e11d48 100%);
       background-size: 200% 200%;
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-position 0.45s ease;
     }
     .btn-primary-glow:hover {
       background-position: 100% 50%;
       transform: translateY(-2px);
-      box-shadow: 0 14px 38px -8px rgba(99, 102, 241, 0.75);
+      box-shadow: 0 16px 40px -10px rgba(225, 29, 72, 0.55), 0 10px 30px -10px rgba(99, 102, 241, 0.65);
     }
 
-    /* Animated gradient border frame */
+    /* Gradient border wrap */
     .gradient-border-wrap {
       position: relative;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.5), rgba(168, 85, 247, 0.35), rgba(16, 185, 129, 0.35));
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.55), rgba(168, 85, 247, 0.4), rgba(244, 63, 94, 0.45));
       padding: 1px;
       border-radius: 1.75rem;
     }
 
-    /* 3D Canvas wrapper */
-    #hero-3d-canvas {
-      cursor: grab;
-      touch-action: pan-y;
+    /* 3D Parallax Cutout Stages */
+    .parallax-scene-3d {
+      perspective: 1400px;
     }
-    #hero-3d-canvas:active {
-      cursor: grabbing;
+    .parallax-rig-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .layer-back {
+      transform: translateZ(-55px);
+    }
+    .layer-mid {
+      transform: translateZ(26px);
+    }
+    .layer-front {
+      transform: translateZ(68px);
+    }
+    .layer-top {
+      transform: translateZ(92px);
     }
 
-    /* 3D perspective studio card */
+    /* Studio rim-light & seamless bottom blend for developer cutout */
+    .portrait-cutout {
+      filter:
+        drop-shadow(0 28px 38px rgba(0, 0, 0, 0.78))
+        drop-shadow(0 0 28px rgba(244, 63, 94, 0.28))
+        drop-shadow(0 0 42px rgba(99, 102, 241, 0.25));
+      mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, transparent 100%);
+    }
+
+    .portrait-cutout-dev {
+      filter:
+        drop-shadow(0 30px 42px rgba(0, 0, 0, 0.85))
+        drop-shadow(-10px 0 30px rgba(99, 102, 241, 0.35))
+        drop-shadow(12px 0 34px rgba(244, 63, 94, 0.32));
+      mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+    }
+
+    /* Scroll-driven parallax elements */
+    [data-parallax-y],
+    [data-parallax-x] {
+      will-change: transform;
+    }
+
+    /* 3D Studio Mockup */
     .studio-3d-stage {
       perspective: 1400px;
     }
@@ -195,18 +249,18 @@
         0 0 70px -20px rgba(99, 102, 241, 0.35);
     }
 
-    /* Active navbar pill indicator */
+    /* Active navbar pill */
     .nav-link.active {
       color: #ffffff;
-      background: rgba(99, 102, 241, 0.2);
-      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.35);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(244, 63, 94, 0.18));
+      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.38);
     }
 
-    /* Animated audio equalizer bars */
+    /* Equalizer bars */
     .eq-bar {
       width: 4px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #c084fc 0%, #6366f1 100%);
+      background: linear-gradient(180deg, #fb7185 0%, #a855f7 50%, #6366f1 100%);
       transition: height 0.12s ease;
     }
     .eq-playing .eq-bar {
@@ -217,28 +271,25 @@
       100% { transform: scaleY(1); }
     }
 
-    /* Install step card active style */
+    /* Install step active style */
     .install-step-btn {
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .install-step-btn.active {
-      background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(147, 51, 234, 0.14));
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.24), rgba(225, 29, 72, 0.14));
       border-color: rgba(129, 140, 248, 0.55);
       box-shadow: 0 10px 30px -12px rgba(99, 102, 241, 0.55);
     }
     .install-step-btn.active .step-num-badge {
-      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      background: linear-gradient(135deg, #4f46e5, #e11d48);
       color: #ffffff;
       border-color: transparent;
     }
-
     .install-thumb-btn.active {
       border-color: #818cf8;
-      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.45);
       opacity: 1;
     }
-
-    /* Screenshot smooth transition */
     #install-preview-img {
       transition: opacity 0.22s ease, transform 0.28s ease;
     }
@@ -247,53 +298,65 @@
       transform: scale(0.985);
     }
 
-    /* Scroll reveal animation */
+    /* Scroll reveal */
     .reveal-on-scroll {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(28px);
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal-on-scroll.revealed {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Custom scrollbar */
+    /* Scrollbar */
     ::-webkit-scrollbar {
       width: 9px;
       height: 9px;
     }
     ::-webkit-scrollbar-track {
-      background: #070a13;
+      background: #060913;
     }
     ::-webkit-scrollbar-thumb {
       background: #1e293b;
       border-radius: 999px;
-      border: 2px solid #070a13;
+      border: 2px solid #060913;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #4f46e5;
+      background: #6366f1;
     }
 
-    /* FAQ chevron rotation */
+    /* FAQ chevron */
     .faq-item.open .faq-chevron {
       transform: rotate(180deg);
-      color: #818cf8;
+      color: #fb7185;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spin-slow,
+      .animate-spin-reverse,
+      .animate-float-gentle,
+      .animate-float-delayed {
+        animation: none !important;
+      }
     }
   </style>
 </head>
-<body class="bg-obsidian text-gray-50 antialiased selection:bg-indigo-500/40 selection:text-white">
+<body class="bg-obsidian text-gray-50 antialiased selection:bg-rose-500/40 selection:text-white">
 
   <!-- Top Reading Scroll Progress Bar -->
   <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
-    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 transition-[width] duration-75"></div>
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 transition-[width] duration-75"></div>
   </div>
 
-  <!-- Ambient background radial glows -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-20" aria-hidden="true">
-    <div class="absolute -top-44 -left-36 w-[600px] h-[600px] rounded-full bg-indigo-600/20 blur-[150px]"></div>
-    <div class="absolute top-1/3 -right-44 w-[540px] h-[540px] rounded-full bg-purple-600/15 blur-[150px]"></div>
-    <div class="absolute bottom-0 left-1/3 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[160px]"></div>
+  <!-- Global Fixed 3D WebGL Parallax Space + Acoustic Wave Canvas -->
+  <canvas id="bg-3d-canvas" class="fixed inset-0 w-full h-full -z-20 pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Ambient Studio Radial Glows + Depth Grid -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+    <div class="absolute -top-48 -left-40 w-[640px] h-[640px] rounded-full bg-indigo-600/20 blur-[155px]" data-parallax-y="-0.12"></div>
+    <div class="absolute top-1/4 -right-36 w-[580px] h-[580px] rounded-full bg-rose-600/18 blur-[155px]" data-parallax-y="0.14"></div>
+    <div class="absolute bottom-0 left-1/3 w-[520px] h-[520px] rounded-full bg-purple-600/14 blur-[160px]" data-parallax-y="-0.1"></div>
     <div class="absolute inset-0 bg-grid-pattern opacity-70"></div>
   </div>
 
@@ -303,50 +366,46 @@
   <header id="top-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20 gap-3">
-        <!-- Brand Logo + Back to Tools Hub -->
+        <!-- Back to Tools + Brand -->
         <div class="flex items-center gap-2.5 sm:gap-3">
           <a href="../index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 hover:text-white transition group" title="Back to Developer Tools">
-            <svg class="w-3.5 h-3.5 text-indigo-400 group-hover:-translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <svg class="w-3.5 h-3.5 text-rose-400 group-hover:-translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
             <span class="hidden sm:inline" data-i18n="nav_back">All Tools</span>
           </a>
 
           <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
 
           <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
-            <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-600 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
+            <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-600 to-rose-600 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
               <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 12h2" />
-                <path d="M6 8v8" />
-                <path d="M10 4v16" />
-                <path d="M14 7v10" />
-                <path d="M18 9v6" />
-                <path d="M22 12h-2" />
+                <path d="M2 12h2" /><path d="M6 8v8" /><path d="M10 4v16" /><path d="M14 7v10" /><path d="M18 9v6" /><path d="M22 12h-2" />
               </svg>
               <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-obsidian"></span>
             </div>
             <div class="leading-tight">
               <div class="flex items-center gap-1.5">
-                <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">TexTalk</span>
-                <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">v1.0.0</span>
+                <span class="text-base sm:text-lg font-extrabold tracking-tight text-white font-display">TexTalk</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">v1.0.0</span>
               </div>
-              <p class="text-[11px] text-gray-400 hidden lg:block" data-i18n="nav_sub">Desktop AI Voice Studio</p>
+              <p class="text-[11px] text-gray-400 hidden lg:block" data-i18n="nav_sub">by Pheak Pheasa</p>
             </div>
           </a>
         </div>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-1 bg-surface/70 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-md">
-          <a href="#preview" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_preview">Studio Preview</a>
-          <a href="#features" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_features">Features</a>
-          <a href="#download" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_download">Download</a>
-          <a href="#setup" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_setup">Install Guide</a>
-          <a href="#faq" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_faq">FAQ</a>
+        <nav class="hidden lg:flex items-center gap-1 bg-surface/75 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-md">
+          <a href="#preview" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_preview">Studio</a>
+          <a href="#features" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_features">Features</a>
+          <a href="#download" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_download">Download</a>
+          <a href="#setup" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_setup">Install</a>
+          <a href="#developer" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_developer">Developer</a>
+          <a href="#faq" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_faq">FAQ</a>
         </nav>
 
-        <!-- Actions: Language Switcher + Download CTA -->
+        <!-- Actions -->
         <div class="flex items-center gap-2">
           <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface/85 hover:bg-surfaceLight border border-white/10 text-xs font-semibold text-gray-200 transition cursor-pointer" title="Switch Language (English / Khmer)">
-            <svg class="w-3.5 h-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg class="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="lang-label">EN / ខ្មែរ</span>
           </button>
 
@@ -355,8 +414,7 @@
             <span data-i18n="nav_cta">Download</span>
           </a>
 
-          <!-- Mobile menu button -->
-          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl bg-surface/80 border border-white/10 text-gray-300 hover:text-white cursor-pointer" aria-label="Toggle Menu">
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-surface/80 border border-white/10 text-gray-300 hover:text-white cursor-pointer" aria-label="Toggle Menu">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
@@ -364,12 +422,13 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
-      <a href="../index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-indigo-300 hover:bg-white/5" data-i18n="nav_back">All Tools</a>
-      <a href="#preview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_preview">Studio Preview</a>
+    <div id="mobile-menu" class="hidden lg:hidden glass-nav border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+      <a href="../index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-rose-300 hover:bg-white/5" data-i18n="nav_back">All Tools</a>
+      <a href="#preview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_preview">Studio</a>
       <a href="#features" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_features">Features</a>
       <a href="#download" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_download">Download</a>
-      <a href="#setup" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_setup">Install Guide</a>
+      <a href="#setup" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_setup">Install</a>
+      <a href="#developer" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_developer">Developer</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_faq">FAQ</a>
       <a href="#download" class="mobile-nav-link mt-2 flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl btn-primary-glow text-sm font-semibold text-white">
         <span data-i18n="hero_download_btn">Download for Windows</span>
@@ -378,23 +437,27 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- HERO SECTION WITH FULL INTERACTIVE THREE.JS 3D ACOUSTIC CORE          -->
+  <!-- 3D PARALLAX HERO SECTION WITH DEVELOPER CUTOUT + ACOUSTIC CORE        -->
   <!-- ===================================================================== -->
-  <section id="hero" class="relative min-h-screen pt-24 pb-16 lg:pt-28 lg:pb-24 flex items-center overflow-hidden">
-    <!-- Full-bleed Interactive 3D WebGL Background Canvas -->
-    <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full z-0" aria-label="Interactive 3D Acoustic Neural Core"></canvas>
+  <section id="hero" class="relative min-h-screen pt-24 pb-16 lg:pt-28 lg:pb-20 flex items-center overflow-hidden">
 
-    <!-- Gradient vignette for clean readability -->
-    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-transparent to-obsidian pointer-events-none z-0"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/50 to-transparent pointer-events-none z-0"></div>
+    <!-- Kinetic Giant Parallax Watermark Typography behind Hero -->
+    <div class="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden z-0 opacity-75" aria-hidden="true">
+      <div class="whitespace-nowrap font-display font-black text-[18vw] lg:text-[13rem] leading-none tracking-tighter watermark-stroke text-center" data-parallax-x="-0.16">
+        TEXTALK STUDIO
+      </div>
+      <div class="whitespace-nowrap font-display font-black text-[13vw] lg:text-[9.5rem] leading-none tracking-tight text-white/[0.025] text-center -mt-4" data-parallax-x="0.14">
+        PHEAK PHEASA • AI VOICE
+      </div>
+    </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
 
-        <!-- Hero Copy -->
-        <div class="lg:col-span-7 space-y-7">
-          <!-- Live Release Pill Badge -->
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-indigo-500/35 text-xs font-medium text-indigo-200 shadow-glow">
+        <!-- Left Column: Hero Copy (Scrolls slightly slower for parallax depth) -->
+        <div class="lg:col-span-6 xl:col-span-7 space-y-6" data-parallax-y="-0.06">
+          <!-- Release Pill -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-rose-500/35 text-xs font-medium text-indigo-100 shadow-glow">
             <span class="relative flex h-2 w-2">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -403,14 +466,14 @@
           </div>
 
           <!-- Headline -->
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.07]">
+          <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.06] font-display">
             <span class="block text-white" data-i18n="hero_title_1">Studio-Grade AI Voice</span>
             <span class="block text-gradient mt-1.5" data-i18n="hero_title_2">100% Offline on Your GPU.</span>
           </h1>
 
           <!-- Subtitle -->
           <p class="text-base sm:text-lg text-gray-300/95 max-w-2xl leading-relaxed" data-i18n="hero_desc">
-            Transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice, direct speaking tone in plain language, and batch-render long scripts locally on your NVIDIA CUDA GPU.
+            Engineered by Software Developer Pheak Pheasa — transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice and batch-render locally on your NVIDIA CUDA GPU.
           </p>
 
           <!-- Primary CTA Buttons -->
@@ -426,18 +489,18 @@
             </button>
 
             <a href="#preview" class="inline-flex items-center gap-2.5 px-5 py-4 rounded-2xl glass-panel hover:bg-surfaceLight/90 border border-white/15 text-sm sm:text-base font-semibold text-gray-100 transition">
-              <svg class="w-5 h-5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg class="w-5 h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               <span data-i18n="hero_try_preview">Try Interactive Studio</span>
             </a>
 
-            <a href="#setup" class="inline-flex items-center gap-2 px-4 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-gray-200 hover:text-white transition">
-              <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h5M8 16h6"/></svg>
-              <span data-i18n="hero_install_guide">Install Guide</span>
+            <a href="#developer" class="inline-flex items-center gap-2 px-4 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-gray-200 hover:text-white transition">
+              <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span data-i18n="hero_meet_dev">Meet Developer</span>
             </a>
           </div>
 
           <!-- Key Spec Chips -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 max-w-2xl">
             <div class="glass-panel rounded-2xl px-4 py-3 border border-white/10">
               <div class="text-[11px] uppercase tracking-wider text-gray-400" data-i18n="stat_engine">AI Engine</div>
               <div class="text-sm font-extrabold text-white mt-0.5">VoxCPM2</div>
@@ -452,37 +515,88 @@
             </div>
             <div class="glass-panel rounded-2xl px-4 py-3 border border-white/10">
               <div class="text-[11px] uppercase tracking-wider text-gray-400" data-i18n="stat_limit">Script Limit</div>
-              <div class="text-sm font-extrabold text-purple-300 mt-0.5">5,000 Chars</div>
+              <div class="text-sm font-extrabold text-rose-300 mt-0.5">5,000 Chars</div>
             </div>
           </div>
         </div>
 
-        <!-- Right-side 3D Interactive HUD Controller -->
-        <div class="lg:col-span-5 flex flex-col items-end justify-end mt-4 lg:mt-48">
-          <div class="glass-panel rounded-2xl p-4 sm:p-5 w-full max-w-sm border border-indigo-500/30 shadow-card">
-            <div class="flex items-center justify-between mb-3">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-300" data-i18n="hud_title">3D Neural Voice Core</span>
+        <!-- Right Column: MULTI-LAYER 3D PARALLAX DEVELOPER + ACOUSTIC STAGE -->
+        <div class="lg:col-span-6 xl:col-span-5 flex flex-col items-center justify-center relative pt-6 lg:pt-0">
+          <div id="hero-parallax-scene" class="parallax-scene-3d relative w-full max-w-[460px] mx-auto">
+            <div id="hero-parallax-rig" class="parallax-rig-3d relative w-full min-h-[470px] sm:min-h-[540px] flex items-end justify-center">
+
+              <!-- LAYER 0 (BACK Z = -55px): Studio Glow Pedestal + 3D Rotating Hologram Rings + Three.js Orb -->
+              <div class="layer-back absolute inset-0 flex items-center justify-center pointer-events-none">
+                <!-- Crimson + Indigo Studio Rim Light -->
+                <div class="w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gradient-to-tr from-indigo-600/40 via-purple-600/30 to-rose-600/45 blur-3xl"></div>
+
+                <!-- Interactive Three.js 3D Neural Orb centered behind portrait -->
+                <canvas id="hero-orb-canvas" class="absolute inset-0 w-full h-full opacity-85"></canvas>
+
+                <!-- Outer Orbital Tech Ring -->
+                <svg class="absolute w-[310px] h-[310px] sm:w-[375px] sm:h-[375px] animate-spin-slow opacity-50" viewBox="0 0 400 400" fill="none">
+                  <circle cx="200" cy="200" r="186" stroke="url(#ringGrad1)" stroke-width="1.5" stroke-dasharray="10 10" />
+                  <circle cx="200" cy="200" r="158" stroke="rgba(244,63,94,0.35)" stroke-width="1" stroke-dasharray="4 14" />
+                  <defs>
+                    <linearGradient id="ringGrad1" x1="0" y1="0" x2="400" y2="400">
+                      <stop offset="0%" stop-color="#818cf8" />
+                      <stop offset="50%" stop-color="#c084fc" />
+                      <stop offset="100%" stop-color="#fb7185" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <!-- Inner Counter-Rotating Arc -->
+                <svg class="absolute w-[250px] h-[250px] sm:w-[295px] sm:h-[295px] animate-spin-reverse opacity-60" viewBox="0 0 320 320" fill="none">
+                  <path d="M 160 16 A 144 144 0 0 1 304 160" stroke="#fb7185" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M 160 304 A 144 144 0 0 1 16 160" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+
+                <!-- Architectural Glass Arch Backdrop -->
+                <div class="absolute bottom-4 w-[280px] sm:w-[330px] h-[340px] sm:h-[390px] rounded-t-full rounded-b-[2.5rem] bg-gradient-to-b from-white/[0.06] via-indigo-950/35 to-obsidian/90 border border-white/10 shadow-card"></div>
               </div>
-              <span class="text-[11px] font-mono text-gray-400" data-i18n="hud_drag">Drag to orbit</span>
-            </div>
 
-            <div class="grid grid-cols-3 gap-2 mb-3">
-              <button type="button" data-orb-mode="calm" class="orb-mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/50 bg-indigo-500/20 text-white transition cursor-pointer">
-                Calm
-              </button>
-              <button type="button" data-orb-mode="speaking" class="orb-mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition cursor-pointer">
-                Speaking
-              </button>
-              <button type="button" data-orb-mode="clone" class="orb-mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition cursor-pointer">
-                Clone Pulse
-              </button>
-            </div>
+              <!-- LAYER 1 (MID Z = +26px): Transparent Cutout Portrait of Pheak Pheasa popping in 3D -->
+              <div class="layer-mid relative z-10 flex items-end justify-center pointer-events-none select-none" data-parallax-y="0.07">
+                <img
+                  src="./assets/textalk/developer-pheak-pheasa.png"
+                  alt="Pheak Pheasa — Creator & Software Developer of TexTalk Desktop"
+                  class="portrait-cutout h-[430px] sm:h-[510px] w-auto object-contain object-bottom"
+                />
+              </div>
 
-            <div class="flex items-center justify-between text-[11px] font-mono text-gray-400 pt-2.5 border-t border-white/10">
-              <span>CUDA FP16 / 24kHz</span>
-              <span id="orb-hz-readout" class="text-emerald-400">24,000 Hz • IDLE</span>
+              <!-- LAYER 2 (FRONT Z = +68px): Floating 3D Parallax Telemetry Chips -->
+              <!-- Top-Left Badge -->
+              <div class="layer-front absolute top-8 left-0 sm:-left-4 glass-panel rounded-2xl px-3.5 py-2.5 border border-indigo-500/35 shadow-glow animate-float-gentle" data-parallax-y="-0.1">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-[11px] font-mono font-bold text-white">CUDA FP16 • 24kHz</span>
+                </div>
+                <div class="text-[10px] font-mono text-indigo-300 mt-0.5" id="orb-hz-readout">24,000 Hz • IDLE</div>
+              </div>
+
+              <!-- Mid-Right Badge -->
+              <div class="layer-front absolute top-28 right-0 sm:-right-4 glass-panel rounded-2xl px-3.5 py-2.5 border border-rose-500/35 shadow-glowCrimson animate-float-delayed" data-parallax-y="-0.14">
+                <div class="text-[10px] font-mono uppercase tracking-wider text-rose-300" data-i18n="hero_chip_creator">Creator &amp; Lead Dev</div>
+                <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Pheak Pheasa</div>
+                <div class="text-[10px] font-mono text-gray-300">@pheakpheasa</div>
+              </div>
+
+              <!-- Bottom Interactive 3D Neural Core Controller Bar -->
+              <div class="layer-top absolute -bottom-3 inset-x-2 sm:inset-x-4 glass-panel rounded-2xl p-3 border border-white/15 shadow-card">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                    <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-200" data-i18n="hud_title">3D Voice Core</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-orb-mode="calm" class="orb-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-indigo-500/60 bg-indigo-500/25 text-white transition cursor-pointer">Calm</button>
+                    <button type="button" data-orb-mode="speaking" class="orb-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition cursor-pointer">Speaking</button>
+                    <button type="button" data-orb-mode="clone" class="orb-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition cursor-pointer">Clone</button>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -491,8 +605,8 @@
     </div>
 
     <!-- Scroll down indicator -->
-    <a href="#preview" class="hidden md:flex flex-col items-center gap-1.5 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-gray-400 hover:text-indigo-300 transition">
-      <span class="text-[11px] font-mono uppercase tracking-widest" data-i18n="scroll_explore">Explore Studio</span>
+    <a href="#preview" class="hidden md:flex flex-col items-center gap-1.5 absolute bottom-5 left-1/2 -translate-x-1/2 z-10 text-gray-400 hover:text-rose-300 transition">
+      <span class="text-[11px] font-mono uppercase tracking-widest" data-i18n="scroll_explore">Scroll Parallax</span>
       <svg class="w-5 h-5 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
     </a>
   </section>
@@ -504,14 +618,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
         <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="preview_eyebrow">Interactive App Preview</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="preview_title">Inside TexTalk Desktop Studio</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-display" data-i18n="preview_title">Inside TexTalk Desktop Studio</h2>
         <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="preview_desc">
           Designed with a distraction-free Flowbite dark workspace. Test the live interface right here — write a script, pick a voice style, and queue a simulated synthesis job.
         </p>
       </div>
 
       <!-- 3D Tilt Desktop App Mockup -->
-      <div class="studio-3d-stage max-w-5xl mx-auto reveal-on-scroll">
+      <div class="studio-3d-stage max-w-5xl mx-auto reveal-on-scroll" data-parallax-y="-0.035">
         <div id="studio-tilt-card" class="studio-window-card rounded-3xl bg-obsidian border border-gray-800 overflow-hidden" data-tilt data-tilt-max="4" data-tilt-speed="600" data-tilt-glare="true" data-tilt-max-glare="0.1">
 
           <!-- Native Windows Title Bar + App Header -->
@@ -523,7 +637,7 @@
                 <span class="w-3 h-3 rounded-full bg-emerald-400/85"></span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white">〰</span>
+                <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-rose-600 flex items-center justify-center text-xs font-bold text-white">〰</span>
                 <span class="font-bold text-sm text-white">Textalk</span>
                 <span class="px-2 py-0.5 rounded-md bg-gray-800 text-gray-300 text-[11px] font-medium">TexTalk Desktop</span>
               </div>
@@ -556,7 +670,6 @@
               <span class="text-xs font-mono text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-lg">VoxCPM2 • 24kHz PCM WAV</span>
             </div>
 
-            <!-- Title & Voice Control -->
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label for="sim-title" class="block text-xs font-semibold text-gray-400 mb-1.5">Title (Optional)</label>
@@ -568,7 +681,6 @@
               </div>
             </div>
 
-            <!-- Quick Style Presets -->
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs text-gray-500 mr-1">Style presets:</span>
               <button type="button" class="voice-preset-chip px-2.5 py-1 rounded-lg bg-surface hover:bg-indigo-500/20 border border-gray-800 hover:border-indigo-500/40 text-xs text-gray-300 hover:text-indigo-200 transition cursor-pointer" data-preset="Warm, confident studio narrator, crisp pacing">Warm Narrator</button>
@@ -577,7 +689,6 @@
               <button type="button" class="voice-preset-chip px-2.5 py-1 rounded-lg bg-surface hover:bg-indigo-500/20 border border-gray-800 hover:border-indigo-500/40 text-xs text-gray-300 hover:text-indigo-200 transition cursor-pointer" data-preset="Clear educational lecturer, friendly and articulate">Lecturer</button>
             </div>
 
-            <!-- Script Textarea -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label for="sim-script" class="text-xs font-semibold text-gray-400">Script Text *</label>
@@ -586,11 +697,10 @@
               <textarea id="sim-script" rows="3" maxlength="5000" class="w-full rounded-xl bg-surface border border-gray-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 px-3.5 py-3 text-sm text-gray-100 leading-relaxed outline-none transition resize-none">Welcome to TexTalk Desktop. Generate natural, broadcast-ready speech and clone reference voices completely offline on your NVIDIA GPU with zero cloud subscriptions.</textarea>
             </div>
 
-            <!-- Reference Audio Chip + Action Row -->
             <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-gray-800/80">
               <div class="flex flex-wrap items-center gap-2.5">
                 <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface border border-indigo-500/30 text-xs text-gray-200">
-                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-rose-400"></span>
                   <span id="sim-ref-name" class="font-mono">studio_reference_clean.wav</span>
                   <button id="sim-toggle-ref" type="button" class="ml-1 px-2 py-0.5 rounded bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 font-semibold transition cursor-pointer">Toggle</button>
                 </div>
@@ -608,14 +718,13 @@
               </div>
             </div>
 
-            <!-- Live Equalizer Visualizer Bar -->
             <div id="sim-eq-bar" class="flex items-center justify-between gap-4 px-4 py-3 rounded-2xl bg-surface/90 border border-gray-800">
               <div class="flex items-center gap-3">
                 <span class="text-xs font-mono text-gray-400">24kHz MONITOR</span>
                 <span id="sim-eq-state" class="px-2 py-0.5 rounded bg-gray-800 text-[10px] font-mono text-gray-300">STANDBY</span>
               </div>
               <div id="sim-eq-bars" class="flex items-center gap-1 h-7"></div>
-              <span class="text-xs font-mono text-indigo-300 hidden sm:inline">-1.0 dB Peak Norm</span>
+              <span class="text-xs font-mono text-rose-300 hidden sm:inline">-1.0 dB Peak Norm</span>
             </div>
           </div>
 
@@ -633,7 +742,6 @@
             </div>
 
             <div id="mock-queue-list" class="space-y-3">
-              <!-- Task 1 -->
               <div class="p-4 rounded-2xl bg-surface border border-gray-800 flex flex-wrap items-center justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
@@ -644,7 +752,6 @@
                 </div>
                 <button type="button" class="mock-play-task px-3.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 text-xs font-semibold transition cursor-pointer">▶ Play Preview</button>
               </div>
-              <!-- Task 2 -->
               <div class="p-4 rounded-2xl bg-surface border border-gray-800 flex flex-wrap items-center justify-between gap-3">
                 <div class="space-y-1">
                   <div class="flex items-center gap-2">
@@ -672,11 +779,12 @@
                 </div>
               </div>
               <div class="p-4 rounded-2xl bg-surface border border-gray-800 space-y-2">
-                <div class="text-xs font-semibold uppercase tracking-wider text-purple-400">Developer &amp; Support</div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-rose-400">Developer &amp; Support</div>
                 <div class="text-xs font-mono text-gray-300 space-y-1.5">
                   <p>● Developer: Pheak Pheasa (Software Developer)</p>
                   <p>● Telegram: @pheakpheasa</p>
                   <p>● Email: pheakpheasa@hotmail.com</p>
+                  <p>● Phone: +855 92 61 55 77</p>
                   <p>● Version: v1.0.0 • © 2026 TexTalk Desktop</p>
                 </div>
               </div>
@@ -689,20 +797,19 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- CORE FEATURES BENTO GRID (3D TILT + SPOTLIGHT CARDS)                  -->
+  <!-- CORE FEATURES BENTO GRID (3D TILT + SPOTLIGHT + PARALLAX DEPTH)       -->
   <!-- ===================================================================== -->
   <section id="features" class="relative py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
         <span class="inline-block px-3.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="feat_eyebrow">Engineered for Creators</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="feat_title">Everything You Need for Local AI Voice Production</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-display" data-i18n="feat_title">Everything You Need for Local AI Voice Production</h2>
         <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="feat_desc">
           Built with PySide6 (Qt 6), PyTorch CUDA, and OpenBMB VoxCPM2 — compiled into a sleek standalone Windows desktop application.
         </p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Feature 1 -->
         <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-indigo-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
           <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
@@ -713,7 +820,6 @@
           </p>
         </div>
 
-        <!-- Feature 2 -->
         <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-purple-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
           <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
@@ -724,7 +830,6 @@
           </p>
         </div>
 
-        <!-- Feature 3 -->
         <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-sky-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
           <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -735,7 +840,6 @@
           </p>
         </div>
 
-        <!-- Feature 4 -->
         <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-emerald-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
           <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg>
@@ -746,7 +850,6 @@
           </p>
         </div>
 
-        <!-- Feature 5 -->
         <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-amber-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
           <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
@@ -757,7 +860,6 @@
           </p>
         </div>
 
-        <!-- Feature 6 -->
         <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-rose-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
           <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-5">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -778,7 +880,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
         <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="dl_eyebrow">Public Release • v1.0.0</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="dl_title">Download TexTalk Desktop</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-display" data-i18n="dl_title">Download TexTalk Desktop</h2>
         <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="dl_desc">
           Grab the official Windows 64-bit installer along with the required openbmb/VoxCPM2 model weights for full offline synthesis.
         </p>
@@ -787,7 +889,7 @@
       <!-- Live Browser Compatibility Banner -->
       <div id="sys-check-banner" class="max-w-5xl mx-auto mb-8 glass-panel rounded-2xl p-4 sm:p-5 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-4 reveal-on-scroll">
         <div class="flex items-center gap-3.5">
-          <div id="sys-check-icon" class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           </div>
           <div>
@@ -804,10 +906,10 @@
         <!-- Card A: Main Windows Installer -->
         <div class="lg:col-span-7 gradient-border-wrap shadow-glow reveal-on-scroll">
           <div class="spotlight-card h-full rounded-[1.7rem] bg-surface/95 p-7 sm:p-8 relative overflow-hidden">
-            <div class="absolute top-0 right-0 px-4 py-1.5 bg-gradient-to-l from-indigo-600 to-purple-600 text-[11px] font-bold uppercase tracking-wider text-white rounded-bl-2xl" data-i18n="dl_recommended">Recommended</div>
+            <div class="absolute top-0 right-0 px-4 py-1.5 bg-gradient-to-l from-rose-600 to-indigo-600 text-[11px] font-bold uppercase tracking-wider text-white rounded-bl-2xl" data-i18n="dl_recommended">Recommended</div>
 
             <div class="flex items-center gap-3.5 mb-5">
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-glow">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-600 to-rose-600 flex items-center justify-center text-white shadow-glow">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9L10.35 19.5v-7.05H3v6zm8.25 1.17L21 21v-8.55h-9.75v7.17zm0-15.24v7.22H21V3l-9.75 1.38z"/></svg>
               </div>
               <div>
@@ -820,7 +922,6 @@
               Self-contained modern wizard installer. Installs TexTalk cleanly into your local Programs folder (%LocalAppData%\Programs\TexTalk) with Desktop shortcut and clean uninstaller support.
             </p>
 
-            <!-- File Specs -->
             <div class="grid grid-cols-3 gap-3 mb-6">
               <div class="rounded-xl bg-obsidian/80 border border-gray-800 p-3">
                 <div class="text-[11px] text-gray-400">Version</div>
@@ -836,7 +937,6 @@
               </div>
             </div>
 
-            <!-- Download Action Buttons -->
             <div class="flex flex-col sm:flex-row gap-3">
               <button type="button" data-trigger-download="installer" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl btn-primary-glow text-white font-bold text-sm sm:text-base shadow-glow cursor-pointer">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -850,7 +950,7 @@
           </div>
         </div>
 
-        <!-- Card B: Required VoxCPM2 Offline Model Weights -->
+        <!-- Card B: Required VoxCPM2 Model Weights -->
         <div class="lg:col-span-5 spotlight-card glass-panel rounded-3xl p-7 border border-white/10 flex flex-col justify-between reveal-on-scroll">
           <div>
             <div class="flex items-center gap-3 mb-4">
@@ -885,7 +985,6 @@
             </div>
           </div>
 
-          <!-- CLI Copy Snippet -->
           <div class="rounded-xl bg-obsidian border border-gray-800 p-3">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[10px] font-mono uppercase tracking-wider text-gray-400">Or download via Python CLI</span>
@@ -934,19 +1033,18 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE VISUAL 5-STEP INSTALLATION WALKTHROUGH + POST-SETUP       -->
+  <!-- INTERACTIVE VISUAL 5-STEP INSTALLATION WALKTHROUGH                    -->
   <!-- ===================================================================== -->
   <section id="setup" class="relative py-20 lg:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
         <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="setup_eyebrow">Visual Installation Guide</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="setup_title">Step-by-Step Windows Setup Walkthrough</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-display" data-i18n="setup_title">Step-by-Step Windows Setup Walkthrough</h2>
         <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="setup_desc">
           Follow the 5 quick screens in the TexTalk Setup Wizard below. Click any step or screenshot to inspect full-size details.
         </p>
       </div>
 
-      <!-- Interactive Stepper + Live Screenshot Frame -->
       <div class="max-w-6xl mx-auto glass-panel rounded-3xl p-5 sm:p-7 lg:p-8 border border-indigo-500/25 shadow-card reveal-on-scroll">
         <div class="grid lg:grid-cols-12 gap-7 items-start">
 
@@ -957,7 +1055,6 @@
               <span id="install-step-counter" class="text-xs font-mono text-gray-400">Step 1 / 5</span>
             </div>
 
-            <!-- Step 1 -->
             <button type="button" data-install-step="0" class="install-step-btn active w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
               <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
               <div class="min-w-0">
@@ -966,7 +1063,6 @@
               </div>
             </button>
 
-            <!-- Step 2 -->
             <button type="button" data-install-step="1" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
               <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
               <div class="min-w-0">
@@ -975,7 +1071,6 @@
               </div>
             </button>
 
-            <!-- Step 3 -->
             <button type="button" data-install-step="2" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
               <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
               <div class="min-w-0">
@@ -984,7 +1079,6 @@
               </div>
             </button>
 
-            <!-- Step 4 -->
             <button type="button" data-install-step="3" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
               <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
               <div class="min-w-0">
@@ -993,7 +1087,6 @@
               </div>
             </button>
 
-            <!-- Step 5 -->
             <button type="button" data-install-step="4" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
               <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">05</span>
               <div class="min-w-0">
@@ -1003,13 +1096,12 @@
             </button>
           </div>
 
-          <!-- Right Column: Elevated Visual Preview Showcase -->
+          <!-- Right Column: Visual Preview Frame -->
           <div class="lg:col-span-7 flex flex-col gap-4">
-            <div class="rounded-2xl bg-[#0b101d] border border-gray-800 overflow-hidden shadow-card">
-              <!-- Showcase Header -->
+            <div class="rounded-2xl bg-[#0a0f1d] border border-gray-800 overflow-hidden shadow-card">
               <div class="px-4 py-3 bg-[#10182b] border-b border-gray-800 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
                   <span id="install-preview-caption" class="text-xs sm:text-sm font-semibold text-white truncate">Step 01 — Select Destination Location</span>
                 </div>
                 <button type="button" id="open-lightbox-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-500/40 text-[11px] font-semibold text-gray-300 hover:text-indigo-200 transition cursor-pointer shrink-0">
@@ -1018,7 +1110,6 @@
                 </button>
               </div>
 
-              <!-- Active Screenshot Display -->
               <div class="relative bg-gradient-to-b from-slate-900/90 to-obsidian p-3 sm:p-5 flex items-center justify-center min-h-[260px] sm:min-h-[380px] group cursor-zoom-in" id="install-img-stage">
                 <img
                   id="install-preview-img"
@@ -1031,10 +1122,9 @@
                 </div>
               </div>
 
-              <!-- Progress + Prev / Next Controls -->
               <div class="px-4 py-3 bg-[#10182b] border-t border-gray-800 flex items-center justify-between gap-4">
                 <div class="flex-1 h-1.5 rounded-full bg-gray-800 overflow-hidden">
-                  <div id="install-progress-fill" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 transition-all duration-300" style="width: 20%"></div>
+                  <div id="install-progress-fill" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 transition-all duration-300" style="width: 20%"></div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" id="install-prev-btn" class="px-3 py-1.5 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs font-semibold text-gray-200 transition cursor-pointer">
@@ -1047,7 +1137,6 @@
               </div>
             </div>
 
-            <!-- 5 Quick Thumbnail Strip -->
             <div class="grid grid-cols-5 gap-2.5">
               <button type="button" data-install-step="0" class="install-thumb-btn active rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition bg-obsidian p-1 cursor-pointer" title="Step 1: Destination">
                 <img src="./assets/textalk/install-step-1-destination.png" alt="Step 1 Thumbnail" class="w-full h-14 object-cover rounded-lg" />
@@ -1070,7 +1159,7 @@
         </div>
       </div>
 
-      <!-- Post-Install 3-Step Activation & Offline Launch Flow -->
+      <!-- Post-Install 3-Step Flow -->
       <div class="max-w-6xl mx-auto mt-8 grid md:grid-cols-3 gap-5">
         <div class="spotlight-card glass-panel rounded-2xl p-6 border border-white/10 reveal-on-scroll">
           <div class="flex items-center gap-3 mb-3.5">
@@ -1084,7 +1173,7 @@
 
         <div class="spotlight-card glass-panel rounded-2xl p-6 border border-white/10 reveal-on-scroll">
           <div class="flex items-center gap-3 mb-3.5">
-            <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-glowPurple">B</div>
+            <div class="w-9 h-9 rounded-xl bg-rose-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-glowCrimson">B</div>
             <h3 class="font-bold text-white" data-i18n="post2_t">Activate Your License</h3>
           </div>
           <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="post2_d">
@@ -1106,17 +1195,194 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- 3D PARALLAX DEVELOPER SPOTLIGHT SECTION (PHEAK PHEASA)                -->
+  <!-- ===================================================================== -->
+  <section id="developer" class="relative py-24 lg:py-32 overflow-hidden">
+
+    <!-- Kinetic Horizontal Parallax Watermark behind Developer Showcase -->
+    <div class="pointer-events-none select-none absolute inset-x-0 top-12 overflow-hidden z-0" aria-hidden="true">
+      <div class="whitespace-nowrap font-display font-black text-[16vw] lg:text-[11.5rem] leading-none tracking-tighter watermark-stroke opacity-65 text-center" data-parallax-x="0.18">
+        PHEAK PHEASA • DEVELOPER
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="dev_eyebrow">Meet the Creator</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white font-display" data-i18n="dev_title">Crafted by Pheak Pheasa</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="dev_subtitle">
+          Direct support, custom offline licensing, and continuous updates straight from the software developer behind TexTalk Desktop.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center max-w-6xl mx-auto">
+
+        <!-- Left Column: 3D Pop-Out Parallax Cutout Showcase -->
+        <div class="lg:col-span-5 reveal-on-scroll">
+          <div id="dev-parallax-scene" class="parallax-scene-3d relative max-w-[400px] mx-auto pt-10">
+            <div id="dev-parallax-rig" class="parallax-rig-3d relative rounded-[2.2rem] bg-gradient-to-b from-indigo-950/75 via-surface/90 to-obsidian border border-white/15 shadow-card min-h-[450px] sm:min-h-[490px] flex items-end justify-center overflow-visible">
+
+              <!-- Back Glow & Holographic Grid inside frame -->
+              <div class="layer-back absolute inset-0 rounded-[2.2rem] overflow-hidden pointer-events-none">
+                <div class="absolute -top-16 -right-12 w-64 h-64 rounded-full bg-rose-600/35 blur-3xl"></div>
+                <div class="absolute -bottom-12 -left-12 w-64 h-64 rounded-full bg-indigo-600/35 blur-3xl"></div>
+                <div class="absolute inset-0 bg-grid-pattern opacity-45"></div>
+                <div class="absolute top-6 left-6 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">
+                  ID // PHEASA-DEV
+                </div>
+                <div class="absolute top-6 right-6 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-mono text-emerald-300">
+                  ● ONLINE
+                </div>
+              </div>
+
+              <!-- Mid Layer: 3D Pop-Out Transparent Portrait rising ABOVE card top edge! -->
+              <div class="layer-mid relative z-10 -mt-16 flex items-end justify-center pointer-events-none select-none" data-parallax-y="0.06">
+                <img
+                  src="./assets/textalk/developer-pheak-pheasa.png"
+                  alt="Pheak Pheasa — Software Developer"
+                  class="portrait-cutout-dev h-[440px] sm:h-[495px] w-auto object-contain object-bottom"
+                />
+              </div>
+
+              <!-- Front Floating 3D Badge (Bottom Overlay) -->
+              <div class="layer-front absolute bottom-4 inset-x-4 glass-panel rounded-2xl p-4 border border-white/15 shadow-card">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-base sm:text-lg font-extrabold text-white font-display">Pheak Pheasa</div>
+                    <div class="text-xs font-mono text-rose-300" data-i18n="dev_role_label">Software Developer • TexTalk Creator</div>
+                  </div>
+                  <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] flex items-center justify-center text-white shadow-lg transition shrink-0" title="Telegram @pheakpheasa">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Floating Top-Left 3D Chip -->
+              <div class="layer-top hidden sm:flex items-center gap-2 absolute -left-6 top-24 glass-panel rounded-xl px-3 py-2 border border-indigo-500/35 shadow-glow text-xs font-mono text-indigo-200 animate-float-gentle">
+                <span>⚡</span>
+                <span>PySide6 + CUDA</span>
+              </div>
+
+              <!-- Floating Right 3D Chip -->
+              <div class="layer-top hidden sm:flex items-center gap-2 absolute -right-5 top-40 glass-panel rounded-xl px-3 py-2 border border-rose-500/35 shadow-glowCrimson text-xs font-mono text-rose-200 animate-float-delayed">
+                <span>🇰🇭</span>
+                <span>+855 92 61 55 77</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Complete Developer Info & Direct Contact Hub (From TexTalk-Desktop) -->
+        <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+          <div class="spotlight-card glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 shadow-card space-y-6">
+            <!-- Header & Bio -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-xs font-mono text-indigo-300">
+                  TexTalk Desktop • v1.0.0
+                </span>
+                <span class="text-xs font-mono text-gray-400">© 2026 TexTalk Desktop</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-black text-white font-display">Pheak Pheasa</h3>
+              <p class="text-sm font-semibold text-rose-300 mt-0.5" data-i18n="dev_full_role">Full-Stack &amp; Desktop AI Software Developer</p>
+              <p class="mt-3 text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="dev_bio">
+                Passionate about building practical developer utilities and privacy-first offline AI applications. TexTalk Desktop was engineered from the ground up with PySide6, PyTorch CUDA, and OpenBMB VoxCPM2 so creators can generate studio-grade 24kHz voiceovers locally without subscriptions.
+              </p>
+            </div>
+
+            <!-- Official Contact Details Grid (All info from TexTalk.py & installer.iss) -->
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <!-- Telegram -->
+              <div class="p-4 rounded-2xl bg-obsidian/75 border border-gray-800 hover:border-sky-500/40 transition flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Telegram (Fastest)</div>
+                  <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="block text-sm font-bold text-white hover:text-sky-300 truncate mt-0.5">@pheakpheasa</a>
+                  <div class="text-[11px] text-gray-500 mt-0.5" data-i18n="dev_tg_hint">License activation &amp; support</div>
+                </div>
+                <button type="button" data-copy-text="@pheakpheasa" class="copy-info-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-sky-500/20 border border-white/10 text-[11px] font-semibold text-gray-300 hover:text-sky-200 transition cursor-pointer shrink-0">Copy</button>
+              </div>
+
+              <!-- Email -->
+              <div class="p-4 rounded-2xl bg-obsidian/75 border border-gray-800 hover:border-indigo-500/40 transition flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-400">Contact Email</div>
+                  <a href="mailto:pheakpheasa@hotmail.com" class="block text-sm font-bold text-white hover:text-indigo-300 truncate mt-0.5">pheakpheasa@hotmail.com</a>
+                  <div class="text-[11px] text-gray-500 mt-0.5" data-i18n="dev_email_hint">Business &amp; inquiries</div>
+                </div>
+                <button type="button" data-copy-text="pheakpheasa@hotmail.com" class="copy-info-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-indigo-500/20 border border-white/10 text-[11px] font-semibold text-gray-300 hover:text-indigo-200 transition cursor-pointer shrink-0">Copy</button>
+              </div>
+
+              <!-- Phone -->
+              <div class="p-4 rounded-2xl bg-obsidian/75 border border-gray-800 hover:border-emerald-500/40 transition flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-400">Support Phone</div>
+                  <a href="tel:+85592615577" class="block text-sm font-bold text-white hover:text-emerald-300 truncate mt-0.5">+855 92 61 55 77</a>
+                  <div class="text-[11px] text-gray-500 mt-0.5" data-i18n="dev_phone_hint">Cambodia Direct Line</div>
+                </div>
+                <button type="button" data-copy-text="+855 92 61 55 77" class="copy-info-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] font-semibold text-gray-300 hover:text-emerald-200 transition cursor-pointer shrink-0">Copy</button>
+              </div>
+
+              <!-- GitHub -->
+              <div class="p-4 rounded-2xl bg-obsidian/75 border border-gray-800 hover:border-purple-500/40 transition flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-purple-400">GitHub Profile</div>
+                  <a href="https://github.com/pheasa" target="_blank" rel="noopener noreferrer" class="block text-sm font-bold text-white hover:text-purple-300 truncate mt-0.5">github.com/pheasa</a>
+                  <div class="text-[11px] text-gray-500 mt-0.5" data-i18n="dev_gh_hint">Open tools &amp; releases</div>
+                </div>
+                <a href="https://github.com/pheasa" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-white/10 text-[11px] font-semibold text-gray-300 hover:text-purple-200 transition shrink-0">Visit ↗</a>
+              </div>
+            </div>
+
+            <!-- Technology Stack Built Into TexTalk -->
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-2.5" data-i18n="dev_stack_label">TexTalk Engineering Stack</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-mono text-indigo-200">Python 3.11+</span>
+                <span class="px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-mono text-purple-200">PySide6 (Qt 6)</span>
+                <span class="px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-mono text-emerald-200">PyTorch CUDA</span>
+                <span class="px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-mono text-rose-200">OpenBMB VoxCPM2</span>
+                <span class="px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-mono text-amber-200">Nuitka Onefile</span>
+                <span class="px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-mono text-sky-200">Inno Setup</span>
+                <span class="px-3 py-1 rounded-xl bg-surface border border-white/10 text-xs font-mono text-gray-200">SQLite + Fernet Crypto</span>
+              </div>
+            </div>
+
+            <!-- Action Row -->
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-white/10">
+              <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white font-bold text-xs sm:text-sm transition shadow-lg">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                <span data-i18n="dev_btn_tg">Chat on Telegram</span>
+              </a>
+              <a href="mailto:pheakpheasa@hotmail.com" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs sm:text-sm font-semibold text-gray-200 transition">
+                <span data-i18n="dev_btn_email">Send Email</span>
+              </a>
+              <a href="../index.html" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs sm:text-sm font-semibold text-indigo-300 transition">
+                <span data-i18n="dev_btn_tools">More Developer Tools →</span>
+              </a>
+              <button type="button" class="open-terms-trigger inline-flex items-center gap-1.5 px-3.5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 transition cursor-pointer">
+                <span>📜</span>
+                <span>Terms &amp; EULA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- FAQ ACCORDION (JQUERY INTERACTIVE)                                    -->
   <!-- ===================================================================== -->
   <section id="faq" class="relative py-20 lg:py-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12 reveal-on-scroll">
         <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-gray-300 text-xs font-semibold uppercase tracking-wider mb-3">FAQ</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="faq_title">Frequently Asked Questions</h2>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-display" data-i18n="faq_title">Frequently Asked Questions</h2>
       </div>
 
       <div class="space-y-3 reveal-on-scroll">
-        <!-- FAQ 1 -->
         <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
           <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
             <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq1_q">Why does TexTalk require a dedicated NVIDIA CUDA GPU?</span>
@@ -1127,7 +1393,6 @@
           </div>
         </div>
 
-        <!-- FAQ 2 -->
         <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
           <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
             <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq2_q">Does TexTalk upload my scripts or cloned voices to the cloud?</span>
@@ -1138,7 +1403,6 @@
           </div>
         </div>
 
-        <!-- FAQ 3 -->
         <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
           <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
             <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq3_q">How do I obtain a license key after installing?</span>
@@ -1149,7 +1413,6 @@
           </div>
         </div>
 
-        <!-- FAQ 4 -->
         <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
           <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
             <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq4_q">What audio formats are supported for Voice Cloning and Export?</span>
@@ -1160,7 +1423,6 @@
           </div>
         </div>
 
-        <!-- FAQ 5 -->
         <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
           <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
             <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq5_q">Where does TexTalk install and where do I place the models folder?</span>
@@ -1179,10 +1441,10 @@
   <!-- ===================================================================== -->
   <section class="relative py-16">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
-      <div class="relative rounded-3xl p-8 sm:p-10 overflow-hidden border border-indigo-500/35 bg-gradient-to-br from-indigo-950/85 via-surface to-purple-950/75 shadow-glow">
+      <div class="relative rounded-3xl p-8 sm:p-10 overflow-hidden border border-rose-500/30 bg-gradient-to-br from-indigo-950/85 via-surface to-rose-950/65 shadow-glow">
         <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="max-w-xl">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="cta_title">Ready to Unlock Offline AI Voices?</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-display" data-i18n="cta_title">Ready to Unlock Offline AI Voices?</h2>
             <p class="mt-2 text-sm sm:text-base text-gray-300" data-i18n="cta_desc">
               Download TexTalk Desktop today or contact developer Pheak Pheasa directly on Telegram for licensing, demos, and priority support.
             </p>
@@ -1204,13 +1466,13 @@
   <!-- ===================================================================== -->
   <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
-  <footer class="border-t border-white/10 bg-[#05070e] py-12">
+  <footer class="border-t border-white/10 bg-[#04060d] py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-3 gap-8 items-start">
         <div>
           <div class="flex items-center gap-2.5 mb-3">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">〰</div>
-            <span class="text-base font-extrabold text-white">TexTalk Desktop</span>
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-rose-600 flex items-center justify-center text-white font-bold">〰</div>
+            <span class="text-base font-extrabold text-white font-display">TexTalk Desktop</span>
           </div>
           <p class="text-xs text-gray-400 leading-relaxed max-w-xs">
             Offline local-GPU AI Text-to-Speech &amp; Voice Cloning desktop studio powered by OpenBMB VoxCPM2.
@@ -1219,7 +1481,7 @@
 
         <div class="text-xs text-gray-400 space-y-2">
           <div class="font-semibold text-white uppercase tracking-wider text-[11px] mb-2">Developer &amp; Contact</div>
-          <p>Developer: <span class="text-gray-200">Pheak Pheasa</span></p>
+          <p>Developer: <span class="text-gray-200">Pheak Pheasa (Software Developer)</span></p>
           <p>Email: <a href="mailto:pheakpheasa@hotmail.com" class="text-indigo-400 hover:underline">pheakpheasa@hotmail.com</a></p>
           <p>Phone: <a href="tel:+85592615577" class="text-indigo-400 hover:underline">+855 92 61 55 77</a></p>
         </div>
@@ -1231,11 +1493,13 @@
             <span>•</span>
             <a id="footer-releases-link" href="https://github.com/pheasa/pheasa.github.io/releases" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Releases</a>
             <span>•</span>
+            <a href="https://github.com/pheasa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+            <span>•</span>
             <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram</a>
             <span>•</span>
             <a href="https://huggingface.co/openbmb/VoxCPM2" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">VoxCPM2 Model</a>
             <span>•</span>
-            <button type="button" id="open-terms-btn" class="text-indigo-400 hover:text-indigo-300 cursor-pointer">Terms &amp; EULA</button>
+            <button type="button" class="open-terms-trigger text-rose-400 hover:text-rose-300 cursor-pointer">Terms &amp; EULA</button>
           </div>
           <p class="pt-3 text-gray-500">© 2026 TexTalk Desktop • Pheak Pheasa. All rights reserved.</p>
         </div>
@@ -1311,7 +1575,7 @@
         <p><strong class="text-indigo-300">1. License Scope:</strong> TexTalk Desktop is an offline AI Text-to-Speech and Voice Cloning application running locally on your GPU using VoxCPM2. Your license is non-exclusive, non-transferable, and bound to your registered Windows hardware identity.</p>
         <p><strong class="text-indigo-300">2. Responsible Voice Cloning:</strong> Users must obtain proper permission before cloning another person's voice and must not use generated audio for fraud, impersonation, or illegal purposes.</p>
         <p><strong class="text-indigo-300">3. Local Privacy:</strong> All synthesis runs locally on your machine. No scripts or audio files are transmitted to external developer servers.</p>
-        <p><strong class="text-indigo-300">4. Support &amp; Contact:</strong> For licensing or technical support, contact Pheak Pheasa via Telegram (<a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">@pheakpheasa</a>) or email (<a href="mailto:pheakpheasa@hotmail.com" class="text-indigo-400 underline">pheakpheasa@hotmail.com</a>).</p>
+        <p><strong class="text-indigo-300">4. Support &amp; Contact:</strong> For licensing or technical support, contact Pheak Pheasa via Telegram (<a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">@pheakpheasa</a>), phone (+855 92 61 55 77), or email (<a href="mailto:pheakpheasa@hotmail.com" class="text-indigo-400 underline">pheakpheasa@hotmail.com</a>).</p>
       </div>
       <div class="mt-5 flex justify-end">
         <button type="button" class="close-modal-btn px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white cursor-pointer">Understood</button>
@@ -1320,7 +1584,7 @@
   </div>
 
   <!-- Back to Top Floating Button -->
-  <button id="back-to-top-btn" type="button" class="fixed bottom-5 left-5 z-40 hidden w-11 h-11 rounded-2xl glass-panel border border-indigo-500/35 text-indigo-300 hover:text-white hover:bg-indigo-600/30 items-center justify-center shadow-glow transition cursor-pointer" aria-label="Back to top">
+  <button id="back-to-top-btn" type="button" class="fixed bottom-5 left-5 z-40 hidden w-11 h-11 rounded-2xl glass-panel border border-rose-500/35 text-rose-300 hover:text-white hover:bg-rose-600/30 items-center justify-center shadow-glowCrimson transition cursor-pointer" aria-label="Back to top">
     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
@@ -1328,22 +1592,12 @@
   <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION CONFIG + THREE.JS 3D ENGINE + JQUERY INTERACTIONS         -->
+  <!-- APPLICATION CONFIG + 3D PARALLAX ENGINE + JQUERY CONTROLLER           -->
   <!-- ===================================================================== -->
   <script>
     /**
      * =========================================================================
-     * PUBLIC RELEASE CONFIGURATION
-     * -------------------------------------------------------------------------
-     * Because TexTalk-Setup.exe is ~322 MB (exceeding GitHub's 100 MB git file
-     * limit), host it as a GitHub Release asset — NEVER commit it to git!
-     *
-     * Option A (Dedicated public release repo — RECOMMENDED):
-     *   installerUrl: 'https://github.com/pheasa/TexTalk-Release/releases/latest/download/TexTalk-Setup.exe'
-     *   releasesPageUrl: 'https://github.com/pheasa/TexTalk-Release/releases'
-     *
-     * Option B (GitHub Release inside pheasa.github.io):
-     *   Create a release tagged "textalk-v1.0.0" and upload TexTalk-Setup.exe
+     * PUBLIC RELEASE CONFIGURATION (Option A: pheasa.github.io GitHub Release)
      * =========================================================================
      */
     const APP_CONFIG = {
@@ -1355,11 +1609,6 @@
       telegramUrl: 'https://t.me/pheakpheasa',
     };
 
-    /**
-     * =========================================================================
-     * INSTALLATION WIZARD SCREENSHOT STEPS
-     * =========================================================================
-     */
     const INSTALL_STEPS = [
       {
         img: './assets/textalk/install-step-1-destination.png',
@@ -1420,34 +1669,35 @@
 
     /**
      * =========================================================================
-     * BILINGUAL DICTIONARY (ENGLISH / KHMER — SYNCED WITH index.html)
+     * BILINGUAL DICTIONARY (ENGLISH / KHMER — SYNCED WITH ../index.html)
      * =========================================================================
      */
     const I18N = {
       en: {
         nav_back: 'All Tools',
-        nav_sub: 'Desktop AI Voice Studio',
-        nav_preview: 'Studio Preview',
+        nav_sub: 'by Pheak Pheasa',
+        nav_preview: 'Studio',
         nav_features: 'Features',
         nav_download: 'Download',
-        nav_setup: 'Install Guide',
+        nav_setup: 'Install',
+        nav_developer: 'Developer',
         nav_faq: 'FAQ',
         nav_cta: 'Download',
         hero_badge: 'TexTalk Desktop v1.0.0 • Powered by VoxCPM2 • Windows x64',
         hero_title_1: 'Studio-Grade AI Voice',
         hero_title_2: '100% Offline on Your GPU.',
-        hero_desc: 'Transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice, direct speaking tone in plain language, and batch-render long scripts locally on your NVIDIA CUDA GPU.',
+        hero_desc: 'Engineered by Software Developer Pheak Pheasa — transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice and batch-render locally on your NVIDIA CUDA GPU.',
         hero_download_btn: 'Download for Windows',
         hero_try_preview: 'Try Interactive Studio',
-        hero_install_guide: 'Install Guide',
+        hero_meet_dev: 'Meet Developer',
+        hero_chip_creator: 'Creator & Lead Dev',
         stat_engine: 'AI Engine',
         stat_audio: 'Output Quality',
         stat_privacy: 'Execution',
         stat_offline: '100% Offline',
         stat_limit: 'Script Limit',
-        hud_title: '3D Neural Voice Core',
-        hud_drag: 'Drag to orbit',
-        scroll_explore: 'Explore Studio',
+        hud_title: '3D Voice Core',
+        scroll_explore: 'Scroll Parallax',
         preview_eyebrow: 'Interactive App Preview',
         preview_title: 'Inside TexTalk Desktop Studio',
         preview_desc: 'Designed with a distraction-free Flowbite dark workspace. Test the live interface right here — write a script, pick a voice style, and queue a simulated synthesis job.',
@@ -1499,6 +1749,20 @@
         post2_d: 'Accept Terms & Conditions on first launch, copy your encrypted PC Request Key, and send it to @pheakpheasa on Telegram to receive your key.',
         post3_t: 'Synthesize 100% Offline',
         post3_d: 'Paste your script, optionally attach a WAV/MP3 voice clone sample, click Add work, and enjoy studio-grade 24kHz audio!',
+        dev_eyebrow: 'Meet the Creator',
+        dev_title: 'Crafted by Pheak Pheasa',
+        dev_subtitle: 'Direct support, custom offline licensing, and continuous updates straight from the software developer behind TexTalk Desktop.',
+        dev_role_label: 'Software Developer • TexTalk Creator',
+        dev_full_role: 'Full-Stack & Desktop AI Software Developer',
+        dev_bio: 'Passionate about building practical developer utilities and privacy-first offline AI applications. TexTalk Desktop was engineered from the ground up with PySide6, PyTorch CUDA, and OpenBMB VoxCPM2 so creators can generate studio-grade 24kHz voiceovers locally without subscriptions.',
+        dev_tg_hint: 'License activation & support',
+        dev_email_hint: 'Business & inquiries',
+        dev_phone_hint: 'Cambodia Direct Line',
+        dev_gh_hint: 'Open tools & releases',
+        dev_stack_label: 'TexTalk Engineering Stack',
+        dev_btn_tg: 'Chat on Telegram',
+        dev_btn_email: 'Send Email',
+        dev_btn_tools: 'More Developer Tools →',
         faq_title: 'Frequently Asked Questions',
         faq1_q: 'Why does TexTalk require a dedicated NVIDIA CUDA GPU?',
         faq1_a: 'TexTalk runs the full OpenBMB VoxCPM2 neural speech synthesis and AudioVAE decoder locally on your machine. A dedicated NVIDIA GPU with CUDA acceleration ensures fast, studio-quality generation without freezing your system.',
@@ -1516,28 +1780,29 @@
       },
       km: {
         nav_back: 'ឧបករណ៍ទាំងអស់',
-        nav_sub: 'កម្មវិធីបំប្លែងអត្ថបទជាសំឡេង AI',
-        nav_preview: 'សាកល្បងផ្ទៃកម្មវិធី',
-        nav_features: 'មុខងារសំខាន់ៗ',
+        nav_sub: 'ដោយ ភ័ក្រ្ត ភាសា',
+        nav_preview: 'សាកល្បង',
+        nav_features: 'មុខងារ',
         nav_download: 'ទាញយក',
         nav_setup: 'របៀបដំឡើង',
+        nav_developer: 'អ្នកអភិវឌ្ឍន៍',
         nav_faq: 'សំណួរញឹកញាប់',
         nav_cta: 'ទាញយក',
         hero_badge: 'TexTalk Desktop ជំនាន់ 1.0.0 • ប្រើប្រាស់ VoxCPM2 • Windows x64',
         hero_title_1: 'បំប្លែងអត្ថបទជាសំឡេង AI កម្រិតស្ទូឌីយោ',
         hero_title_2: 'ដំណើរការ 100% Offline លើ GPU របស់អ្នក។',
-        hero_desc: 'បំប្លែងអត្ថបទទៅជាសំឡេងធម្មជាតិកម្រិត 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ និងរក្សាភាពឯកជនទាំងស្រុង។ ចម្លងទម្រង់សំឡេង (Voice Cloning) និងដំណើរការផ្ទាល់លើ NVIDIA CUDA GPU របស់អ្នក។',
+        hero_desc: 'អភិវឌ្ឍដោយអ្នកអភិវឌ្ឍន៍កម្មវិធី Pheak Pheasa — បំប្លែងអត្ថបទជាសំឡេងធម្មជាតិ 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ និងរក្សាភាពឯកជនទាំងស្រុង លើ NVIDIA CUDA GPU របស់អ្នក។',
         hero_download_btn: 'ទាញយកសម្រាប់ Windows',
         hero_try_preview: 'សាកល្បងផ្ទៃកម្មវិធី',
-        hero_install_guide: 'មើលរបៀបដំឡើង',
+        hero_meet_dev: 'ស្គាល់អ្នកអភិវឌ្ឍន៍',
+        hero_chip_creator: 'អ្នកបង្កើត & អភិវឌ្ឍន៍',
         stat_engine: 'ម៉ូដែល AI',
         stat_audio: 'គុណភាពសំឡេង',
         stat_privacy: 'ដំណើរការ',
         stat_offline: '100% Offline',
         stat_limit: 'ដែនកំណត់អត្ថបទ',
-        hud_title: 'ស្នូលសំឡេង 3D Neural',
-        hud_drag: 'អូសដើម្បីបង្វិល',
-        scroll_explore: 'ស្វែងយល់បន្ថែម',
+        hud_title: 'ស្នូលសំឡេង 3D',
+        scroll_explore: 'អូសមើល Parallax',
         preview_eyebrow: 'សាកល្បងផ្ទៃកម្មវិធីផ្ទាល់',
         preview_title: 'ទិដ្ឋភាពខាងក្នុង TexTalk Desktop Studio',
         preview_desc: 'រចនាឡើងដោយផ្ទៃងងឹតទំនើបងាយស្រួលប្រើ។ សាកល្បងបញ្ចូលអត្ថបទ ជ្រើសរើសរចនាបថសំឡេង និងបន្ថែមការងារទៅក្នុងជួររង់ចាំនៅទីនេះផ្ទាល់។',
@@ -1589,6 +1854,20 @@
         post2_d: 'យល់ព្រមលក្ខខណ្ឌប្រើប្រាស់ ចម្លង Request Key ហើយផ្ញើទៅ @pheakpheasa លើ Telegram ដើម្បីទទួលកូដអាជ្ញាប័ណ្ណ។',
         post3_t: 'ផលិតសំឡេង 100% Offline',
         post3_d: 'បញ្ចូលអត្ថបទ ជ្រើសរើសសំឡេងគំរូ WAV/MP3 ប្រសិនបើត្រូវការ រួចចុច Add work ដើម្បីបង្កើតសំឡេង 24kHz!',
+        dev_eyebrow: 'ស្គាល់អ្នកអភិវឌ្ឍន៍',
+        dev_title: 'បង្កើត និងអភិវឌ្ឍដោយ Pheak Pheasa',
+        dev_subtitle: 'ទទួលបានជំនួយបច្ចេកទេសផ្ទាល់ អាជ្ញាប័ណ្ណប្រើប្រាស់ Offline និងការអាប់ដេតថ្មីៗពីអ្នកអភិវឌ្ឍន៍កម្មវិធី TexTalk Desktop។',
+        dev_role_label: 'អ្នកអភិវឌ្ឍន៍កម្មវិធី • អ្នកបង្កើត TexTalk',
+        dev_full_role: 'អ្នកអភិវឌ្ឍន៍ Full-Stack និងកម្មវិធី AI លើកុំព្យូទ័រ',
+        dev_bio: 'ស្រឡាញ់ការបង្កើតឧបករណ៍មានប្រយោជន៍សម្រាប់អ្នកអភិវឌ្ឍន៍ និងកម្មវិធី AI ដំណើរការ Offline ដែលរក្សាភាពឯកជនខ្ពស់។ TexTalk Desktop ត្រូវបានរចនាដោយប្រើ PySide6, PyTorch CUDA និង OpenBMB VoxCPM2 ដើម្បីជួយអ្នកផលិតមាតិកាបង្កើតសំឡេង 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ។',
+        dev_tg_hint: 'បើកអាជ្ញាប័ណ្ណ និងជំនួយបច្ចេកទេស',
+        dev_email_hint: 'ទំនាក់ទំនងការងារ',
+        dev_phone_hint: 'លេខទូរស័ព្ទផ្ទាល់ (កម្ពុជា)',
+        dev_gh_hint: 'ឧបករណ៍ និងការចេញផ្សាយ',
+        dev_stack_label: 'បច្ចេកវិទ្យាដែលប្រើក្នុង TexTalk',
+        dev_btn_tg: 'ជជែកតាម Telegram',
+        dev_btn_email: 'ផ្ញើអ៊ីមែល',
+        dev_btn_tools: 'មើលឧបករណ៍ផ្សេងទៀត →',
         faq_title: 'សំណួរដែលសួរញឹកញាប់',
         faq1_q: 'ហេតុអ្វីបានជា TexTalk ត្រូវការ NVIDIA CUDA GPU?',
         faq1_a: 'TexTalk ដំណើរការម៉ូដែល AI VoxCPM2 ផ្ទាល់លើម៉ាស៊ីនកុំព្យូទ័រ។ ការប្រើប្រាស់ NVIDIA GPU ដែលមាន CUDA ជួយឱ្យការបង្កើតសំឡេងមានល្បឿនលឿន និងគុណភាពខ្ពស់។',
@@ -1608,33 +1887,20 @@
 
     /**
      * =========================================================================
-     * THREE.JS 3D INTERACTIVE ACOUSTIC NEURAL CORE
+     * 1. GLOBAL SCROLL-DRIVEN 3D SPACE PARALLAX CANVAS (THREE.JS)
      * =========================================================================
      */
-    const AcousticCore3D = (function () {
-      let energyTarget = 0.28;
-      let energyCurrent = 0.28;
-      let speedTarget = 0.45;
-      let speedCurrent = 0.45;
+    const GlobalParallax3D = (function () {
+      let scrollRatio = 0;
+      let pointerX = 0;
+      let pointerY = 0;
 
-      function setMode(mode) {
-        if (mode === 'calm') {
-          energyTarget = 0.28;
-          speedTarget = 0.45;
-          $('#orb-hz-readout').text('24,000 Hz • IDLE').removeClass('text-purple-300 text-indigo-300').addClass('text-emerald-400');
-        } else if (mode === 'speaking') {
-          energyTarget = 0.72;
-          speedTarget = 1.25;
-          $('#orb-hz-readout').text('24,000 Hz • SYNTHESIZING').removeClass('text-emerald-400 text-purple-300').addClass('text-indigo-300');
-        } else if (mode === 'clone') {
-          energyTarget = 1.1;
-          speedTarget = 1.85;
-          $('#orb-hz-readout').text('24,000 Hz • VOICE CLONE').removeClass('text-emerald-400 text-indigo-300').addClass('text-purple-300');
-        }
+      function setScrollRatio(r) {
+        scrollRatio = r;
       }
 
       function init() {
-        const canvas = document.getElementById('hero-3d-canvas');
+        const canvas = document.getElementById('bg-3d-canvas');
         if (!canvas || typeof THREE === 'undefined') return;
 
         let renderer;
@@ -1645,161 +1911,177 @@
         }
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(48, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
-        camera.position.set(0, 0.2, 8.2);
+        const camera = new THREE.PerspectiveCamera(52, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 100);
+        camera.position.set(0, 0, 12);
 
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
 
-        const coreGroup = new THREE.Group();
-        scene.add(coreGroup);
+        // Deep 3D Parallax Particle Field (Indigo + Rose + Purple)
+        const count = 900;
+        const pos = new Float32Array(count * 3);
+        const col = new Float32Array(count * 3);
+        const cIndigo = new THREE.Color(0x6366f1);
+        const cRose = new THREE.Color(0xf43f5e);
+        const cPurple = new THREE.Color(0xa855f7);
 
-        function updateGroupOffset() {
-          if (window.innerWidth >= 1024) {
-            coreGroup.position.set(2.35, 0.15, 0);
-            coreGroup.scale.setScalar(1.05);
-          } else {
-            coreGroup.position.set(0, 0.6, -1.2);
-            coreGroup.scale.setScalar(0.85);
-          }
+        for (let i = 0; i < count; i++) {
+          pos[i * 3] = (Math.random() - 0.5) * 38;
+          pos[i * 3 + 1] = (Math.random() - 0.5) * 44;
+          pos[i * 3 + 2] = (Math.random() - 0.5) * 26 - 6;
+
+          const r = Math.random();
+          const c = r < 0.5 ? cIndigo : r < 0.8 ? cPurple : cRose;
+          col[i * 3] = c.r;
+          col[i * 3 + 1] = c.g;
+          col[i * 3 + 2] = c.b;
         }
-        updateGroupOffset();
 
-        // Lights
-        scene.add(new THREE.AmbientLight(0x818cf8, 0.72));
-        const keyLight = new THREE.PointLight(0x6366f1, 2.9, 25);
-        keyLight.position.set(6, 5, 7);
-        scene.add(keyLight);
-
-        const rimLight = new THREE.PointLight(0xa855f7, 2.7, 25);
-        rimLight.position.set(-6, -4, 5);
-        scene.add(rimLight);
-
-        const accentLight = new THREE.PointLight(0x10b981, 1.6, 20);
-        accentLight.position.set(0, -6, 3);
-        scene.add(accentLight);
-
-        // 1. Morphing Acoustic Inner Sphere
-        const icosaGeo = new THREE.IcosahedronGeometry(1.72, 4);
-        const origPositions = new Float32Array(icosaGeo.attributes.position.array);
-        const icosaMat = new THREE.MeshStandardMaterial({
-          color: 0x1e1b4b,
-          emissive: 0x4f46e5,
-          emissiveIntensity: 0.45,
-          roughness: 0.22,
-          metalness: 0.88,
-          flatShading: true,
-        });
-        const coreMesh = new THREE.Mesh(icosaGeo, icosaMat);
-        coreGroup.add(coreMesh);
-
-        // 2. Wireframe Harmonic Shell
-        const wireGeo = new THREE.IcosahedronGeometry(2.04, 2);
-        const wireMat = new THREE.MeshBasicMaterial({
-          color: 0x818cf8,
-          wireframe: true,
-          transparent: true,
-          opacity: 0.24,
-        });
-        const wireMesh = new THREE.Mesh(wireGeo, wireMat);
-        coreGroup.add(wireMesh);
-
-        // 3. Three Orbital Acoustic Rings
-        const ringConfigs = [
-          { r: 2.55, tube: 0.018, color: 0x6366f1, rot: [1.1, 0.3, 0], op: 0.68 },
-          { r: 2.95, tube: 0.014, color: 0xa855f7, rot: [-0.8, 0.9, 0.2], op: 0.56 },
-          { r: 3.35, tube: 0.011, color: 0x34d399, rot: [0.4, -1.1, 0.5], op: 0.38 },
-        ];
-        const rings = ringConfigs.map((cfg) => {
-          const mesh = new THREE.Mesh(
-            new THREE.TorusGeometry(cfg.r, cfg.tube, 16, 128),
-            new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.op })
-          );
-          mesh.rotation.set(cfg.rot[0], cfg.rot[1], cfg.rot[2]);
-          coreGroup.add(mesh);
-          return mesh;
-        });
-
-        // 4. Orbital Neural Particles
-        const pCount = 900;
-        const pPositions = new Float32Array(pCount * 3);
-        const pColors = new Float32Array(pCount * 3);
-        const c1 = new THREE.Color(0x6366f1);
-        const c2 = new THREE.Color(0xa855f7);
-        const c3 = new THREE.Color(0x10b981);
-
-        for (let i = 0; i < pCount; i++) {
-          const radius = 2.25 + Math.random() * 2.6;
-          const theta = Math.random() * Math.PI * 2;
-          const phi = Math.acos(2 * Math.random() - 1);
-          pPositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-          pPositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-          pPositions[i * 3 + 2] = radius * Math.cos(phi);
-
-          const mix = Math.random();
-          const col = mix < 0.55 ? c1 : mix < 0.88 ? c2 : c3;
-          pColors[i * 3] = col.r;
-          pColors[i * 3 + 1] = col.g;
-          pColors[i * 3 + 2] = col.b;
-        }
         const pGeo = new THREE.BufferGeometry();
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-        pGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
         const pMat = new THREE.PointsMaterial({
-          size: 0.045,
+          size: 0.08,
           vertexColors: true,
           transparent: true,
-          opacity: 0.85,
+          opacity: 0.72,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         });
-        const particles = new THREE.Points(pGeo, pMat);
-        coreGroup.add(particles);
+        const cloud = new THREE.Points(pGeo, pMat);
+        scene.add(cloud);
 
-        // 5. Background Starfield
-        const starCount = 450;
-        const starPos = new Float32Array(starCount * 3);
-        for (let i = 0; i < starCount; i++) {
-          starPos[i * 3] = (Math.random() - 0.5) * 28;
-          starPos[i * 3 + 1] = (Math.random() - 0.5) * 18;
-          starPos[i * 3 + 2] = -4 - Math.random() * 14;
-        }
-        const starGeo = new THREE.BufferGeometry();
-        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-        const stars = new THREE.Points(
-          starGeo,
-          new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.035, transparent: true, opacity: 0.45 })
-        );
-        scene.add(stars);
-
-        // Pointer Parallax & Drag-to-Orbit
-        let pointerX = 0;
-        let pointerY = 0;
-        let isDragging = false;
-        let lastX = 0;
-        let lastY = 0;
-        let dragRotX = 0;
-        let dragRotY = 0;
+        // Floating 3D Geometric Depth Accents (Wireframe Torus & Octahedrons along scroll depth)
+        const floaters = [];
+        const shapes = [
+          { geo: new THREE.TorusGeometry(2.1, 0.025, 12, 80), color: 0x6366f1, pos: [-9, 4, -8], op: 0.25 },
+          { geo: new THREE.OctahedronGeometry(1.5, 0), color: 0xf43f5e, pos: [10, -4, -10], op: 0.22 },
+          { geo: new THREE.TorusKnotGeometry(1.6, 0.03, 72, 10), color: 0xa855f7, pos: [-8, -11, -9], op: 0.2 },
+          { geo: new THREE.IcosahedronGeometry(1.7, 1), color: 0x34d399, pos: [9, -17, -11], op: 0.16 },
+        ];
+        shapes.forEach((s) => {
+          const m = new THREE.Mesh(
+            s.geo,
+            new THREE.MeshBasicMaterial({ color: s.color, wireframe: true, transparent: true, opacity: s.op })
+          );
+          m.position.set(s.pos[0], s.pos[1], s.pos[2]);
+          scene.add(m);
+          floaters.push(m);
+        });
 
         window.addEventListener('pointermove', (e) => {
           pointerX = (e.clientX / window.innerWidth) * 2 - 1;
           pointerY = -(e.clientY / window.innerHeight) * 2 + 1;
-          if (isDragging) {
-            dragRotY += (e.clientX - lastX) * 0.008;
-            dragRotX += (e.clientY - lastY) * 0.008;
-            lastX = e.clientX;
-            lastY = e.clientY;
-          }
         });
 
-        canvas.addEventListener('pointerdown', (e) => {
-          isDragging = true;
-          lastX = e.clientX;
-          lastY = e.clientY;
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight, false);
         });
-        window.addEventListener('pointerup', () => {
-          isDragging = false;
+
+        const clock = new THREE.Clock();
+        let smoothScroll = 0;
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          smoothScroll += (scrollRatio - smoothScroll) * 0.07;
+
+          // Camera glides vertically & gently banks with scroll and pointer
+          camera.position.y = -smoothScroll * 16;
+          camera.position.x += (pointerX * 1.15 - camera.position.x) * 0.04;
+          camera.rotation.z = pointerX * -0.02;
+          camera.rotation.x += (pointerY * 0.04 - camera.rotation.x) * 0.04;
+
+          cloud.rotation.y = t * 0.022 + smoothScroll * 0.45;
+          floaters.forEach((m, idx) => {
+            m.rotation.x = t * (0.12 + idx * 0.04) + smoothScroll * 1.2;
+            m.rotation.y = t * (0.16 - idx * 0.02);
+          });
+
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      return { init, setScrollRatio };
+    })();
+
+    /**
+     * =========================================================================
+     * 2. HERO 3D ACOUSTIC NEURAL ORB BEHIND DEVELOPER CUTOUT (THREE.JS)
+     * =========================================================================
+     */
+    const AcousticCore3D = (function () {
+      let energyTarget = 0.3;
+      let energyCurrent = 0.3;
+      let speedTarget = 0.5;
+      let speedCurrent = 0.5;
+
+      function setMode(mode) {
+        if (mode === 'calm') {
+          energyTarget = 0.3;
+          speedTarget = 0.5;
+          $('#orb-hz-readout').text('24,000 Hz • IDLE').removeClass('text-rose-300 text-indigo-300').addClass('text-emerald-400');
+        } else if (mode === 'speaking') {
+          energyTarget = 0.78;
+          speedTarget = 1.35;
+          $('#orb-hz-readout').text('24,000 Hz • SYNTHESIZING').removeClass('text-emerald-400 text-rose-300').addClass('text-indigo-300');
+        } else if (mode === 'clone') {
+          energyTarget = 1.15;
+          speedTarget = 1.95;
+          $('#orb-hz-readout').text('24,000 Hz • VOICE CLONE').removeClass('text-emerald-400 text-indigo-300').addClass('text-rose-300');
+        }
+      }
+
+      function init() {
+        const canvas = document.getElementById('hero-orb-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+        } catch (err) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 50);
+        camera.position.set(0, 0, 6.2);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        // Morphing Harmonic Wireframe Sphere
+        const geo = new THREE.IcosahedronGeometry(1.75, 3);
+        const origPos = new Float32Array(geo.attributes.position.array);
+        const mat = new THREE.MeshBasicMaterial({
+          color: 0x818cf8,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.28,
         });
+        const sphere = new THREE.Mesh(geo, mat);
+        group.add(sphere);
+
+        // Dual Tilted Acoustic Rings (Indigo + Rose)
+        const r1 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.15, 0.02, 12, 100),
+          new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.55 })
+        );
+        r1.rotation.set(1.15, 0.4, 0);
+        group.add(r1);
+
+        const r2 = new THREE.Mesh(
+          new THREE.TorusGeometry(2.45, 0.016, 12, 100),
+          new THREE.MeshBasicMaterial({ color: 0x6366f1, transparent: true, opacity: 0.5 })
+        );
+        r2.rotation.set(-0.9, 0.7, 0.3);
+        group.add(r2);
 
         window.addEventListener('resize', () => {
           const w = canvas.clientWidth;
@@ -1807,56 +2089,37 @@
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
-          updateGroupOffset();
         });
 
         const clock = new THREE.Clock();
-        const posAttr = icosaGeo.attributes.position;
+        const posAttr = geo.attributes.position;
 
         function animate() {
           requestAnimationFrame(animate);
           const t = clock.getElapsedTime();
-
           energyCurrent += (energyTarget - energyCurrent) * 0.06;
           speedCurrent += (speedTarget - speedCurrent) * 0.06;
 
-          const amp = 0.08 + energyCurrent * 0.16;
-          const freq = 2.2 + energyCurrent * 1.9;
+          const amp = 0.07 + energyCurrent * 0.14;
+          const freq = 2.0 + energyCurrent * 1.8;
           for (let i = 0; i < posAttr.count; i++) {
-            const ox = origPositions[i * 3];
-            const oy = origPositions[i * 3 + 1];
-            const oz = origPositions[i * 3 + 2];
-            const wave =
-              Math.sin(ox * freq + t * (2.0 + speedCurrent)) *
-              Math.cos(oy * freq - t * (1.7 + speedCurrent)) *
-              Math.sin(oz * freq + t * 1.4);
-            const scale = 1 + wave * amp;
-            posAttr.setXYZ(i, ox * scale, oy * scale, oz * scale);
+            const ox = origPos[i * 3];
+            const oy = origPos[i * 3 + 1];
+            const oz = origPos[i * 3 + 2];
+            const w = Math.sin(ox * freq + t * (2.0 + speedCurrent)) * Math.cos(oy * freq - t * 1.6) * Math.sin(oz * freq + t);
+            const s = 1 + w * amp;
+            posAttr.setXYZ(i, ox * s, oy * s, oz * s);
           }
           posAttr.needsUpdate = true;
 
-          coreMesh.rotation.y += 0.0035 * speedCurrent;
-          coreMesh.rotation.x += 0.0018 * speedCurrent;
-          wireMesh.rotation.y -= 0.0028 * speedCurrent;
-          wireMesh.rotation.z += 0.0015 * speedCurrent;
-          particles.rotation.y += 0.0018 * speedCurrent;
-          particles.rotation.x = Math.sin(t * 0.25) * 0.15;
-
-          rings[0].rotation.z += 0.005 * speedCurrent;
-          rings[1].rotation.x -= 0.004 * speedCurrent;
-          rings[2].rotation.y += 0.006 * speedCurrent;
-
-          icosaMat.emissiveIntensity = 0.38 + energyCurrent * 0.45 + Math.sin(t * 3.5) * 0.08;
-          wireMat.opacity = 0.18 + energyCurrent * 0.18;
-
-          coreGroup.rotation.y += (dragRotY + pointerX * 0.35 - coreGroup.rotation.y) * 0.06;
-          coreGroup.rotation.x += (dragRotX - pointerY * 0.25 - coreGroup.rotation.x) * 0.06;
-          stars.rotation.y = pointerX * 0.05;
-          stars.rotation.x = -pointerY * 0.04;
+          sphere.rotation.y += 0.004 * speedCurrent;
+          sphere.rotation.x += 0.002 * speedCurrent;
+          r1.rotation.z += 0.006 * speedCurrent;
+          r2.rotation.x -= 0.005 * speedCurrent;
+          mat.opacity = 0.22 + energyCurrent * 0.2;
 
           renderer.render(scene, camera);
         }
-
         animate();
       }
 
@@ -1865,33 +2128,107 @@
 
     /**
      * =========================================================================
-     * JQUERY MAIN CONTROLLER
+     * 3. MULTI-LAYER 3D POINTER TILT & SCROLL PARALLAX ENGINE
+     * =========================================================================
+     */
+    function bind3DParallaxRig(sceneSelector, rigSelector, maxDeg) {
+      const sceneEl = document.querySelector(sceneSelector);
+      const rigEl = document.querySelector(rigSelector);
+      if (!sceneEl || !rigEl) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.matchMedia('(hover: hover)').matches) return;
+
+      let targetRX = 0;
+      let targetRY = 0;
+      let curRX = 0;
+      let curRY = 0;
+
+      sceneEl.addEventListener('pointermove', (e) => {
+        const rect = sceneEl.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        targetRY = nx * maxDeg;
+        targetRX = -ny * (maxDeg * 0.75);
+      });
+
+      sceneEl.addEventListener('pointerleave', () => {
+        targetRX = 0;
+        targetRY = 0;
+      });
+
+      function tick() {
+        curRX += (targetRX - curRX) * 0.08;
+        curRY += (targetRY - curRY) * 0.08;
+        rigEl.style.transform = `rotateX(${curRX.toFixed(2)}deg) rotateY(${curRY.toFixed(2)}deg)`;
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    function initScrollParallaxLayers() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const items = Array.from(document.querySelectorAll('[data-parallax-y], [data-parallax-x]'));
+      if (!items.length) return;
+
+      let ticking = false;
+      function update() {
+        ticking = false;
+        const vh = window.innerHeight;
+        items.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          const centerDelta = (rect.top + rect.height * 0.5) - (vh * 0.5);
+          const sy = parseFloat(el.getAttribute('data-parallax-y') || '0');
+          const sx = parseFloat(el.getAttribute('data-parallax-x') || '0');
+          const ty = Math.max(-90, Math.min(90, centerDelta * sy));
+          const tx = Math.max(-160, Math.min(160, centerDelta * sx));
+          el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        });
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      update();
+    }
+
+    /**
+     * =========================================================================
+     * 4. JQUERY MAIN CONTROLLER
      * =========================================================================
      */
     $(function () {
-      // Honor language preference shared with ../index.html ("app_language": "km" | "en")
       const savedLang = localStorage.getItem('app_language');
       let currentLang = savedLang === 'km' ? 'km' : 'en';
       let isPreviewSpeaking = false;
       let refEnabled = true;
       let activeInstallStep = 0;
 
-      // 1. Initialize 3D WebGL Hero Scene
+      // Initialize 3D Engines & Parallax Rigs
+      GlobalParallax3D.init();
       AcousticCore3D.init();
+      bind3DParallaxRig('#hero-parallax-scene', '#hero-parallax-rig', 11);
+      bind3DParallaxRig('#dev-parallax-scene', '#dev-parallax-rig', 12);
+      initScrollParallaxLayers();
 
-      // 2. Initialize 3D Vanilla-Tilt on desktop hover devices
+      // Initialize 3D Vanilla-Tilt on desktop hover devices
       if (typeof VanillaTilt !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
         VanillaTilt.init(document.querySelectorAll('.feature-tilt, #studio-tilt-card'));
       }
 
-      // 3. Mouse-tracking radial spotlight glow on cards
+      // Spotlight follow on cards
       $(document).on('mousemove', '.spotlight-card', function (e) {
         const rect = this.getBoundingClientRect();
         this.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
         this.style.setProperty('--my', (e.clientY - rect.top) + 'px');
       });
 
-      // 4. Toast Notification Helper
+      // Toast helper
       function showToast(message, type) {
         const colors = {
           success: 'border-emerald-500/40 text-emerald-200 bg-emerald-950/90',
@@ -1909,14 +2246,16 @@
         }, 3200);
       }
 
-      // 5. Scroll Effects: Reading Progress + Glass Nav + Scroll Spy + Reveal + Back-to-Top
-      const navSections = ['#preview', '#features', '#download', '#setup', '#faq'];
+      // Scroll handler: Progress + 3D Camera Sync + Glass Nav + Scroll Spy + Reveal
+      const navSections = ['#preview', '#features', '#download', '#setup', '#developer', '#faq'];
 
       function handleScroll() {
         const scrollTop = $(window).scrollTop();
         const docHeight = $(document).height() - $(window).height();
-        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-        $('#scroll-progress').css('width', pct + '%');
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+        $('#scroll-progress').css('width', (ratio * 100) + '%');
+        GlobalParallax3D.setScrollRatio(ratio);
 
         if (scrollTop > 30) {
           $('#top-nav').addClass('glass-nav shadow-lg');
@@ -1937,11 +2276,10 @@
           }
         });
 
-        // Scroll spy active link
         let currentSec = '';
         for (let i = 0; i < navSections.length; i++) {
           const $sec = $(navSections[i]);
-          if ($sec.length && scrollTop + 140 >= $sec.offset().top) {
+          if ($sec.length && scrollTop + 150 >= $sec.offset().top) {
             currentSec = navSections[i];
           }
         }
@@ -1957,7 +2295,7 @@
         $('html, body').animate({ scrollTop: 0 }, 420);
       });
 
-      // 6. Mobile Navigation Toggle
+      // Mobile Menu
       $('#mobile-menu-btn').on('click', function () {
         $('#mobile-menu').stop(true, true).slideToggle(220);
       });
@@ -1965,7 +2303,7 @@
         $('#mobile-menu').slideUp(180);
       });
 
-      // 7. Interactive 5-Step Installation Walkthrough Gallery
+      // Interactive 5-Step Installation Walkthrough
       function renderInstallStep(index, animateSwap) {
         const total = INSTALL_STEPS.length;
         activeInstallStep = ((index % total) + total) % total;
@@ -1993,7 +2331,6 @@
           $img.attr('src', step.img).attr('alt', copy.title);
         }
 
-        // Sync lightbox if currently open
         if ($('#lightbox-modal').hasClass('flex')) {
           $('#lightbox-img').attr('src', step.img).attr('alt', copy.title);
           $('#lightbox-title').text(copy.title);
@@ -2002,14 +2339,11 @@
       }
 
       $(document).on('click', '[data-install-step]', function () {
-        const idx = parseInt($(this).data('install-step'), 10);
-        renderInstallStep(idx, true);
+        renderInstallStep(parseInt($(this).data('install-step'), 10), true);
       });
-
       $('#install-prev-btn, #lightbox-prev').on('click', function () {
         renderInstallStep(activeInstallStep - 1, true);
       });
-
       $('#install-next-btn, #lightbox-next').on('click', function () {
         renderInstallStep(activeInstallStep + 1, true);
       });
@@ -2022,10 +2356,9 @@
         $('#lightbox-desc').text(copy.desc);
         $('#lightbox-modal').removeClass('hidden').addClass('flex');
       }
-
       $('#open-lightbox-btn, #install-img-stage').on('click', openLightbox);
 
-      // 8. Bilingual Language Toggle (EN <-> Khmer)
+      // Bilingual Switcher
       function applyLanguage(lang) {
         currentLang = lang;
         const dict = I18N[lang] || I18N.en;
@@ -2047,52 +2380,53 @@
         applyLanguage(nextLang);
         showToast(nextLang === 'km' ? 'បានប្តូរទៅភាសាខ្មែរ' : 'Switched to English', 'info');
       });
-
-      // Apply initial language & step gallery state
       applyLanguage(currentLang);
 
-      // 9. Hero 3D Neural Core Mode Switcher
+      // Hero 3D Neural Core Mode Switcher
       $('.orb-mode-btn').on('click', function () {
         const mode = $(this).data('orb-mode');
         $('.orb-mode-btn')
-          .removeClass('border-indigo-500/50 bg-indigo-500/20 text-white')
+          .removeClass('border-indigo-500/60 bg-indigo-500/25 text-white')
           .addClass('border-white/10 bg-white/5 text-gray-300');
         $(this)
           .removeClass('border-white/10 bg-white/5 text-gray-300')
-          .addClass('border-indigo-500/50 bg-indigo-500/20 text-white');
+          .addClass('border-indigo-500/60 bg-indigo-500/25 text-white');
         AcousticCore3D.setMode(mode);
       });
 
-      // 10. Build Equalizer Bars for Interactive Studio Preview
+      // Copy Developer Contact Info Buttons
+      $(document).on('click', '.copy-info-btn', function () {
+        const val = $(this).data('copy-text');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            showToast('Copied: ' + val, 'success');
+          });
+        } else {
+          showToast('Copy value: ' + val, 'info');
+        }
+      });
+
+      // Equalizer Bars
       const $eqBars = $('#sim-eq-bars');
       const barHeights = [28, 52, 76, 40, 92, 66, 84, 48, 96, 60, 74, 38, 86, 56, 70, 34, 80, 44];
       $.each(barHeights, function (idx, h) {
         $('<div>')
           .addClass('eq-bar')
-          .css({
-            height: h + '%',
-            'animation-delay': (idx * 0.07).toFixed(2) + 's',
-          })
+          .css({ height: h + '%', 'animation-delay': (idx * 0.07).toFixed(2) + 's' })
           .appendTo($eqBars);
       });
 
-      // 11. Interactive Studio Preview Tabs
+      // Studio Tabs
       $(document).on('click', '[data-studio-tab]', function () {
         const target = $(this).data('studio-tab');
         $('.studio-pane').addClass('hidden');
         $('#studio-pane-' + target).removeClass('hidden');
-        $('.studio-tab-btn')
-          .removeClass('bg-indigo-600 text-white')
-          .addClass('text-gray-400');
-        $('.studio-tab-btn[data-studio-tab="' + target + '"]')
-          .removeClass('text-gray-400')
-          .addClass('bg-indigo-600 text-white');
+        $('.studio-tab-btn').removeClass('bg-indigo-600 text-white').addClass('text-gray-400');
+        $('.studio-tab-btn[data-studio-tab="' + target + '"]').removeClass('text-gray-400').addClass('bg-indigo-600 text-white');
       });
 
-      // 12. Studio Script Character Counter & Presets
       function updateCharCounter() {
-        const len = $('#sim-script').val().length;
-        $('#sim-char-counter').text(len + ' / 5000');
+        $('#sim-char-counter').text($('#sim-script').val().length + ' / 5000');
       }
       $('#sim-script').on('input', updateCharCounter);
       updateCharCounter();
@@ -2107,7 +2441,6 @@
         $('#sim-ref-name').text(refEnabled ? 'studio_reference_clean.wav' : 'No reference audio (Default Voice)');
       });
 
-      // 13. Interactive Studio Audio Preview (Browser Web Speech API + 3D Core Sync)
       function stopPreviewSpeech() {
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
@@ -2138,8 +2471,6 @@
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text.slice(0, 260));
-          utter.rate = 1.0;
-          utter.pitch = 1.0;
           utter.onend = stopPreviewSpeech;
           utter.onerror = stopPreviewSpeech;
           window.speechSynthesis.speak(utter);
@@ -2148,15 +2479,12 @@
         }
       }
 
-      $('#sim-preview-audio-btn').on('click', function () {
-        playDemoVoice();
-      });
-
+      $('#sim-preview-audio-btn').on('click', function () { playDemoVoice(); });
       $(document).on('click', '.mock-play-task', function () {
         playDemoVoice('TexTalk Desktop synthesized this studio-grade twenty-four kilohertz audio completely offline on your NVIDIA GPU.');
       });
 
-      // 14. Simulate Adding a Task to the Work Queue
+      // Simulated Queue Task
       $('#sim-add-work-btn').on('click', function () {
         const title = ($('#sim-title').val() || 'Untitled Synthesis').trim();
         const script = ($('#sim-script').val() || '').trim();
@@ -2181,7 +2509,7 @@
                 <span class="text-sm font-bold text-white">${safeTitle}</span>
               </div>
               <div class="w-full max-w-md h-1.5 rounded-full bg-gray-800 overflow-hidden">
-                <div class="task-progress h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300" style="width: 15%"></div>
+                <div class="task-progress h-full bg-gradient-to-r from-indigo-500 to-rose-500 transition-all duration-300" style="width: 15%"></div>
               </div>
               <p class="text-xs text-gray-400 font-mono">${script.length} chars • ${refEnabled ? 'Voice Cloned' : 'Default Voice'} • 24kHz WAV</p>
             </div>
@@ -2216,7 +2544,7 @@
         }, 420);
       });
 
-      // 15. Live Platform & WebGL GPU Compatibility Detection
+      // Live GPU Compatibility Detector
       (function detectSystem() {
         const ua = navigator.userAgent || '';
         const isWin = /Windows/i.test(ua);
@@ -2238,7 +2566,6 @@
 
         const osText = isWin ? (is64 ? 'Windows 64-bit' : 'Windows') : (/Mac/i.test(ua) ? 'macOS' : (/Linux/i.test(ua) ? 'Linux' : 'Mobile / Other'));
         const shortGpu = gpuName.length > 52 ? gpuName.slice(0, 52) + '…' : gpuName;
-
         $('#sys-check-text').text(osText + '  •  ' + shortGpu);
 
         if (isWin && isNvidia) {
@@ -2259,7 +2586,7 @@
         }
       })();
 
-      // 16. Download Buttons + Modal Handler
+      // Download Trigger
       $('#releases-link, #footer-releases-link').attr('href', APP_CONFIG.releasesPageUrl);
       $('#modal-direct-link').attr('href', APP_CONFIG.installerUrl);
 
@@ -2280,46 +2607,38 @@
         showToast('Starting ' + APP_CONFIG.installerFileName + ' download...', 'success');
       });
 
-      // 17. Modals & Keyboard Controls (Esc, ArrowLeft/ArrowRight in Lightbox)
-      $('#open-terms-btn').on('click', function () {
+      // Modals & Keyboard Controls
+      $(document).on('click', '.open-terms-trigger', function () {
         $('#terms-modal').removeClass('hidden').addClass('flex');
       });
-
       $('.close-modal-btn').on('click', function () {
         $(this).closest('[role="dialog"]').addClass('hidden').removeClass('flex');
       });
-
       $('[role="dialog"]').on('click', function (e) {
         if (e.target === this) {
           $(this).addClass('hidden').removeClass('flex');
         }
       });
-
       $(document).on('keydown', function (e) {
         if (e.key === 'Escape') {
           $('[role="dialog"]').addClass('hidden').removeClass('flex');
         } else if ($('#lightbox-modal').hasClass('flex')) {
-          if (e.key === 'ArrowRight') {
-            renderInstallStep(activeInstallStep + 1, true);
-          } else if (e.key === 'ArrowLeft') {
-            renderInstallStep(activeInstallStep - 1, true);
-          }
+          if (e.key === 'ArrowRight') renderInstallStep(activeInstallStep + 1, true);
+          else if (e.key === 'ArrowLeft') renderInstallStep(activeInstallStep - 1, true);
         }
       });
 
-      // 18. Copy HuggingFace CLI Command
+      // Copy HF CLI Command
       $('#copy-hf-cmd').on('click', function () {
         const cmd = $('#hf-cmd-text').text().trim();
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cmd).then(function () {
             showToast('Copied VoxCPM2 download command!', 'success');
           });
-        } else {
-          showToast('Select and copy the command above.', 'info');
         }
       });
 
-      // 19. FAQ Accordion (jQuery slideToggle)
+      // FAQ Accordion
       $('.faq-trigger').on('click', function () {
         const $item = $(this).closest('.faq-item');
         const $content = $item.find('.faq-content');
