@@ -582,7 +582,7 @@
               <!-- Mid-Right Badge -->
               <div class="layer-front absolute top-28 right-0 sm:-right-4 glass-panel rounded-2xl px-3.5 py-2.5 border border-rose-500/35 shadow-glowCrimson animate-float-delayed" data-parallax-y="-0.14">
                 <div class="text-[10px] font-mono uppercase tracking-wider text-rose-300" data-i18n="hero_chip_creator">Creator &amp; Lead Dev</div>
-                <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5">Pheak Pheasa</div>
+                <div class="text-xs sm:text-sm font-extrabold text-white mt-0.5" data-i18n="dev_display_name">Pheak Pheasa</div>
                 <div class="text-[10px] font-mono text-gray-300">@pheakpheasa</div>
               </div>
 
@@ -1247,7 +1247,7 @@
               <div class="layer-front absolute bottom-4 inset-x-4 glass-panel rounded-2xl p-4 border border-white/15 shadow-card">
                 <div class="flex items-center justify-between gap-3">
                   <div>
-                    <div class="text-base sm:text-lg font-extrabold text-white font-display">Pheak Pheasa</div>
+                    <div class="text-base sm:text-lg font-extrabold text-white font-display" data-i18n="dev_display_name">Pheak Pheasa</div>
                     <div class="text-xs font-mono text-rose-300" data-i18n="dev_role_label">Software Developer • TexTalk Creator</div>
                   </div>
                   <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] flex items-center justify-center text-white shadow-lg transition shrink-0" title="Telegram @pheakpheasa">
@@ -1283,7 +1283,7 @@
                 </span>
                 <span class="text-xs font-mono text-gray-400">© 2026 TexTalk Desktop</span>
               </div>
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-display">Pheak Pheasa</h3>
+              <h3 class="text-2xl sm:text-3xl font-black text-white font-display" data-i18n="dev_display_name">Pheak Pheasa</h3>
               <p class="text-sm font-semibold text-rose-300 mt-0.5" data-i18n="dev_full_role">Software Developer &amp; Creator of TexTalk</p>
               <p class="mt-3 text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="dev_bio">
                 Passionate about building practical desktop software and privacy-first offline AI applications. TexTalk Desktop was crafted from the ground up so creators can generate studio-grade 24kHz voiceovers and clone voices locally without monthly subscriptions.
@@ -1558,21 +1558,182 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TERMS & CONDITIONS MODAL                                              -->
+  <!-- TERMS & CONDITIONS MODAL (OFFICIAL 9-SECTION T&C FROM TEXTALK-DESKTOP)-->
   <!-- ===================================================================== -->
-  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
-    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-7 border border-indigo-500/35 shadow-glow relative max-h-[85vh] flex flex-col">
-      <button type="button" class="close-modal-btn absolute top-4 right-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer" aria-label="Close">✕</button>
-      <h3 id="terms-modal-title" class="text-lg font-extrabold text-white mb-1">Terms &amp; Conditions (EULA v1.0)</h3>
-      <p class="text-xs text-gray-400 mb-4">TexTalk Desktop • Proprietary License • Pheak Pheasa</p>
-      <div class="overflow-y-auto space-y-3 text-xs sm:text-sm text-gray-300 leading-relaxed pr-2">
-        <p><strong class="text-indigo-300">1. License Scope:</strong> TexTalk Desktop is an offline AI Text-to-Speech and Voice Cloning desktop application running locally on your GPU. Your license is non-exclusive, non-transferable, and bound to your registered Windows computer.</p>
-        <p><strong class="text-indigo-300">2. Responsible Voice Cloning:</strong> Users must obtain proper permission before cloning another person's voice and must not use generated audio for fraud, impersonation, or illegal purposes.</p>
-        <p><strong class="text-indigo-300">3. Local Privacy:</strong> All synthesis runs locally on your machine. No scripts or audio files are transmitted to external developer servers.</p>
-        <p><strong class="text-indigo-300">4. Support &amp; Contact:</strong> For licensing or technical support, contact Pheak Pheasa via Telegram (<a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">@pheakpheasa</a>), phone (+855 92 61 55 77), or email (<a href="mailto:pheakpheasa@hotmail.com" class="text-indigo-400 underline">pheakpheasa@hotmail.com</a>).</p>
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-7 border border-indigo-500/35 shadow-glow relative max-h-[88vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-3 mb-4 pr-1">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-lg shrink-0">📜</div>
+          <div>
+            <h3 id="terms-modal-title" class="text-base sm:text-lg font-extrabold text-white" data-i18n="terms_modal_heading">Terms &amp; Conditions / License Agreement</h3>
+            <p class="text-xs text-gray-400 mt-0.5">Terms &amp; Conditions • TexTalk Desktop v1.0.0 • <span class="text-indigo-300 font-mono">v1.0</span></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="terms-lang-btn" class="px-2.5 py-1.5 rounded-xl bg-surface hover:bg-surfaceLight border border-white/10 text-[11px] font-semibold text-indigo-300 cursor-pointer transition">ខ្មែរ / EN</button>
+          <button type="button" class="close-modal-btn p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer" aria-label="Close">✕</button>
+        </div>
       </div>
-      <div class="mt-5 flex justify-end">
-        <button type="button" class="close-modal-btn px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white cursor-pointer">Understood</button>
+
+      <!-- Key Notice Strip (matching TexTalk-Desktop TermsAndConditionsDialog) -->
+      <div class="mb-4 px-4 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed" data-i18n="terms_notice">
+        Important Notice: Each license is valid for one computer only, and cloning another person's voice without permission is strictly prohibited.
+      </div>
+
+      <!-- Official Khmer T&C Content (Verbatim 9 Sections from TexTalk-Desktop) -->
+      <div id="terms-body-km" class="hidden overflow-y-auto space-y-3 text-xs sm:text-[13px] text-gray-200 leading-[1.85] pr-2 bg-obsidian/65 border border-gray-800 rounded-2xl p-4 sm:p-5">
+        <p class="text-gray-300">
+          សូមអានលក្ខខណ្ឌប្រើប្រាស់ និងកិច្ចព្រមព្រៀងអាជ្ញាប័ណ្ណអ្នកប្រើប្រាស់ចុងក្រោយ (Terms &amp; Conditions / EULA)
+          នេះដោយប្រុងប្រយ័ត្ន មុនពេលដំណើរការ ឬប្រើប្រាស់កម្មវិធី <strong class="text-white">TexTalk Desktop (ជំនាន់ 1.0.0)</strong>។
+          ការប្រើប្រាស់កម្មវិធីមានន័យថា លោកអ្នកបានអាន យល់ និងយល់ព្រមគោរពតាមលក្ខខណ្ឌទាំងអស់ខាងក្រោម។
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">១. វិសាលភាពនៃកម្មវិធី និងសិទ្ធិប្រើប្រាស់</h4>
+        <p>
+          TexTalk Desktop គឺជាកម្មវិធីកុំព្យូទ័រសម្រាប់បំប្លែងអត្ថបទទៅជាសំឡេងដោយបញ្ញាសិប្បនិម្មិត (AI Text-to-Speech)
+          និងការចម្លងទម្រង់សំឡេង (Voice Cloning) ដែលដំណើរការផ្ទាល់លើម៉ាស៊ីនកុំព្យូទ័រ (Offline / Local GPU)។
+          អ្នកអភិវឌ្ឍន៍ផ្តល់ជូនលោកអ្នកនូវសិទ្ធិប្រើប្រាស់ដែលមានកំណត់ មិនផ្តាច់មុខ
+          និងមិនអាចផ្ទេរសិទ្ធិបាន ស្របតាមលក្ខខណ្ឌនៃកិច្ចព្រមព្រៀងនេះ។
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">២. អាជ្ញាប័ណ្ណកម្មវិធី និងការចងភ្ជាប់ជាមួយឧបករណ៍ (License Terms)</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li><strong class="text-white">អាជ្ញាប័ណ្ណសម្រាប់កុំព្យូទ័រតែមួយគ្រឿង៖</strong> លេខកូដអាជ្ញាប័ណ្ណ (License Key) ដែលចេញដោយអ្នកអភិវឌ្ឍន៍ ត្រូវបានចងភ្ជាប់ជាមួយអត្តសញ្ញាណម៉ាស៊ីន (MAC Address និង Machine ID) នៃកុំព្យូទ័រតែមួយគ្រឿងប៉ុណ្ណោះ។ ហាមចែករំលែក លក់បន្ត ជួល ឬផ្ទេរ License Key ទៅប្រើប្រាស់លើកុំព្យូទ័រផ្សេងទៀត។</li>
+          <li><strong class="text-white">ប្រភេទ និងសុពលភាពអាជ្ញាប័ណ្ណ៖</strong> អាជ្ញាប័ណ្ណមានប្រភេទមានកាលកំណត់ (Expire Date) ឬប្រភេទប្រើប្រាស់ពេញមួយជីវិត (Lifetime) អាស្រ័យតាមការព្រមព្រៀងជាមួយអ្នកអភិវឌ្ឍន៍។ នៅពេលអាជ្ញាប័ណ្ណផុតកំណត់ លោកអ្នកត្រូវស្នើសុំ License Key ថ្មីដើម្បីបន្តប្រើប្រាស់។</li>
+          <li><strong class="text-white">សុចរិតភាពប្រព័ន្ធ និងម៉ោងកុំព្យូទ័រ៖</strong> ទិន្នន័យអាជ្ញាប័ណ្ណត្រូវបានបំប្លែងកូដសម្ងាត់ (Encrypted) និងផ្ទៀងផ្ទាត់ជាមួយម៉ោងប្រព័ន្ធកុំព្យូទ័រ និងទីតាំងដំឡើងកម្មវិធី។ ការកែប្រែម៉ោងកុំព្យូទ័រថយក្រោយ ការផ្លាស់ប្តូរទីតាំងដំឡើង ឬការព្យាយាមបំបែកសោ (Crack / Bypass / Reverse Engineering) ត្រូវបានហាមឃាត់យ៉ាងតឹងរ៉ឹង និងអាចបណ្តាលឱ្យអាជ្ញាប័ណ្ណឈប់ដំណើរការភ្លាមៗ។</li>
+          <li><strong class="text-white">ការផ្លាស់ប្តូរផ្នែករឹង ឬដំឡើង Windows ឡើងវិញ៖</strong> ការផ្លាស់ប្តូរ Network Card (MAC Address) ឬការដំឡើងប្រព័ន្ធប្រតិបត្តិការឡើងវិញ អាចធ្វើឱ្យអាជ្ញាប័ណ្ណបច្ចុប្បន្នលែងមានសុពលភាព។ សូមទាក់ទងអ្នកអភិវឌ្ឍន៍ជាមួយអត្តសញ្ញាណម៉ាស៊ីនរបស់លោកអ្នក ដើម្បីពិនិត្យ និងជួយដោះស្រាយ។</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">៣. ការយល់ព្រមសម្រាប់មុខងារចម្លងសំឡេង (Voice Cloning Consent)</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li>លោកអ្នកធានាថា ឯកសារសំឡេងគំរូ (Reference Audio) ដែលនាំចូលក្នុងកម្មវិធី គឺជាសំឡេងផ្ទាល់ខ្លួនរបស់លោកអ្នក ឬលោកអ្នកទទួលបានការអនុញ្ញាតជាលាយលក្ខណ៍អក្សរយ៉ាងច្បាស់លាស់ពីម្ចាស់សំឡេងដើម។</li>
+          <li>ហាមដាច់ខាតការចម្លងសំឡេងរបស់បុគ្គលផ្សេង បុគ្គលសាធារណៈ សិល្បករ ឬអ្នកនយោបាយ ដោយគ្មានការអនុញ្ញាតស្របច្បាប់។</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">៤. ការប្រើប្រាស់ដែលត្រូវបានហាមឃាត់ (Prohibited Uses)</h4>
+        <p class="text-gray-300">លោកអ្នកយល់ព្រមមិនប្រើប្រាស់កម្មវិធី ឬសំឡេងដែលបង្កើតឡើងសម្រាប់៖</p>
+        <ul class="list-disc pl-5 space-y-1 text-gray-300">
+          <li>ការបន្លំអត្តសញ្ញាណ ការឆបោក (Scam / Phishing) ឬការបំភាន់អ្នកដទៃ (Deepfake)។</li>
+          <li>ការបង្កើតព័ត៌មានក្លែងក្លាយ ការបរិហារកេរ្តិ៍ ការគំរាមកំហែង ឬសារញុះញង់ឱ្យមានការស្អប់ខ្ពើម។</li>
+          <li>ខ្លឹមសារខុសច្បាប់ អាសអាភាស ឬរំលោភសិទ្ធិឯកជនភាព និងកម្មសិទ្ធិបញ្ញារបស់អ្នកដទៃ។</li>
+        </ul>
+        <p class="text-gray-400 italic">
+          ចំណាំ៖ លោកអ្នកគួរបញ្ជាក់ឱ្យអ្នកស្តាប់ដឹងថាសំឡេងត្រូវបានបង្កើតដោយ AI នៅពេលតម្រូវដោយច្បាប់ ឬគោលការណ៍វេទិកាផ្សព្វផ្សាយ។
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">៥. កម្មសិទ្ធិបញ្ញា និងម៉ូដែលប្រភពបើកចំហភាគីទីបី</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li>កម្មវិធី TexTalk Desktop ចំណុចប្រទាក់អ្នកប្រើ (UI) កូដកម្មវិធី និងប្រព័ន្ធអាជ្ញាប័ណ្ណ គឺជាកម្មសិទ្ធិបញ្ញារបស់អ្នកអភិវឌ្ឍន៍ (<strong class="text-white">ភ័ក្ត ភាសា / Pheak Pheasa</strong>)។</li>
+          <li>ម៉ូដែល AI ប្រភពបើកចំហភាគីទីបី ស្ថិតក្រោមអាជ្ញាប័ណ្ណប្រភពបើកចំហ <strong class="text-white">Apache License 2.0</strong>។ អាជ្ញាប័ណ្ណនេះគ្របដណ្តប់តែលើម៉ូដែលបច្ចេកវិទ្យាប៉ុណ្ណោះ មិនផ្តល់សិទ្ធិលើសំឡេងរបស់បុគ្គលណាម្នាក់ឡើយ។</li>
+          <li>ឯកសារសំឡេង (Output Audio) ដែលលោកអ្នកបង្កើតដោយស្របច្បាប់ គឺជាកម្មសិទ្ធិ និងការទទួលខុសត្រូវរបស់លោកអ្នកផ្ទាល់។</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">៦. ភាពឯកជន និងការដំណើរការទិន្នន័យលើម៉ាស៊ីនផ្ទាល់</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li>អត្ថបទ សំឡេងគំរូ និងសំឡេងលទ្ធផល ត្រូវបានដំណើរការ និងរក្សាទុកផ្ទាល់លើកុំព្យូទ័ររបស់លោកអ្នក (Offline/Local) ដោយមិនមានការផ្ញើទិន្នន័យសំឡេង ឬអត្ថបទទៅកាន់ម៉ាស៊ីនមេខាងក្រៅឡើយ។</li>
+          <li>អ៊ីនធឺណិតត្រូវបានប្រើប្រាស់តែនៅពេលចាំបាច់ដើម្បីទាញយកឯកសារម៉ូដែល AI (<code class="text-indigo-300 font-mono">audiovae.pth</code> និង <code class="text-indigo-300 font-mono">model.safetensors</code>) ប៉ុណ្ណោះ។</li>
+          <li>អត្តសញ្ញាណម៉ាស៊ីន (MAC Address / Machine ID) ត្រូវបានបំប្លែងកូដសម្ងាត់ និងប្រើសម្រាប់ផ្ទៀងផ្ទាត់អាជ្ញាប័ណ្ណតែប៉ុណ្ណោះ។</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">៧. ការបដិសេធការធានា និងដែនកំណត់នៃការទទួលខុសត្រូវ</h4>
+        <p class="text-gray-300">
+          កម្មវិធីនេះត្រូវបានផ្តល់ជូន «តាមសភាពជាក់ស្តែង» (AS-IS) ដោយគ្មានការធានាណាមួយឡើយ។
+          អ្នកប្រើប្រាស់ត្រូវទទួលខុសត្រូវទាំងស្រុងចំពោះខ្លឹមសារដែលខ្លួនបង្កើត និងផលវិបាកផ្លូវច្បាប់ទាំងឡាយ
+          ដែលកើតចេញពីការប្រើប្រាស់កម្មវិធី។ អ្នកអភិវឌ្ឍន៍មិនទទួលខុសត្រូវចំពោះការខូចខាតផ្ទាល់ ឬប្រយោលណាមួយឡើយ។
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">៨. ការបញ្ចប់សិទ្ធិប្រើប្រាស់ និងការធ្វើបច្ចុប្បន្នភាពលក្ខខណ្ឌ</h4>
+        <p class="text-gray-300">
+          ក្នុងករណីមានការរំលោភលើលក្ខខណ្ឌណាមួយនៃកិច្ចព្រមព្រៀងនេះ អ្នកអភិវឌ្ឍន៍មានសិទ្ធិបញ្ចប់សិទ្ធិប្រើប្រាស់
+          និងបដិសេធការបន្តអាជ្ញាប័ណ្ណ។ លក្ខខណ្ឌនេះអាចត្រូវបានធ្វើបច្ចុប្បន្នភាពនៅពេលអនាគត
+          ហើយកម្មវិធីអាចតម្រូវឱ្យលោកអ្នកយល់ព្រមម្តងទៀតសម្រាប់ជំនាន់ថ្មី។
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">៩. ព័ត៌មានទំនាក់ទំនងអ្នកអភិវឌ្ឍន៍</h4>
+        <p class="text-gray-300">
+          • អ្នកអភិវឌ្ឍន៍៖ <strong class="text-white">ភ័ក្ត ភាសា (Pheak Pheasa)</strong><br />
+          • Telegram៖ <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">@pheakpheasa</a><br />
+          • ទូរស័ព្ទ៖ <a href="tel:+85592615577" class="text-sky-400 underline">+855 92 61 55 77</a><br />
+          • អ៊ីមែល៖ <a href="mailto:pheakpheasa@hotmail.com" class="text-sky-400 underline">pheakpheasa@hotmail.com</a><br />
+          • © 2026 TexTalk Desktop. All rights reserved.
+        </p>
+      </div>
+
+      <!-- English Counterpart (Exact 9 Sections from TexTalk-Desktop) -->
+      <div id="terms-body-en" class="overflow-y-auto space-y-3 text-xs sm:text-[13px] text-gray-200 leading-relaxed pr-2 bg-obsidian/65 border border-gray-800 rounded-2xl p-4 sm:p-5">
+        <p class="text-gray-300">
+          Please read these Terms &amp; Conditions / End-User License Agreement (EULA) carefully before installing or using
+          <strong class="text-white">TexTalk Desktop (v1.0.0)</strong>. By using the application, you confirm that you have read, understood, and agree to comply with all terms below.
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">1. Software Scope &amp; License Grant</h4>
+        <p class="text-gray-300">
+          TexTalk Desktop is an offline desktop application for AI Text-to-Speech and Voice Cloning running locally on your computer (Offline / Local GPU). The developer grants you a limited, non-exclusive, non-transferable right to use the software in accordance with this agreement.
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">2. Machine-Bound License Terms</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li><strong class="text-white">Single-Computer License:</strong> Each License Key issued by the developer is bound to the hardware identity (MAC Address and Machine ID) of one computer only. Sharing, reselling, renting, or transferring a License Key to another computer is prohibited.</li>
+          <li><strong class="text-white">License Type &amp; Validity:</strong> Licenses are issued either with an Expiration Date or as a Lifetime license according to your agreement with the developer. Once expired, a new License Key is required to continue using the app.</li>
+          <li><strong class="text-white">System Integrity &amp; Clock Verification:</strong> License data is encrypted and verified against system time and install location. Rolling back the system clock, moving the installation path, or attempting to crack, bypass, or reverse engineer the software is strictly prohibited and may immediately invalidate your license.</li>
+          <li><strong class="text-white">Hardware Changes or OS Reinstall:</strong> Replacing a network card (MAC Address) or reinstalling Windows may invalidate your existing license. Please contact the developer with your machine identity for verification and assistance.</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">3. Voice Cloning Consent</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li>You warrant that any Reference Audio imported into the software is your own voice or that you have obtained explicit written permission from the original voice owner.</li>
+          <li>Cloning the voice of any other individual, public figure, artist, or politician without lawful permission is strictly prohibited.</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">4. Prohibited Uses</h4>
+        <p class="text-gray-300">You agree not to use the application or generated audio for:</p>
+        <ul class="list-disc pl-5 space-y-1 text-gray-300">
+          <li>Impersonation, fraud (Scam / Phishing), or deceptive media (Deepfake).</li>
+          <li>Disinformation, defamation, threats, or hate speech.</li>
+          <li>Illegal, obscene, or privacy/intellectual-property-infringing content.</li>
+        </ul>
+        <p class="text-gray-400 italic">
+          Note: You should disclose to listeners that audio was AI-generated whenever required by law or platform policies.
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">5. Intellectual Property &amp; Third-Party Open-Source Model</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li>TexTalk Desktop, its user interface (UI), software code, and licensing system are the intellectual property of the developer (<strong class="text-white">Pheak Pheasa / ភ័ក្ត ភាសា</strong>).</li>
+          <li>The third-party open-source AI model is governed by the <strong class="text-white">Apache License 2.0</strong>. This license covers only the model technology and does not grant rights over any person's voice.</li>
+          <li>Output audio lawfully generated by you belongs to you and remains your sole responsibility.</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">6. Privacy &amp; Local On-Device Processing</h4>
+        <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+          <li>All scripts, reference audio, and generated audio are processed and stored locally on your computer (Offline/Local) without transmitting text or audio to external servers.</li>
+          <li>Internet access is only needed when downloading the offline AI model files (<code class="text-indigo-300 font-mono">audiovae.pth</code> and <code class="text-indigo-300 font-mono">model.safetensors</code>).</li>
+          <li>Your machine identity (MAC Address / Machine ID) is encrypted and used strictly for license verification.</li>
+        </ul>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">7. Disclaimer of Warranties &amp; Limitation of Liability</h4>
+        <p class="text-gray-300">
+          This software is provided "AS-IS" without warranty of any kind. Users bear full responsibility for all generated content and any legal consequences arising from its use. The developer is not liable for any direct or indirect damages.
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">8. Termination &amp; Terms Updates</h4>
+        <p class="text-gray-300">
+          In the event of any violation of this agreement, the developer reserves the right to terminate usage rights and refuse license renewal. These terms may be updated in future versions, which may require renewed acceptance.
+        </p>
+
+        <h4 class="text-indigo-400 font-bold text-sm pt-2">9. Developer Contact Information</h4>
+        <p class="text-gray-300">
+          • Developer: <strong class="text-white">Pheak Pheasa (ភ័ក្ត ភាសា)</strong><br />
+          • Telegram: <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">@pheakpheasa</a><br />
+          • Phone: <a href="tel:+85592615577" class="text-sky-400 underline">+855 92 61 55 77</a><br />
+          • Email: <a href="mailto:pheakpheasa@hotmail.com" class="text-sky-400 underline">pheakpheasa@hotmail.com</a><br />
+          • © 2026 TexTalk Desktop. All rights reserved.
+        </p>
+      </div>
+
+      <div class="mt-4 flex justify-end">
+        <button type="button" class="close-modal-btn px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white cursor-pointer" data-i18n="terms_close_btn">Understood</button>
       </div>
     </div>
   </div>
@@ -1744,6 +1905,7 @@
         post3_t: 'Synthesize 100% Offline',
         post3_d: 'Paste your script, optionally attach a WAV/MP3 voice clone sample, click Add work, and enjoy studio-grade 24kHz audio!',
         dev_eyebrow: 'Meet the Creator',
+        dev_display_name: 'Pheak Pheasa',
         dev_title: 'Crafted by Pheak Pheasa',
         dev_subtitle: 'Direct support, custom offline licensing, and continuous updates straight from the software developer behind TexTalk Desktop.',
         dev_role_label: 'Software Developer • TexTalk Creator',
@@ -1757,6 +1919,9 @@
         dev_btn_tg: 'Chat on Telegram',
         dev_btn_email: 'Send Email',
         dev_btn_tools: 'More Developer Tools →',
+        terms_modal_heading: 'Terms & Conditions / License Agreement',
+        terms_notice: 'Important Notice: Each license is valid for one computer only, and cloning another person\'s voice without permission is strictly prohibited.',
+        terms_close_btn: 'Understood',
         faq_title: 'Frequently Asked Questions',
         faq1_q: 'Why does TexTalk require a dedicated NVIDIA GPU?',
         faq1_a: 'TexTalk runs high-definition offline AI voice synthesis directly on your computer. A dedicated NVIDIA GPU ensures fast, studio-quality audio generation without slowing down your PC.',
@@ -1774,7 +1939,7 @@
       },
       km: {
         nav_back: 'ឧបករណ៍ទាំងអស់',
-        nav_sub: 'ដោយ ភ័ក្រ្ត ភាសា',
+        nav_sub: 'ដោយ ភ័ក្ត ភាសា',
         nav_preview: 'សាកល្បង',
         nav_features: 'មុខងារ',
         nav_download: 'ទាញយក',
@@ -1785,7 +1950,7 @@
         hero_badge: 'TexTalk Desktop ជំនាន់ 1.0.0 • សំឡេង AI 100% Offline • Windows x64',
         hero_title_1: 'បំប្លែងអត្ថបទជាសំឡេង AI កម្រិតស្ទូឌីយោ',
         hero_title_2: 'ដំណើរការ 100% Offline លើ GPU របស់អ្នក។',
-        hero_desc: 'បង្កើតដោយ Pheak Pheasa — បំប្លែងអត្ថបទជាសំឡេងធម្មជាតិ 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ និងរក្សាភាពឯកជនទាំងស្រុង លើ NVIDIA GPU របស់អ្នក។',
+        hero_desc: 'បង្កើតដោយ ភ័ក្ត ភាសា — បំប្លែងអត្ថបទជាសំឡេងធម្មជាតិ 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ និងរក្សាភាពឯកជនទាំងស្រុង លើ NVIDIA GPU របស់អ្នក។',
         hero_download_btn: 'ទាញយកសម្រាប់ Windows',
         hero_try_preview: 'សាកល្បងផ្ទៃកម្មវិធី',
         hero_meet_dev: 'ស្គាល់អ្នកអភិវឌ្ឍន៍',
@@ -1849,7 +2014,8 @@
         post3_t: 'ផលិតសំឡេង 100% Offline',
         post3_d: 'បញ្ចូលអត្ថបទ ជ្រើសរើសសំឡេងគំរូ WAV/MP3 ប្រសិនបើត្រូវការ រួចចុច Add work ដើម្បីបង្កើតសំឡេង 24kHz!',
         dev_eyebrow: 'ស្គាល់អ្នកអភិវឌ្ឍន៍',
-        dev_title: 'បង្កើត និងអភិវឌ្ឍដោយ Pheak Pheasa',
+        dev_display_name: 'ភ័ក្ត ភាសា',
+        dev_title: 'បង្កើត និងអភិវឌ្ឍដោយ ភ័ក្ត ភាសា',
         dev_subtitle: 'ទទួលបានជំនួយបច្ចេកទេសផ្ទាល់ អាជ្ញាប័ណ្ណប្រើប្រាស់ Offline និងការអាប់ដេតថ្មីៗពីអ្នកអភិវឌ្ឍន៍កម្មវិធី TexTalk Desktop។',
         dev_role_label: 'អ្នកអភិវឌ្ឍន៍កម្មវិធី • អ្នកបង្កើត TexTalk',
         dev_full_role: 'អ្នកអភិវឌ្ឍន៍កម្មវិធី និងអ្នកបង្កើត TexTalk',
@@ -1862,6 +2028,9 @@
         dev_btn_tg: 'ជជែកតាម Telegram',
         dev_btn_email: 'ផ្ញើអ៊ីមែល',
         dev_btn_tools: 'មើលឧបករណ៍ផ្សេងទៀត →',
+        terms_modal_heading: 'លក្ខខណ្ឌប្រើប្រាស់ និងកិច្ចព្រមព្រៀងអាជ្ញាប័ណ្ណ',
+        terms_notice: 'ចំណាំសំខាន់៖ អាជ្ញាប័ណ្ណប្រើបានសម្រាប់តែកុំព្យូទ័រមួយគ្រឿងប៉ុណ្ណោះ និងហាមចម្លងសំឡេងអ្នកដទៃដោយគ្មានការអនុញ្ញាត។',
+        terms_close_btn: 'យល់ព្រម / បិទ',
         faq_title: 'សំណួរដែលសួរញឹកញាប់',
         faq1_q: 'ហេតុអ្វីបានជា TexTalk ត្រូវការ NVIDIA GPU?',
         faq1_a: 'TexTalk ដំណើរការការផលិតសំឡេង AI កម្រិតខ្ពស់ផ្ទាល់លើម៉ាស៊ីនកុំព្យូទ័រ។ ការប្រើប្រាស់ NVIDIA GPU ជួយឱ្យការបង្កើតសំឡេងមានល្បឿនលឿន និងគុណភាពខ្ពស់។',
@@ -1874,7 +2043,7 @@
         faq5_q: 'តើកម្មវិធីដំឡើងនៅទីណា ហើយត្រូវដាក់ថត models នៅត្រង់ណា?',
         faq5_a: 'លំនាំដើម TexTalk ដំឡើងនៅ C:\\Users\\<ឈ្មោះអ្នកប្រើ>\\AppData\\Local\\Programs\\TexTalk។ សូមបង្កើតថត models\\ ក្បែរ TexTalk.exe ហើយចម្លងឯកសារម៉ូដែលសំឡេងទាំង ២ ចូលក្នុងនោះ។',
         cta_title: 'ត្រៀមខ្លួនបង្កើតសំឡេង AI ដោយគ្មានដែនកំណត់ហើយឬនៅ?',
-        cta_desc: 'ទាញយក TexTalk Desktop ថ្ងៃនេះ ឬទាក់ទងអ្នកអភិវឌ្ឍន៍ Pheak Pheasa ផ្ទាល់តាម Telegram សម្រាប់អាជ្ញាប័ណ្ណ និងជំនួយបច្ចេកទេស។',
+        cta_desc: 'ទាញយក TexTalk Desktop ថ្ងៃនេះ ឬទាក់ទងអ្នកអភិវឌ្ឍន៍ ភ័ក្ត ភាសា ផ្ទាល់តាម Telegram សម្រាប់អាជ្ញាប័ណ្ណ និងជំនួយបច្ចេកទេស។',
         cta_dl: 'ទាញយក v1.0.0',
       },
     };
@@ -2365,11 +2534,14 @@
           }
         });
         $('#lang-label').text(lang === 'en' ? 'EN / ខ្មែរ' : 'ខ្មែរ / EN');
+        $('#terms-body-km').toggleClass('hidden', lang !== 'km');
+        $('#terms-body-en').toggleClass('hidden', lang === 'km');
+        $('#terms-lang-btn').text(lang === 'km' ? 'Switch to EN' : 'អានជាភាសាខ្មែរ');
         localStorage.setItem('app_language', lang);
         renderInstallStep(activeInstallStep, false);
       }
 
-      $('#lang-toggle-btn').on('click', function () {
+      $('#lang-toggle-btn, #terms-lang-btn').on('click', function () {
         const nextLang = currentLang === 'en' ? 'km' : 'en';
         applyLanguage(nextLang);
         showToast(nextLang === 'km' ? 'បានប្តូរទៅភាសាខ្មែរ' : 'Switched to English', 'info');
