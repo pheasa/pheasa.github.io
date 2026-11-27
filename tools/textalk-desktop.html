@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TexTalk Desktop — Offline AI Text-to-Speech & Voice Cloning Studio</title>
+  <meta name="description" content="Download TexTalk Desktop v1.0.0 — an offline, NVIDIA CUDA GPU-accelerated AI Text-to-Speech and Voice Cloning desktop studio powered by VoxCPM2." />
+  <meta name="theme-color" content="#070a13" />
+  <meta property="og:title" content="TexTalk Desktop — Offline AI Voice Synthesis Studio" />
+  <meta property="og:description" content="Studio-grade 24kHz AI Text-to-Speech, zero-shot voice cloning, and batch synthesis running 100% offline on your NVIDIA GPU." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts: Inter + JetBrains Mono + Noto Sans Khmer -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070a13',
+            surface: '#0f1626',
+            surfaceLight: '#172036',
+            line: '#1e293b',
+            brand: {
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            accent: {
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Khmer', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            glow: '0 0 45px -10px rgba(99, 102, 241, 0.55)',
+            glowPurple: '0 0 50px -12px rgba(168, 85, 247, 0.5)',
+            card: '0 24px 60px -22px rgba(0, 0, 0, 0.85)',
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'beam': 'beamSlide 5s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.65' },
+              '50%': { opacity: '1' },
+            },
+            beamSlide: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '100%': { backgroundPosition: '200% 50%' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- jQuery 3.7.1 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <!-- Three.js r128 (3D WebGL Engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+  <!-- Vanilla Tilt.js (3D Interactive Card Tilt) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #070a13;
+      color: #f8fafc;
+      overflow-x: hidden;
+      font-family: 'Inter', 'Noto Sans Khmer', 'Segoe UI', sans-serif;
+    }
+
+    body.lang-km {
+      font-family: 'Noto Sans Khmer', 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    /* Subtle architectural dot + grid overlay */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.055) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 55%, transparent 100%);
+    }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(15, 22, 38, 0.78) 0%, rgba(11, 16, 29, 0.72) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(7, 10, 19, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+    }
+
+    /* Mouse-following radial spotlight card */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(420px circle at var(--mx) var(--my), rgba(99, 102, 241, 0.16), transparent 60%);
+      z-index: 0;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Gradient text */
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 40%, #c084fc 80%, #34d399 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Primary button glow + sweep */
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 45%, #9333ea 100%);
+      background-size: 200% 200%;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-position 0.45s ease;
+    }
+    .btn-primary-glow:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 38px -8px rgba(99, 102, 241, 0.75);
+    }
+
+    /* Animated gradient border frame */
+    .gradient-border-wrap {
+      position: relative;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.5), rgba(168, 85, 247, 0.35), rgba(16, 185, 129, 0.35));
+      padding: 1px;
+      border-radius: 1.75rem;
+    }
+
+    /* 3D Canvas wrapper */
+    #hero-3d-canvas {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    #hero-3d-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* 3D perspective studio card */
+    .studio-3d-stage {
+      perspective: 1400px;
+    }
+    .studio-window-card {
+      transform-style: preserve-3d;
+      box-shadow:
+        0 34px 95px -20px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(99, 102, 241, 0.24),
+        0 0 70px -20px rgba(99, 102, 241, 0.35);
+    }
+
+    /* Active navbar pill indicator */
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(99, 102, 241, 0.2);
+      box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.35);
+    }
+
+    /* Animated audio equalizer bars */
+    .eq-bar {
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #c084fc 0%, #6366f1 100%);
+      transition: height 0.12s ease;
+    }
+    .eq-playing .eq-bar {
+      animation: eqBounce 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.22); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Install step card active style */
+    .install-step-btn {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .install-step-btn.active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(147, 51, 234, 0.14));
+      border-color: rgba(129, 140, 248, 0.55);
+      box-shadow: 0 10px 30px -12px rgba(99, 102, 241, 0.55);
+    }
+    .install-step-btn.active .step-num-badge {
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .install-thumb-btn.active {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+      opacity: 1;
+    }
+
+    /* Screenshot smooth transition */
+    #install-preview-img {
+      transition: opacity 0.22s ease, transform 0.28s ease;
+    }
+    #install-preview-img.is-swapping {
+      opacity: 0;
+      transform: scale(0.985);
+    }
+
+    /* Scroll reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a13;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+      border: 2px solid #070a13;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4f46e5;
+    }
+
+    /* FAQ chevron rotation */
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      color: #818cf8;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-50 antialiased selection:bg-indigo-500/40 selection:text-white">
+
+  <!-- Top Reading Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Ambient background radial glows -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-20" aria-hidden="true">
+    <div class="absolute -top-44 -left-36 w-[600px] h-[600px] rounded-full bg-indigo-600/20 blur-[150px]"></div>
+    <div class="absolute top-1/3 -right-44 w-[540px] h-[540px] rounded-full bg-purple-600/15 blur-[150px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-[500px] h-[500px] rounded-full bg-emerald-500/10 blur-[160px]"></div>
+    <div class="absolute inset-0 bg-grid-pattern opacity-70"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING NAVIGATION BAR                                               -->
+  <!-- ===================================================================== -->
+  <header id="top-nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <!-- Brand Logo + Back to Tools Hub -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 hover:text-white transition group" title="Back to Developer Tools">
+            <svg class="w-3.5 h-3.5 text-indigo-400 group-hover:-translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            <span class="hidden sm:inline" data-i18n="nav_back">All Tools</span>
+          </a>
+
+          <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+
+          <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-600 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h2" />
+                <path d="M6 8v8" />
+                <path d="M10 4v16" />
+                <path d="M14 7v10" />
+                <path d="M18 9v6" />
+                <path d="M22 12h-2" />
+              </svg>
+              <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-obsidian"></span>
+            </div>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">TexTalk</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">v1.0.0</span>
+              </div>
+              <p class="text-[11px] text-gray-400 hidden lg:block" data-i18n="nav_sub">Desktop AI Voice Studio</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 bg-surface/70 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-md">
+          <a href="#preview" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_preview">Studio Preview</a>
+          <a href="#features" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_features">Features</a>
+          <a href="#download" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_download">Download</a>
+          <a href="#setup" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_setup">Install Guide</a>
+          <a href="#faq" class="nav-link px-3.5 py-1.5 text-xs lg:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_faq">FAQ</a>
+        </nav>
+
+        <!-- Actions: Language Switcher + Download CTA -->
+        <div class="flex items-center gap-2">
+          <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface/85 hover:bg-surfaceLight border border-white/10 text-xs font-semibold text-gray-200 transition cursor-pointer" title="Switch Language (English / Khmer)">
+            <svg class="w-3.5 h-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="lang-label">EN / ខ្មែរ</span>
+          </button>
+
+          <a href="#download" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary-glow text-sm font-semibold text-white shadow-glow">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="nav_cta">Download</span>
+          </a>
+
+          <!-- Mobile menu button -->
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl bg-surface/80 border border-white/10 text-gray-300 hover:text-white cursor-pointer" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden glass-nav border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+      <a href="../index.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-indigo-300 hover:bg-white/5" data-i18n="nav_back">All Tools</a>
+      <a href="#preview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_preview">Studio Preview</a>
+      <a href="#features" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_features">Features</a>
+      <a href="#download" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_download">Download</a>
+      <a href="#setup" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_setup">Install Guide</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_faq">FAQ</a>
+      <a href="#download" class="mobile-nav-link mt-2 flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl btn-primary-glow text-sm font-semibold text-white">
+        <span data-i18n="hero_download_btn">Download for Windows</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION WITH FULL INTERACTIVE THREE.JS 3D ACOUSTIC CORE          -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative min-h-screen pt-24 pb-16 lg:pt-28 lg:pb-24 flex items-center overflow-hidden">
+    <!-- Full-bleed Interactive 3D WebGL Background Canvas -->
+    <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full z-0" aria-label="Interactive 3D Acoustic Neural Core"></canvas>
+
+    <!-- Gradient vignette for clean readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-transparent to-obsidian pointer-events-none z-0"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/50 to-transparent pointer-events-none z-0"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Live Release Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-indigo-500/35 text-xs font-medium text-indigo-200 shadow-glow">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span data-i18n="hero_badge">TexTalk Desktop v1.0.0 • Powered by VoxCPM2 • Windows x64</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.07]">
+            <span class="block text-white" data-i18n="hero_title_1">Studio-Grade AI Voice</span>
+            <span class="block text-gradient mt-1.5" data-i18n="hero_title_2">100% Offline on Your GPU.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-gray-300/95 max-w-2xl leading-relaxed" data-i18n="hero_desc">
+            Transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice, direct speaking tone in plain language, and batch-render long scripts locally on your NVIDIA CUDA GPU.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button type="button" data-trigger-download="installer" class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl btn-primary-glow text-white font-bold text-base shadow-glow cursor-pointer">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9L10.35 19.5v-7.05H3v6zm8.25 1.17L21 21v-8.55h-9.75v7.17zm0-15.24v7.22H21V3l-9.75 1.38z"/>
+              </svg>
+              <span class="text-left leading-tight">
+                <span class="block" data-i18n="hero_download_btn">Download for Windows</span>
+                <span class="block text-[11px] font-normal text-indigo-100/90 font-mono">TexTalk-Setup.exe • v1.0.0 • ~322 MB</span>
+              </span>
+            </button>
+
+            <a href="#preview" class="inline-flex items-center gap-2.5 px-5 py-4 rounded-2xl glass-panel hover:bg-surfaceLight/90 border border-white/15 text-sm sm:text-base font-semibold text-gray-100 transition">
+              <svg class="w-5 h-5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span data-i18n="hero_try_preview">Try Interactive Studio</span>
+            </a>
+
+            <a href="#setup" class="inline-flex items-center gap-2 px-4 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-gray-200 hover:text-white transition">
+              <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h5M8 16h6"/></svg>
+              <span data-i18n="hero_install_guide">Install Guide</span>
+            </a>
+          </div>
+
+          <!-- Key Spec Chips -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl">
+            <div class="glass-panel rounded-2xl px-4 py-3 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-gray-400" data-i18n="stat_engine">AI Engine</div>
+              <div class="text-sm font-extrabold text-white mt-0.5">VoxCPM2</div>
+            </div>
+            <div class="glass-panel rounded-2xl px-4 py-3 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-gray-400" data-i18n="stat_audio">Output Quality</div>
+              <div class="text-sm font-extrabold text-indigo-300 mt-0.5">24kHz WAV</div>
+            </div>
+            <div class="glass-panel rounded-2xl px-4 py-3 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-gray-400" data-i18n="stat_privacy">Execution</div>
+              <div class="text-sm font-extrabold text-emerald-400 mt-0.5" data-i18n="stat_offline">100% Offline</div>
+            </div>
+            <div class="glass-panel rounded-2xl px-4 py-3 border border-white/10">
+              <div class="text-[11px] uppercase tracking-wider text-gray-400" data-i18n="stat_limit">Script Limit</div>
+              <div class="text-sm font-extrabold text-purple-300 mt-0.5">5,000 Chars</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-side 3D Interactive HUD Controller -->
+        <div class="lg:col-span-5 flex flex-col items-end justify-end mt-4 lg:mt-48">
+          <div class="glass-panel rounded-2xl p-4 sm:p-5 w-full max-w-sm border border-indigo-500/30 shadow-card">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-300" data-i18n="hud_title">3D Neural Voice Core</span>
+              </div>
+              <span class="text-[11px] font-mono text-gray-400" data-i18n="hud_drag">Drag to orbit</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-3">
+              <button type="button" data-orb-mode="calm" class="orb-mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/50 bg-indigo-500/20 text-white transition cursor-pointer">
+                Calm
+              </button>
+              <button type="button" data-orb-mode="speaking" class="orb-mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition cursor-pointer">
+                Speaking
+              </button>
+              <button type="button" data-orb-mode="clone" class="orb-mode-btn px-2.5 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 transition cursor-pointer">
+                Clone Pulse
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] font-mono text-gray-400 pt-2.5 border-t border-white/10">
+              <span>CUDA FP16 / 24kHz</span>
+              <span id="orb-hz-readout" class="text-emerald-400">24,000 Hz • IDLE</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll down indicator -->
+    <a href="#preview" class="hidden md:flex flex-col items-center gap-1.5 absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-gray-400 hover:text-indigo-300 transition">
+      <span class="text-[11px] font-mono uppercase tracking-widest" data-i18n="scroll_explore">Explore Studio</span>
+      <svg class="w-5 h-5 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE 3D STUDIO PREVIEW (FAITHFUL TEXTALK DESKTOP UI SIMULATOR) -->
+  <!-- ===================================================================== -->
+  <section id="preview" class="relative py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="preview_eyebrow">Interactive App Preview</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="preview_title">Inside TexTalk Desktop Studio</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="preview_desc">
+          Designed with a distraction-free Flowbite dark workspace. Test the live interface right here — write a script, pick a voice style, and queue a simulated synthesis job.
+        </p>
+      </div>
+
+      <!-- 3D Tilt Desktop App Mockup -->
+      <div class="studio-3d-stage max-w-5xl mx-auto reveal-on-scroll">
+        <div id="studio-tilt-card" class="studio-window-card rounded-3xl bg-obsidian border border-gray-800 overflow-hidden" data-tilt data-tilt-max="4" data-tilt-speed="600" data-tilt-glare="true" data-tilt-max-glare="0.1">
+
+          <!-- Native Windows Title Bar + App Header -->
+          <div class="bg-[#0c1220] border-b border-gray-800 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="flex items-center gap-1.5 mr-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/85"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400/85"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400/85"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white">〰</span>
+                <span class="font-bold text-sm text-white">Textalk</span>
+                <span class="px-2 py-0.5 rounded-md bg-gray-800 text-gray-300 text-[11px] font-medium">TexTalk Desktop</span>
+              </div>
+            </div>
+
+            <!-- Interactive Mockup Navigation Tabs -->
+            <div class="flex items-center gap-1 bg-surface p-1 rounded-xl border border-gray-800">
+              <button type="button" data-studio-tab="studio" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition cursor-pointer">
+                🎙️ Studio
+              </button>
+              <button type="button" data-studio-tab="queue" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer">
+                📋 Work Queue (<span id="mock-queue-count">2</span>)
+              </button>
+              <button type="button" data-studio-tab="about" class="studio-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer">
+                ℹ️ About
+              </button>
+            </div>
+
+            <!-- License Status Badge -->
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>CUDA Ready • Lifetime</span>
+            </div>
+          </div>
+
+          <!-- TAB 1: STUDIO -->
+          <div id="studio-pane-studio" class="studio-pane p-5 sm:p-7 bg-obsidian space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-bold text-white">Text-to-Speech Synthesis Studio</h3>
+              <span class="text-xs font-mono text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-lg">VoxCPM2 • 24kHz PCM WAV</span>
+            </div>
+
+            <!-- Title & Voice Control -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sim-title" class="block text-xs font-semibold text-gray-400 mb-1.5">Title (Optional)</label>
+                <input id="sim-title" type="text" value="Product Launch Narration" class="w-full rounded-xl bg-surface border border-gray-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 px-3.5 py-2.5 text-sm text-gray-100 outline-none transition" />
+              </div>
+              <div>
+                <label for="sim-voice" class="block text-xs font-semibold text-gray-400 mb-1.5">Voice Control Instruction (Optional)</label>
+                <input id="sim-voice" type="text" value="Warm, confident studio narrator, crisp pacing" class="w-full rounded-xl bg-surface border border-gray-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 px-3.5 py-2.5 text-sm text-gray-100 outline-none transition" />
+              </div>
+            </div>
+
+            <!-- Quick Style Presets -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-gray-500 mr-1">Style presets:</span>
+              <button type="button" class="voice-preset-chip px-2.5 py-1 rounded-lg bg-surface hover:bg-indigo-500/20 border border-gray-800 hover:border-indigo-500/40 text-xs text-gray-300 hover:text-indigo-200 transition cursor-pointer" data-preset="Warm, confident studio narrator, crisp pacing">Warm Narrator</button>
+              <button type="button" class="voice-preset-chip px-2.5 py-1 rounded-lg bg-surface hover:bg-indigo-500/20 border border-gray-800 hover:border-indigo-500/40 text-xs text-gray-300 hover:text-indigo-200 transition cursor-pointer" data-preset="Energetic podcast host with cheerful intonation">Podcast Host</button>
+              <button type="button" class="voice-preset-chip px-2.5 py-1 rounded-lg bg-surface hover:bg-indigo-500/20 border border-gray-800 hover:border-indigo-500/40 text-xs text-gray-300 hover:text-indigo-200 transition cursor-pointer" data-preset="Calm, slow cinematic documentary voice, deep tone">Documentary</button>
+              <button type="button" class="voice-preset-chip px-2.5 py-1 rounded-lg bg-surface hover:bg-indigo-500/20 border border-gray-800 hover:border-indigo-500/40 text-xs text-gray-300 hover:text-indigo-200 transition cursor-pointer" data-preset="Clear educational lecturer, friendly and articulate">Lecturer</button>
+            </div>
+
+            <!-- Script Textarea -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="sim-script" class="text-xs font-semibold text-gray-400">Script Text *</label>
+                <span id="sim-char-counter" class="text-xs font-mono text-indigo-400">174 / 5000</span>
+              </div>
+              <textarea id="sim-script" rows="3" maxlength="5000" class="w-full rounded-xl bg-surface border border-gray-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 px-3.5 py-3 text-sm text-gray-100 leading-relaxed outline-none transition resize-none">Welcome to TexTalk Desktop. Generate natural, broadcast-ready speech and clone reference voices completely offline on your NVIDIA GPU with zero cloud subscriptions.</textarea>
+            </div>
+
+            <!-- Reference Audio Chip + Action Row -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-gray-800/80">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-surface border border-indigo-500/30 text-xs text-gray-200">
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                  <span id="sim-ref-name" class="font-mono">studio_reference_clean.wav</span>
+                  <button id="sim-toggle-ref" type="button" class="ml-1 px-2 py-0.5 rounded bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 font-semibold transition cursor-pointer">Toggle</button>
+                </div>
+                <span id="sim-status-label" class="text-xs font-mono text-emerald-400">Ready</span>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <button id="sim-preview-audio-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs sm:text-sm font-semibold text-gray-200 transition cursor-pointer">
+                  <span>▶</span>
+                  <span id="sim-preview-btn-text">Test Voice Audio</span>
+                </button>
+                <button id="sim-add-work-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-primary-glow text-xs sm:text-sm font-bold text-white cursor-pointer">
+                  <span>+ Add Work</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Equalizer Visualizer Bar -->
+            <div id="sim-eq-bar" class="flex items-center justify-between gap-4 px-4 py-3 rounded-2xl bg-surface/90 border border-gray-800">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-mono text-gray-400">24kHz MONITOR</span>
+                <span id="sim-eq-state" class="px-2 py-0.5 rounded bg-gray-800 text-[10px] font-mono text-gray-300">STANDBY</span>
+              </div>
+              <div id="sim-eq-bars" class="flex items-center gap-1 h-7"></div>
+              <span class="text-xs font-mono text-indigo-300 hidden sm:inline">-1.0 dB Peak Norm</span>
+            </div>
+          </div>
+
+          <!-- TAB 2: WORK QUEUE -->
+          <div id="studio-pane-queue" class="studio-pane hidden p-5 sm:p-7 bg-obsidian space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-base sm:text-lg font-bold text-white">Task Queue History</h3>
+                <span id="mock-queue-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold">2 Tasks</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-studio-tab="studio" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition cursor-pointer">+ New Work</button>
+                <span class="px-3 py-1.5 rounded-lg bg-surface border border-gray-800 text-xs font-mono text-gray-400">📁 Downloads/Textalk</span>
+              </div>
+            </div>
+
+            <div id="mock-queue-list" class="space-y-3">
+              <!-- Task 1 -->
+              <div class="p-4 rounded-2xl bg-surface border border-gray-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold">Completed</span>
+                    <span class="text-sm font-bold text-white">Intro Voiceover — Khmer &amp; English</span>
+                  </div>
+                  <p class="text-xs text-gray-400 font-mono">24kHz WAV • -1.0 dB Normalized • 00:18 • Voice Cloned</p>
+                </div>
+                <button type="button" class="mock-play-task px-3.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 text-xs font-semibold transition cursor-pointer">▶ Play Preview</button>
+              </div>
+              <!-- Task 2 -->
+              <div class="p-4 rounded-2xl bg-surface border border-gray-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold">Completed</span>
+                    <span class="text-sm font-bold text-white">Documentary Chapter 01 (4,280 chars)</span>
+                  </div>
+                  <p class="text-xs text-gray-400 font-mono">24kHz WAV • Multi-segment Auto-stitch • 03:42</p>
+                </div>
+                <button type="button" class="mock-play-task px-3.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 text-xs font-semibold transition cursor-pointer">▶ Play Preview</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: ABOUT / HARDWARE -->
+          <div id="studio-pane-about" class="studio-pane hidden p-5 sm:p-7 bg-obsidian space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-white">System, Storage &amp; Developer Information</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-surface border border-gray-800 space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400">NVIDIA CUDA &amp; PyTorch Diagnostics</div>
+                <div class="text-xs font-mono text-gray-300 space-y-1.5">
+                  <p>● Engine: PyTorch CUDA + VoxCPM2 (OpenBMB)</p>
+                  <p>● Output Format: 24,000 Hz PCM WAV</p>
+                  <p>● Default Path: %LocalAppData%\Programs\TexTalk\TexTalk.exe</p>
+                  <p>● Persistence: Local SQLite + Encrypted Registry</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-surface border border-gray-800 space-y-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-purple-400">Developer &amp; Support</div>
+                <div class="text-xs font-mono text-gray-300 space-y-1.5">
+                  <p>● Developer: Pheak Pheasa (Software Developer)</p>
+                  <p>● Telegram: @pheakpheasa</p>
+                  <p>● Email: pheakpheasa@hotmail.com</p>
+                  <p>● Version: v1.0.0 • © 2026 TexTalk Desktop</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CORE FEATURES BENTO GRID (3D TILT + SPOTLIGHT CARDS)                  -->
+  <!-- ===================================================================== -->
+  <section id="features" class="relative py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="feat_eyebrow">Engineered for Creators</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="feat_title">Everything You Need for Local AI Voice Production</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="feat_desc">
+          Built with PySide6 (Qt 6), PyTorch CUDA, and OpenBMB VoxCPM2 — compiled into a sleek standalone Windows desktop application.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-indigo-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f1_title">100% Offline CUDA GPU Power</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f1_desc">
+            VoxCPM2 loads once into your dedicated NVIDIA GPU VRAM for rapid local inference. No internet required, no per-character API billing, and zero data leaves your PC.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-purple-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
+          <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f2_title">Zero-Shot Voice Cloning</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f2_desc">
+            Select any clean WAV or MP3 reference audio clip to replicate vocal timbre and speaking cadence. Preview your reference directly inside the Studio before synthesizing.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-sky-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f3_title">Natural Voice Control</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f3_desc">
+            Direct tone, pacing, warmth, and style with Title Instructions and Voice Control Instructions — ideal for audiobooks, YouTube narration, podcasts, and tutorials.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-emerald-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f4_title">24kHz Broadcast-Ready WAV</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f4_desc">
+            Every output is automatically resampled to 24,000 Hz, peak-normalized to -1.0 dB, and saved neatly into your customizable Downloads/Textalk folder.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-amber-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h8"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f5_title">Smart Background Work Queue</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f5_desc">
+            Queue multiple scripts up to 5,000 characters each with automatic segmentation, live progress tracking, built-in audio playback, SQLite history, and system tray mode.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-tilt spotlight-card glass-panel rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-rose-500/40 transition reveal-on-scroll" data-tilt data-tilt-max="7" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.12">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f6_title">Encrypted Machine-Bound Licensing</h3>
+          <p class="text-sm text-gray-400 leading-relaxed" data-i18n="f6_desc">
+            Secure hardware-bound offline license activation with encrypted Windows Registry storage, single-instance protection, and fast direct activation via Telegram.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- DOWNLOAD CENTER & LIVE SYSTEM COMPATIBILITY CHECKER                   -->
+  <!-- ===================================================================== -->
+  <section id="download" class="relative py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="dl_eyebrow">Public Release • v1.0.0</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="dl_title">Download TexTalk Desktop</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="dl_desc">
+          Grab the official Windows 64-bit installer along with the required openbmb/VoxCPM2 model weights for full offline synthesis.
+        </p>
+      </div>
+
+      <!-- Live Browser Compatibility Banner -->
+      <div id="sys-check-banner" class="max-w-5xl mx-auto mb-8 glass-panel rounded-2xl p-4 sm:p-5 border border-indigo-500/25 flex flex-wrap items-center justify-between gap-4 reveal-on-scroll">
+        <div class="flex items-center gap-3.5">
+          <div id="sys-check-icon" class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-gray-400" data-i18n="sys_detected_label">Your Device Detection</div>
+            <div id="sys-check-text" class="text-sm font-semibold text-white mt-0.5">Scanning platform &amp; WebGL GPU renderer...</div>
+          </div>
+        </div>
+        <span id="sys-check-badge" class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Checking...</span>
+      </div>
+
+      <!-- Dual Download Cards -->
+      <div class="grid lg:grid-cols-12 gap-6 max-w-5xl mx-auto">
+
+        <!-- Card A: Main Windows Installer -->
+        <div class="lg:col-span-7 gradient-border-wrap shadow-glow reveal-on-scroll">
+          <div class="spotlight-card h-full rounded-[1.7rem] bg-surface/95 p-7 sm:p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 px-4 py-1.5 bg-gradient-to-l from-indigo-600 to-purple-600 text-[11px] font-bold uppercase tracking-wider text-white rounded-bl-2xl" data-i18n="dl_recommended">Recommended</div>
+
+            <div class="flex items-center gap-3.5 mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-glow">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9L10.35 19.5v-7.05H3v6zm8.25 1.17L21 21v-8.55h-9.75v7.17zm0-15.24v7.22H21V3l-9.75 1.38z"/></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-white">Windows 64-bit Installer</h3>
+                <p class="text-xs font-mono text-indigo-300">TexTalk-Setup.exe • Nuitka + Inno Setup</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-gray-300 leading-relaxed mb-6" data-i18n="dl_card_desc">
+              Self-contained modern wizard installer. Installs TexTalk cleanly into your local Programs folder (%LocalAppData%\Programs\TexTalk) with Desktop shortcut and clean uninstaller support.
+            </p>
+
+            <!-- File Specs -->
+            <div class="grid grid-cols-3 gap-3 mb-6">
+              <div class="rounded-xl bg-obsidian/80 border border-gray-800 p-3">
+                <div class="text-[11px] text-gray-400">Version</div>
+                <div class="text-sm font-mono font-bold text-white mt-0.5">1.0.0</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/80 border border-gray-800 p-3">
+                <div class="text-[11px] text-gray-400">Size</div>
+                <div class="text-sm font-mono font-bold text-white mt-0.5">~322 MB</div>
+              </div>
+              <div class="rounded-xl bg-obsidian/80 border border-gray-800 p-3">
+                <div class="text-[11px] text-gray-400">OS</div>
+                <div class="text-sm font-mono font-bold text-white mt-0.5">Win 10/11 x64</div>
+              </div>
+            </div>
+
+            <!-- Download Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button type="button" data-trigger-download="installer" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl btn-primary-glow text-white font-bold text-sm sm:text-base shadow-glow cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dl_btn_installer">Download TexTalk-Setup.exe</span>
+              </button>
+              <a id="releases-link" href="https://github.com/pheasa/pheasa.github.io/releases" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-obsidian/70 hover:bg-surfaceLight border border-gray-700 text-sm font-semibold text-gray-200 transition">
+                <span>GitHub Releases</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card B: Required VoxCPM2 Offline Model Weights -->
+        <div class="lg:col-span-5 spotlight-card glass-panel rounded-3xl p-7 border border-white/10 flex flex-col justify-between reveal-on-scroll">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white" data-i18n="model_title">VoxCPM2 Model Weights</h3>
+                <p class="text-xs font-mono text-purple-300">openbmb/VoxCPM2 (Hugging Face)</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-gray-400 leading-relaxed mb-5" data-i18n="model_desc">
+              Place these two offline weight files inside the models/ folder next to TexTalk.exe. Config &amp; tokenizer JSONs are already built into the app!
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+              <a href="https://huggingface.co/openbmb/VoxCPM2/resolve/main/model.safetensors" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-obsidian/80 hover:bg-surfaceLight border border-gray-800 hover:border-indigo-500/40 transition group">
+                <div>
+                  <div class="text-xs font-mono font-semibold text-white group-hover:text-indigo-300">model.safetensors</div>
+                  <div class="text-[11px] text-gray-500">VoxCPM2 Primary Acoustic Model</div>
+                </div>
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+              <a href="https://huggingface.co/openbmb/VoxCPM2/resolve/main/audiovae.pth" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3 rounded-xl bg-obsidian/80 hover:bg-surfaceLight border border-gray-800 hover:border-purple-500/40 transition group">
+                <div>
+                  <div class="text-xs font-mono font-semibold text-white group-hover:text-purple-300">audiovae.pth</div>
+                  <div class="text-[11px] text-gray-500">Neural Audio VAE Decoder</div>
+                </div>
+                <svg class="w-4 h-4 text-gray-400 group-hover:text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- CLI Copy Snippet -->
+          <div class="rounded-xl bg-obsidian border border-gray-800 p-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-gray-400">Or download via Python CLI</span>
+              <button type="button" id="copy-hf-cmd" class="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer">Copy</button>
+            </div>
+            <code id="hf-cmd-text" class="block text-[11px] font-mono text-gray-300 overflow-x-auto whitespace-nowrap pb-1">python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='openbmb/VoxCPM2', local_dir='./models')"</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Requirements Bar -->
+      <div class="max-w-5xl mx-auto mt-6 glass-panel rounded-2xl p-5 sm:p-6 border border-white/10 reveal-on-scroll">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-4" data-i18n="req_title">System Requirements</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400 font-bold">✓</span>
+            <div>
+              <div class="font-semibold text-white">Operating System</div>
+              <div class="text-xs text-gray-400">Windows 10 or 11 (64-bit x64)</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400 font-bold">✓</span>
+            <div>
+              <div class="font-semibold text-white">Dedicated GPU (Required)</div>
+              <div class="text-xs text-gray-400">NVIDIA CUDA GPU (6 GB+ VRAM rec.)</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400 font-bold">✓</span>
+            <div>
+              <div class="font-semibold text-white">Storage &amp; Memory</div>
+              <div class="text-xs text-gray-400">16 GB RAM • ≥ 325 MB App + Model Space</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400 font-bold">✓</span>
+            <div>
+              <div class="font-semibold text-white">Default Install Path</div>
+              <div class="text-xs text-gray-400 font-mono">%LocalAppData%\Programs\TexTalk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE VISUAL 5-STEP INSTALLATION WALKTHROUGH + POST-SETUP       -->
+  <!-- ===================================================================== -->
+  <section id="setup" class="relative py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="setup_eyebrow">Visual Installation Guide</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="setup_title">Step-by-Step Windows Setup Walkthrough</h2>
+        <p class="mt-3 text-gray-400 text-base sm:text-lg" data-i18n="setup_desc">
+          Follow the 5 quick screens in the TexTalk Setup Wizard below. Click any step or screenshot to inspect full-size details.
+        </p>
+      </div>
+
+      <!-- Interactive Stepper + Live Screenshot Frame -->
+      <div class="max-w-6xl mx-auto glass-panel rounded-3xl p-5 sm:p-7 lg:p-8 border border-indigo-500/25 shadow-card reveal-on-scroll">
+        <div class="grid lg:grid-cols-12 gap-7 items-start">
+
+          <!-- Left Column: 5 Interactive Step Selectors -->
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <span class="text-xs font-mono uppercase tracking-wider text-indigo-300" data-i18n="wizard_label">Setup Wizard • 5 Steps</span>
+              <span id="install-step-counter" class="text-xs font-mono text-gray-400">Step 1 / 5</span>
+            </div>
+
+            <!-- Step 1 -->
+            <button type="button" data-install-step="0" class="install-step-btn active w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
+              <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white" data-i18n="ws1_t">Select Destination Location</div>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="ws1_d">Confirm the default folder (%LocalAppData%\Programs\TexTalk) requiring at least 324.6 MB, then click Next.</p>
+              </div>
+            </button>
+
+            <!-- Step 2 -->
+            <button type="button" data-install-step="1" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
+              <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white" data-i18n="ws2_t">Create Desktop Shortcut</div>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="ws2_d">Keep "Create a desktop shortcut" checked for fast access from your desktop, then click Next.</p>
+              </div>
+            </button>
+
+            <!-- Step 3 -->
+            <button type="button" data-install-step="2" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
+              <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white" data-i18n="ws3_t">Ready to Install</div>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="ws3_d">Review your chosen destination path and shortcut options, then click Install to begin.</p>
+              </div>
+            </button>
+
+            <!-- Step 4 -->
+            <button type="button" data-install-step="3" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
+              <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white" data-i18n="ws4_t">Installing TexTalk.exe</div>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="ws4_d">Wait briefly while Setup extracts TexTalk.exe and configures your application shortcuts.</p>
+              </div>
+            </button>
+
+            <!-- Step 5 -->
+            <button type="button" data-install-step="4" class="install-step-btn w-full text-left p-3.5 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-500/35 flex items-start gap-3.5 cursor-pointer">
+              <span class="step-num-badge w-8 h-8 rounded-xl bg-surface border border-white/10 text-gray-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">05</span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-white" data-i18n="ws5_t">Finish &amp; Launch TexTalk</div>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed" data-i18n="ws5_d">Leave "Launch TexTalk" ticked and click Finish to start TexTalk Desktop immediately!</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Right Column: Elevated Visual Preview Showcase -->
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="rounded-2xl bg-[#0b101d] border border-gray-800 overflow-hidden shadow-card">
+              <!-- Showcase Header -->
+              <div class="px-4 py-3 bg-[#10182b] border-b border-gray-800 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shrink-0"></span>
+                  <span id="install-preview-caption" class="text-xs sm:text-sm font-semibold text-white truncate">Step 01 — Select Destination Location</span>
+                </div>
+                <button type="button" id="open-lightbox-btn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-indigo-500/20 border border-white/10 hover:border-indigo-500/40 text-[11px] font-semibold text-gray-300 hover:text-indigo-200 transition cursor-pointer shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                  <span data-i18n="btn_zoom">Zoom</span>
+                </button>
+              </div>
+
+              <!-- Active Screenshot Display -->
+              <div class="relative bg-gradient-to-b from-slate-900/90 to-obsidian p-3 sm:p-5 flex items-center justify-center min-h-[260px] sm:min-h-[380px] group cursor-zoom-in" id="install-img-stage">
+                <img
+                  id="install-preview-img"
+                  src="./assets/textalk/install-step-1-destination.png"
+                  alt="TexTalk Setup Step 1 — Select Destination Location"
+                  class="max-h-[400px] w-auto rounded-xl shadow-2xl border border-white/15 object-contain"
+                />
+                <div class="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-xl bg-obsidian/85 border border-white/15 text-[11px] font-medium text-gray-200 pointer-events-none backdrop-blur-md">
+                  Click image to expand
+                </div>
+              </div>
+
+              <!-- Progress + Prev / Next Controls -->
+              <div class="px-4 py-3 bg-[#10182b] border-t border-gray-800 flex items-center justify-between gap-4">
+                <div class="flex-1 h-1.5 rounded-full bg-gray-800 overflow-hidden">
+                  <div id="install-progress-fill" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 transition-all duration-300" style="width: 20%"></div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" id="install-prev-btn" class="px-3 py-1.5 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs font-semibold text-gray-200 transition cursor-pointer">
+                    ← <span data-i18n="btn_prev">Prev</span>
+                  </button>
+                  <button type="button" id="install-next-btn" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition cursor-pointer">
+                    <span data-i18n="btn_next">Next</span> →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 Quick Thumbnail Strip -->
+            <div class="grid grid-cols-5 gap-2.5">
+              <button type="button" data-install-step="0" class="install-thumb-btn active rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition bg-obsidian p-1 cursor-pointer" title="Step 1: Destination">
+                <img src="./assets/textalk/install-step-1-destination.png" alt="Step 1 Thumbnail" class="w-full h-14 object-cover rounded-lg" />
+              </button>
+              <button type="button" data-install-step="1" class="install-thumb-btn rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition bg-obsidian p-1 cursor-pointer" title="Step 2: Shortcut">
+                <img src="./assets/textalk/install-step-2-shortcuts.png" alt="Step 2 Thumbnail" class="w-full h-14 object-cover rounded-lg" />
+              </button>
+              <button type="button" data-install-step="2" class="install-thumb-btn rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition bg-obsidian p-1 cursor-pointer" title="Step 3: Ready">
+                <img src="./assets/textalk/install-step-3-ready.png" alt="Step 3 Thumbnail" class="w-full h-14 object-cover rounded-lg" />
+              </button>
+              <button type="button" data-install-step="3" class="install-thumb-btn rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition bg-obsidian p-1 cursor-pointer" title="Step 4: Installing">
+                <img src="./assets/textalk/install-step-4-installing.png" alt="Step 4 Thumbnail" class="w-full h-14 object-cover rounded-lg" />
+              </button>
+              <button type="button" data-install-step="4" class="install-thumb-btn rounded-xl overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition bg-obsidian p-1 cursor-pointer" title="Step 5: Complete">
+                <img src="./assets/textalk/install-step-5-complete.png" alt="Step 5 Thumbnail" class="w-full h-14 object-cover rounded-lg" />
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Post-Install 3-Step Activation & Offline Launch Flow -->
+      <div class="max-w-6xl mx-auto mt-8 grid md:grid-cols-3 gap-5">
+        <div class="spotlight-card glass-panel rounded-2xl p-6 border border-white/10 reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-3.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-glow">A</div>
+            <h3 class="font-bold text-white" data-i18n="post1_t">Add VoxCPM2 Weights</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="post1_d">
+            Copy model.safetensors and audiovae.pth into the models/ folder inside your TexTalk directory (%LocalAppData%\Programs\TexTalk\models\).
+          </p>
+        </div>
+
+        <div class="spotlight-card glass-panel rounded-2xl p-6 border border-white/10 reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-3.5">
+            <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-glowPurple">B</div>
+            <h3 class="font-bold text-white" data-i18n="post2_t">Activate Your License</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="post2_d">
+            Accept Terms &amp; Conditions on first launch, copy your encrypted PC Request Key, and send it to @pheakpheasa on Telegram to receive your key.
+          </p>
+        </div>
+
+        <div class="spotlight-card glass-panel rounded-2xl p-6 border border-white/10 reveal-on-scroll">
+          <div class="flex items-center gap-3 mb-3.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-mono font-bold text-sm flex items-center justify-center">C</div>
+            <h3 class="font-bold text-white" data-i18n="post3_t">Synthesize 100% Offline</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="post3_d">
+            Paste your script, optionally attach a WAV/MP3 voice clone sample, click Add work, and enjoy studio-grade 24kHz audio!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FAQ ACCORDION (JQUERY INTERACTIVE)                                    -->
+  <!-- ===================================================================== -->
+  <section id="faq" class="relative py-20 lg:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal-on-scroll">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-gray-300 text-xs font-semibold uppercase tracking-wider mb-3">FAQ</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white" data-i18n="faq_title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-3 reveal-on-scroll">
+        <!-- FAQ 1 -->
+        <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
+            <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq1_q">Why does TexTalk require a dedicated NVIDIA CUDA GPU?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed" data-i18n="faq1_a">
+            TexTalk runs the full OpenBMB VoxCPM2 neural speech synthesis and AudioVAE decoder locally on your machine. A dedicated NVIDIA GPU with CUDA acceleration ensures fast, studio-quality generation without freezing your system.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
+            <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq2_q">Does TexTalk upload my scripts or cloned voices to the cloud?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed" data-i18n="faq2_a">
+            Never. Once the VoxCPM2 weights are placed in the local models folder and your license is activated, TexTalk operates 100% offline. Your scripts, reference audio clips, and exported WAV files stay strictly on your own computer.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
+            <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq3_q">How do I obtain a license key after installing?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed" data-i18n="faq3_a">
+            On first launch, TexTalk generates an encrypted hardware Request Key. Simply copy it and message the developer directly on Telegram (@pheakpheasa) or email pheakpheasa@hotmail.com to receive your machine-bound license key (time-limited or lifetime).
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
+            <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq4_q">What audio formats are supported for Voice Cloning and Export?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed" data-i18n="faq4_a">
+            You can load clean WAV or MP3 files as your voice clone reference audio. All synthesized outputs are exported as uncompressed 24kHz WAV files normalized to -1.0 dB peak amplitude and saved inside your chosen Textalk output folder.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
+            <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq5_q">Where does TexTalk install and where do I place the models folder?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed" data-i18n="faq5_a">
+            By default, TexTalk Setup installs to C:\Users\&lt;YourName&gt;\AppData\Local\Programs\TexTalk. Create a models\ folder right next to TexTalk.exe and copy model.safetensors and audiovae.pth inside it.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT / LICENSE CTA BANNER                                          -->
+  <!-- ===================================================================== -->
+  <section class="relative py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+      <div class="relative rounded-3xl p-8 sm:p-10 overflow-hidden border border-indigo-500/35 bg-gradient-to-br from-indigo-950/85 via-surface to-purple-950/75 shadow-glow">
+        <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="cta_title">Ready to Unlock Offline AI Voices?</h2>
+            <p class="mt-2 text-sm sm:text-base text-gray-300" data-i18n="cta_desc">
+              Download TexTalk Desktop today or contact developer Pheak Pheasa directly on Telegram for licensing, demos, and priority support.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white font-bold text-sm transition shadow-lg">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+              <span>Telegram @pheakpheasa</span>
+            </a>
+            <button type="button" data-trigger-download="installer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white text-obsidian hover:bg-indigo-50 font-bold text-sm transition cursor-pointer">
+              <span data-i18n="cta_dl">Download v1.0.0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/10 bg-[#05070e] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">〰</div>
+            <span class="text-base font-extrabold text-white">TexTalk Desktop</span>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed max-w-xs">
+            Offline local-GPU AI Text-to-Speech &amp; Voice Cloning desktop studio powered by OpenBMB VoxCPM2.
+          </p>
+        </div>
+
+        <div class="text-xs text-gray-400 space-y-2">
+          <div class="font-semibold text-white uppercase tracking-wider text-[11px] mb-2">Developer &amp; Contact</div>
+          <p>Developer: <span class="text-gray-200">Pheak Pheasa</span></p>
+          <p>Email: <a href="mailto:pheakpheasa@hotmail.com" class="text-indigo-400 hover:underline">pheakpheasa@hotmail.com</a></p>
+          <p>Phone: <a href="tel:+85592615577" class="text-indigo-400 hover:underline">+855 92 61 55 77</a></p>
+        </div>
+
+        <div class="text-xs text-gray-400 space-y-2">
+          <div class="font-semibold text-white uppercase tracking-wider text-[11px] mb-2">Links</div>
+          <div class="flex flex-wrap gap-3">
+            <a href="../index.html" class="hover:text-white transition">Developer Tools</a>
+            <span>•</span>
+            <a id="footer-releases-link" href="https://github.com/pheasa/pheasa.github.io/releases" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Releases</a>
+            <span>•</span>
+            <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Telegram</a>
+            <span>•</span>
+            <a href="https://huggingface.co/openbmb/VoxCPM2" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">VoxCPM2 Model</a>
+            <span>•</span>
+            <button type="button" id="open-terms-btn" class="text-indigo-400 hover:text-indigo-300 cursor-pointer">Terms &amp; EULA</button>
+          </div>
+          <p class="pt-3 text-gray-500">© 2026 TexTalk Desktop • Pheak Pheasa. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DOWNLOAD THANK-YOU & POST-INSTALL MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="download-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-indigo-500/35 shadow-glow relative">
+      <button type="button" class="close-modal-btn absolute top-4 right-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer" aria-label="Close">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div>
+          <h3 id="dl-modal-title" class="text-lg font-extrabold text-white">Downloading TexTalk Desktop v1.0.0</h3>
+          <p class="text-xs font-mono text-emerald-400">TexTalk-Setup.exe • Windows 64-bit</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-gray-300 leading-relaxed mb-4">
+        Your download should start automatically from GitHub Releases. While it downloads, here is your quick setup checklist:
+      </p>
+
+      <ol class="space-y-2.5 text-xs sm:text-sm text-gray-300 mb-5 bg-obsidian/70 border border-gray-800 rounded-2xl p-4">
+        <li><strong class="text-white">1. Run Setup:</strong> Launch <code class="text-indigo-300 font-mono">TexTalk-Setup.exe</code> and follow the 5-step wizard.</li>
+        <li><strong class="text-white">2. Add Weights:</strong> Download <a href="https://huggingface.co/openbmb/VoxCPM2" target="_blank" rel="noopener noreferrer" class="text-purple-300 underline">VoxCPM2 weights</a> into <code class="text-indigo-300 font-mono">models/</code> next to <code class="text-indigo-300 font-mono">TexTalk.exe</code>.</li>
+        <li><strong class="text-white">3. Activate Key:</strong> Message <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">@pheakpheasa</a> on Telegram with your Request Key.</li>
+      </ol>
+
+      <div class="flex flex-wrap items-center justify-end gap-2.5">
+        <a id="modal-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white transition">Open Download Link</a>
+        <button type="button" class="close-modal-btn px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs sm:text-sm font-semibold text-gray-300 cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULLSCREEN SCREENSHOT LIGHTBOX MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="glass-panel rounded-3xl max-w-4xl w-full p-4 sm:p-6 border border-indigo-500/35 shadow-glow relative">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h3 id="lightbox-title" class="text-sm sm:text-base font-bold text-white truncate">Step 01 — Select Destination Location</h3>
+        <button type="button" class="close-modal-btn p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white cursor-pointer" aria-label="Close">✕</button>
+      </div>
+      <div class="bg-obsidian rounded-2xl p-2 sm:p-4 border border-gray-800 flex items-center justify-center">
+        <img id="lightbox-img" src="./assets/textalk/install-step-1-destination.png" alt="Expanded Setup Screenshot" class="max-h-[70vh] w-auto rounded-xl object-contain" />
+      </div>
+      <div class="flex items-center justify-between mt-4 gap-3">
+        <p id="lightbox-desc" class="text-xs sm:text-sm text-gray-300"></p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="lightbox-prev" class="px-3.5 py-2 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs font-semibold text-gray-200 cursor-pointer">← Prev</button>
+          <button type="button" id="lightbox-next" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TERMS & CONDITIONS MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-7 border border-indigo-500/35 shadow-glow relative max-h-[85vh] flex flex-col">
+      <button type="button" class="close-modal-btn absolute top-4 right-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer" aria-label="Close">✕</button>
+      <h3 id="terms-modal-title" class="text-lg font-extrabold text-white mb-1">Terms &amp; Conditions (EULA v1.0)</h3>
+      <p class="text-xs text-gray-400 mb-4">TexTalk Desktop • Proprietary License • Pheak Pheasa</p>
+      <div class="overflow-y-auto space-y-3 text-xs sm:text-sm text-gray-300 leading-relaxed pr-2">
+        <p><strong class="text-indigo-300">1. License Scope:</strong> TexTalk Desktop is an offline AI Text-to-Speech and Voice Cloning application running locally on your GPU using VoxCPM2. Your license is non-exclusive, non-transferable, and bound to your registered Windows hardware identity.</p>
+        <p><strong class="text-indigo-300">2. Responsible Voice Cloning:</strong> Users must obtain proper permission before cloning another person's voice and must not use generated audio for fraud, impersonation, or illegal purposes.</p>
+        <p><strong class="text-indigo-300">3. Local Privacy:</strong> All synthesis runs locally on your machine. No scripts or audio files are transmitted to external developer servers.</p>
+        <p><strong class="text-indigo-300">4. Support &amp; Contact:</strong> For licensing or technical support, contact Pheak Pheasa via Telegram (<a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-indigo-400 underline">@pheakpheasa</a>) or email (<a href="mailto:pheakpheasa@hotmail.com" class="text-indigo-400 underline">pheakpheasa@hotmail.com</a>).</p>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button type="button" class="close-modal-btn px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white cursor-pointer">Understood</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Floating Button -->
+  <button id="back-to-top-btn" type="button" class="fixed bottom-5 left-5 z-40 hidden w-11 h-11 rounded-2xl glass-panel border border-indigo-500/35 text-indigo-300 hover:text-white hover:bg-indigo-600/30 items-center justify-center shadow-glow transition cursor-pointer" aria-label="Back to top">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION CONFIG + THREE.JS 3D ENGINE + JQUERY INTERACTIONS         -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * PUBLIC RELEASE CONFIGURATION
+     * -------------------------------------------------------------------------
+     * Because TexTalk-Setup.exe is ~322 MB (exceeding GitHub's 100 MB git file
+     * limit), host it as a GitHub Release asset — NEVER commit it to git!
+     *
+     * Option A (Dedicated public release repo — RECOMMENDED):
+     *   installerUrl: 'https://github.com/pheasa/TexTalk-Release/releases/latest/download/TexTalk-Setup.exe'
+     *   releasesPageUrl: 'https://github.com/pheasa/TexTalk-Release/releases'
+     *
+     * Option B (GitHub Release inside pheasa.github.io):
+     *   Create a release tagged "textalk-v1.0.0" and upload TexTalk-Setup.exe
+     * =========================================================================
+     */
+    const APP_CONFIG = {
+      name: 'TexTalk Desktop',
+      version: '1.0.0',
+      installerFileName: 'TexTalk-Setup.exe',
+      installerUrl: 'https://github.com/pheasa/pheasa.github.io/releases/download/textalk-v1.0.0/TexTalk-Setup.exe',
+      releasesPageUrl: 'https://github.com/pheasa/pheasa.github.io/releases',
+      telegramUrl: 'https://t.me/pheakpheasa',
+    };
+
+    /**
+     * =========================================================================
+     * INSTALLATION WIZARD SCREENSHOT STEPS
+     * =========================================================================
+     */
+    const INSTALL_STEPS = [
+      {
+        img: './assets/textalk/install-step-1-destination.png',
+        en: {
+          title: 'Step 01 — Select Destination Location',
+          desc: 'Confirm the default folder (%LocalAppData%\\Programs\\TexTalk) requiring at least 324.6 MB of free space, then click Next.',
+        },
+        km: {
+          title: 'ជំហានទី ០១ — ជ្រើសរើសទីតាំងដំឡើង',
+          desc: 'បញ្ជាក់ថតដំឡើងលំនាំដើម (%LocalAppData%\\Programs\\TexTalk) ដែលត្រូវការទំហំទំនេរយ៉ាងតិច 324.6 MB រួចចុច Next។',
+        },
+      },
+      {
+        img: './assets/textalk/install-step-2-shortcuts.png',
+        en: {
+          title: 'Step 02 — Select Additional Tasks',
+          desc: 'Keep "Create a desktop shortcut" checked so you can launch TexTalk Desktop easily, then click Next.',
+        },
+        km: {
+          title: 'ជំហានទី ០២ — បង្កើត Shortcut លើ Desktop',
+          desc: 'ទុកធីក "Create a desktop shortcut" ដើម្បីងាយស្រួលបើកកម្មវិធីពីអេក្រង់ដើម រួចចុច Next។',
+        },
+      },
+      {
+        img: './assets/textalk/install-step-3-ready.png',
+        en: {
+          title: 'Step 03 — Ready to Install',
+          desc: 'Review the destination location and desktop shortcut summary, then click Install to begin copying files.',
+        },
+        km: {
+          title: 'ជំហានទី ០៣ — ត្រៀមខ្លួនដំឡើង',
+          desc: 'ពិនិត្យមើលទីតាំងដំឡើង និងជម្រើស Shortcut ឡើងវិញ រួចចុច Install ដើម្បីចាប់ផ្តើមដំឡើង។',
+        },
+      },
+      {
+        img: './assets/textalk/install-step-4-installing.png',
+        en: {
+          title: 'Step 04 — Installing TexTalk.exe',
+          desc: 'Wait a few seconds while the setup wizard extracts TexTalk.exe to your computer.',
+        },
+        km: {
+          title: 'ជំហានទី ០៤ — កំពុងដំឡើង TexTalk.exe',
+          desc: 'សូមរង់ចាំមួយភ្លែតខណៈកម្មវិធីកំពុងពន្លា និងដំឡើងឯកសារ TexTalk.exe ចូលក្នុងកុំព្យូទ័រ។',
+        },
+      },
+      {
+        img: './assets/textalk/install-step-5-complete.png',
+        en: {
+          title: 'Step 05 — Complete & Launch TexTalk',
+          desc: 'Setup is complete! Keep "Launch TexTalk" checked and click Finish to open TexTalk Desktop.',
+        },
+        km: {
+          title: 'ជំហានទី ០៥ — បញ្ចប់ការដំឡើង និងបើកកម្មវិធី',
+          desc: 'ការដំឡើងបានជោគជ័យ! ទុកធីក "Launch TexTalk" រួចចុច Finish ដើម្បីបើកប្រើប្រាស់កម្មវិធីភ្លាមៗ។',
+        },
+      },
+    ];
+
+    /**
+     * =========================================================================
+     * BILINGUAL DICTIONARY (ENGLISH / KHMER — SYNCED WITH index.html)
+     * =========================================================================
+     */
+    const I18N = {
+      en: {
+        nav_back: 'All Tools',
+        nav_sub: 'Desktop AI Voice Studio',
+        nav_preview: 'Studio Preview',
+        nav_features: 'Features',
+        nav_download: 'Download',
+        nav_setup: 'Install Guide',
+        nav_faq: 'FAQ',
+        nav_cta: 'Download',
+        hero_badge: 'TexTalk Desktop v1.0.0 • Powered by VoxCPM2 • Windows x64',
+        hero_title_1: 'Studio-Grade AI Voice',
+        hero_title_2: '100% Offline on Your GPU.',
+        hero_desc: 'Transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice, direct speaking tone in plain language, and batch-render long scripts locally on your NVIDIA CUDA GPU.',
+        hero_download_btn: 'Download for Windows',
+        hero_try_preview: 'Try Interactive Studio',
+        hero_install_guide: 'Install Guide',
+        stat_engine: 'AI Engine',
+        stat_audio: 'Output Quality',
+        stat_privacy: 'Execution',
+        stat_offline: '100% Offline',
+        stat_limit: 'Script Limit',
+        hud_title: '3D Neural Voice Core',
+        hud_drag: 'Drag to orbit',
+        scroll_explore: 'Explore Studio',
+        preview_eyebrow: 'Interactive App Preview',
+        preview_title: 'Inside TexTalk Desktop Studio',
+        preview_desc: 'Designed with a distraction-free Flowbite dark workspace. Test the live interface right here — write a script, pick a voice style, and queue a simulated synthesis job.',
+        feat_eyebrow: 'Engineered for Creators',
+        feat_title: 'Everything You Need for Local AI Voice Production',
+        feat_desc: 'Built with PySide6 (Qt 6), PyTorch CUDA, and OpenBMB VoxCPM2 — compiled into a sleek standalone Windows desktop application.',
+        f1_title: '100% Offline CUDA GPU Power',
+        f1_desc: 'VoxCPM2 loads once into your dedicated NVIDIA GPU VRAM for rapid local inference. No internet required, no per-character API billing, and zero data leaves your PC.',
+        f2_title: 'Zero-Shot Voice Cloning',
+        f2_desc: 'Select any clean WAV or MP3 reference audio clip to replicate vocal timbre and speaking cadence. Preview your reference directly inside the Studio before synthesizing.',
+        f3_title: 'Natural Voice Control',
+        f3_desc: 'Direct tone, pacing, warmth, and style with Title Instructions and Voice Control Instructions — ideal for audiobooks, YouTube narration, podcasts, and tutorials.',
+        f4_title: '24kHz Broadcast-Ready WAV',
+        f4_desc: 'Every output is automatically resampled to 24,000 Hz, peak-normalized to -1.0 dB, and saved neatly into your customizable Downloads/Textalk folder.',
+        f5_title: 'Smart Background Work Queue',
+        f5_desc: 'Queue multiple scripts up to 5,000 characters each with automatic segmentation, live progress tracking, built-in audio playback, SQLite history, and system tray mode.',
+        f6_title: 'Encrypted Machine-Bound Licensing',
+        f6_desc: 'Secure hardware-bound offline license activation with encrypted Windows Registry storage, single-instance protection, and fast direct activation via Telegram.',
+        dl_eyebrow: 'Public Release • v1.0.0',
+        dl_title: 'Download TexTalk Desktop',
+        dl_desc: 'Grab the official Windows 64-bit installer along with the required openbmb/VoxCPM2 model weights for full offline synthesis.',
+        sys_detected_label: 'Your Device Detection',
+        dl_recommended: 'Recommended',
+        dl_card_desc: 'Self-contained modern wizard installer. Installs TexTalk cleanly into your local Programs folder (%LocalAppData%\\Programs\\TexTalk) with Desktop shortcut and clean uninstaller support.',
+        dl_btn_installer: 'Download TexTalk-Setup.exe',
+        model_title: 'VoxCPM2 Model Weights',
+        model_desc: 'Place these two offline weight files inside the models/ folder next to TexTalk.exe. Config & tokenizer JSONs are already built into the app!',
+        req_title: 'System Requirements',
+        setup_eyebrow: 'Visual Installation Guide',
+        setup_title: 'Step-by-Step Windows Setup Walkthrough',
+        setup_desc: 'Follow the 5 quick screens in the TexTalk Setup Wizard below. Click any step or screenshot to inspect full-size details.',
+        wizard_label: 'Setup Wizard • 5 Steps',
+        ws1_t: 'Select Destination Location',
+        ws1_d: 'Confirm the default folder (%LocalAppData%\\Programs\\TexTalk) requiring at least 324.6 MB, then click Next.',
+        ws2_t: 'Create Desktop Shortcut',
+        ws2_d: 'Keep "Create a desktop shortcut" checked for fast access from your desktop, then click Next.',
+        ws3_t: 'Ready to Install',
+        ws3_d: 'Review your chosen destination path and shortcut options, then click Install to begin.',
+        ws4_t: 'Installing TexTalk.exe',
+        ws4_d: 'Wait briefly while Setup extracts TexTalk.exe and configures your application shortcuts.',
+        ws5_t: 'Finish & Launch TexTalk',
+        ws5_d: 'Leave "Launch TexTalk" ticked and click Finish to start TexTalk Desktop immediately!',
+        btn_zoom: 'Zoom',
+        btn_prev: 'Prev',
+        btn_next: 'Next',
+        post1_t: 'Add VoxCPM2 Weights',
+        post1_d: 'Copy model.safetensors and audiovae.pth into the models/ folder inside your TexTalk directory (%LocalAppData%\\Programs\\TexTalk\\models\\).',
+        post2_t: 'Activate Your License',
+        post2_d: 'Accept Terms & Conditions on first launch, copy your encrypted PC Request Key, and send it to @pheakpheasa on Telegram to receive your key.',
+        post3_t: 'Synthesize 100% Offline',
+        post3_d: 'Paste your script, optionally attach a WAV/MP3 voice clone sample, click Add work, and enjoy studio-grade 24kHz audio!',
+        faq_title: 'Frequently Asked Questions',
+        faq1_q: 'Why does TexTalk require a dedicated NVIDIA CUDA GPU?',
+        faq1_a: 'TexTalk runs the full OpenBMB VoxCPM2 neural speech synthesis and AudioVAE decoder locally on your machine. A dedicated NVIDIA GPU with CUDA acceleration ensures fast, studio-quality generation without freezing your system.',
+        faq2_q: 'Does TexTalk upload my scripts or cloned voices to the cloud?',
+        faq2_a: 'Never. Once the VoxCPM2 weights are placed in the local models folder and your license is activated, TexTalk operates 100% offline. Your scripts, reference audio clips, and exported WAV files stay strictly on your own computer.',
+        faq3_q: 'How do I obtain a license key after installing?',
+        faq3_a: 'On first launch, TexTalk generates an encrypted hardware Request Key. Simply copy it and message the developer directly on Telegram (@pheakpheasa) or email pheakpheasa@hotmail.com to receive your machine-bound license key (time-limited or lifetime).',
+        faq4_q: 'What audio formats are supported for Voice Cloning and Export?',
+        faq4_a: 'You can load clean WAV or MP3 files as your voice clone reference audio. All synthesized outputs are exported as uncompressed 24kHz WAV files normalized to -1.0 dB peak amplitude and saved inside your chosen Textalk output folder.',
+        faq5_q: 'Where does TexTalk install and where do I place the models folder?',
+        faq5_a: 'By default, TexTalk Setup installs to C:\\Users\\<YourName>\\AppData\\Local\\Programs\\TexTalk. Create a models\\ folder right next to TexTalk.exe and copy model.safetensors and audiovae.pth inside it.',
+        cta_title: 'Ready to Unlock Offline AI Voices?',
+        cta_desc: 'Download TexTalk Desktop today or contact developer Pheak Pheasa directly on Telegram for licensing, demos, and priority support.',
+        cta_dl: 'Download v1.0.0',
+      },
+      km: {
+        nav_back: 'ឧបករណ៍ទាំងអស់',
+        nav_sub: 'កម្មវិធីបំប្លែងអត្ថបទជាសំឡេង AI',
+        nav_preview: 'សាកល្បងផ្ទៃកម្មវិធី',
+        nav_features: 'មុខងារសំខាន់ៗ',
+        nav_download: 'ទាញយក',
+        nav_setup: 'របៀបដំឡើង',
+        nav_faq: 'សំណួរញឹកញាប់',
+        nav_cta: 'ទាញយក',
+        hero_badge: 'TexTalk Desktop ជំនាន់ 1.0.0 • ប្រើប្រាស់ VoxCPM2 • Windows x64',
+        hero_title_1: 'បំប្លែងអត្ថបទជាសំឡេង AI កម្រិតស្ទូឌីយោ',
+        hero_title_2: 'ដំណើរការ 100% Offline លើ GPU របស់អ្នក។',
+        hero_desc: 'បំប្លែងអត្ថបទទៅជាសំឡេងធម្មជាតិកម្រិត 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ និងរក្សាភាពឯកជនទាំងស្រុង។ ចម្លងទម្រង់សំឡេង (Voice Cloning) និងដំណើរការផ្ទាល់លើ NVIDIA CUDA GPU របស់អ្នក។',
+        hero_download_btn: 'ទាញយកសម្រាប់ Windows',
+        hero_try_preview: 'សាកល្បងផ្ទៃកម្មវិធី',
+        hero_install_guide: 'មើលរបៀបដំឡើង',
+        stat_engine: 'ម៉ូដែល AI',
+        stat_audio: 'គុណភាពសំឡេង',
+        stat_privacy: 'ដំណើរការ',
+        stat_offline: '100% Offline',
+        stat_limit: 'ដែនកំណត់អត្ថបទ',
+        hud_title: 'ស្នូលសំឡេង 3D Neural',
+        hud_drag: 'អូសដើម្បីបង្វិល',
+        scroll_explore: 'ស្វែងយល់បន្ថែម',
+        preview_eyebrow: 'សាកល្បងផ្ទៃកម្មវិធីផ្ទាល់',
+        preview_title: 'ទិដ្ឋភាពខាងក្នុង TexTalk Desktop Studio',
+        preview_desc: 'រចនាឡើងដោយផ្ទៃងងឹតទំនើបងាយស្រួលប្រើ។ សាកល្បងបញ្ចូលអត្ថបទ ជ្រើសរើសរចនាបថសំឡេង និងបន្ថែមការងារទៅក្នុងជួររង់ចាំនៅទីនេះផ្ទាល់។',
+        feat_eyebrow: 'បង្កើតឡើងសម្រាប់អ្នកផលិតមាតិកា',
+        feat_title: 'គ្រប់មុខងារដែលអ្នកត្រូវការសម្រាប់ផលិតសំឡេង AI លើកុំព្យូទ័រ',
+        feat_desc: 'អភិវឌ្ឍដោយ PySide6 (Qt 6), PyTorch CUDA និង OpenBMB VoxCPM2 ជាកម្មវិធី Windows ដាច់ដោយឡែក។',
+        f1_title: 'ដំណើរការ 100% Offline លើ NVIDIA GPU',
+        f1_desc: 'ផ្ទុកម៉ូដែល VoxCPM2 តែម្តងក្នុង VRAM របស់ GPU សម្រាប់ល្បឿនលឿន មិនចាំបាច់មានអ៊ីនធឺណិត និងមិនបញ្ជូនទិន្នន័យចេញក្រៅឡើយ។',
+        f2_title: 'ការចម្លងទម្រង់សំឡេង (Voice Cloning)',
+        f2_desc: 'ជ្រើសរើសឯកសារសំឡេងគំរូ WAV ឬ MP3 ដើម្បីចម្លងសំឡេង និងចង្វាក់និយាយ ព្រមទាំងអាចស្តាប់សាកល្បងផ្ទាល់ក្នុងកម្មវិធី។',
+        f3_title: 'ការគ្រប់គ្រងសំឡេងដោយពាក្យបញ្ជា',
+        f3_desc: 'កំណត់អារម្មណ៍ ល្បឿន និងទម្រង់និយាយដោយសរសេរការណែនាំ ស័ក្តិសមសម្រាប់ YouTube, Podcast និងវីដេអូអប់រំ។',
+        f4_title: 'សំឡេង WAV កម្រិត 24kHz',
+        f4_desc: 'រាល់ឯកសារសំឡេងត្រូវបានបម្លែងទៅ 24,000 Hz លៃតម្រូវកម្រិតសំឡេង -1.0 dB និងរក្សាទុកស្វ័យប្រវត្តិក្នុងថត Downloads/Textalk។',
+        f5_title: 'ប្រព័ន្ធគ្រប់គ្រងជួរការងារ (Work Queue)',
+        f5_desc: 'ដាក់អត្ថបទច្រើនដល់ 5,000 តួអក្សរក្នុងមួយការងារ តាមដានវឌ្ឍនភាពផ្ទាល់ ស្តាប់សំឡេងក្នុងកម្មវិធី និងបង្រួមចូល System Tray។',
+        f6_title: 'អាជ្ញាប័ណ្ណសុវត្ថិភាពភ្ជាប់តាមម៉ាស៊ីន',
+        f6_desc: 'ការបើកដំណើរការអាជ្ញាប័ណ្ណដោយការអ៊ិនគ្រីបសុវត្ថិភាព រក្សាទុកក្នុង Windows Registry និងទទួលកូដរហ័សតាម Telegram។',
+        dl_eyebrow: 'ការចេញផ្សាយសាធារណៈ • v1.0.0',
+        dl_title: 'ទាញយក TexTalk Desktop',
+        dl_desc: 'ទាញយកកម្មវិធីដំឡើងផ្លូវការសម្រាប់ Windows 64-bit រួមជាមួយឯកសារម៉ូដែល VoxCPM2 សម្រាប់ប្រើប្រាស់ Offline។',
+        sys_detected_label: 'ការពិនិត្យឧបករណ៍របស់អ្នក',
+        dl_recommended: 'ណែនាំ',
+        dl_card_desc: 'កម្មវិធីដំឡើងស្វ័យប្រវត្តិទំនើប ដំឡើងចូលថត Programs (%LocalAppData%\\Programs\\TexTalk) ដោយបង្កើត Shortcut លើ Desktop និងងាយស្រួល Uninstall។',
+        dl_btn_installer: 'ទាញយក TexTalk-Setup.exe',
+        model_title: 'ឯកសារម៉ូដែល VoxCPM2',
+        model_desc: 'ដាក់ឯកសារទាំងពីរនេះចូលក្នុងថត models/ ក្បែរ TexTalk.exe។ ឯកសារកំណត់រចនាសម្ព័ន្ធ JSON មានភ្ជាប់ស្រាប់ក្នុងកម្មវិធី!',
+        req_title: 'តម្រូវការប្រព័ន្ធកុំព្យូទ័រ',
+        setup_eyebrow: 'មគ្គុទ្ទេសក៍ដំឡើងដោយរូបភាព',
+        setup_title: 'របៀបដំឡើងលើ Windows តាមជំហានងាយៗ',
+        setup_desc: 'អនុវត្តតាមជំហានទាំង ៥ នៃកម្មវិធីដំឡើង TexTalk ខាងក្រោម។ ចុចលើជំហាន ឬរូបភាពដើម្បីពង្រីកមើលឱ្យច្បាស់។',
+        wizard_label: 'កម្មវិធីដំឡើង • ៥ ជំហាន',
+        ws1_t: 'ជ្រើសរើសទីតាំងដំឡើង',
+        ws1_d: 'បញ្ជាក់ទីតាំងលំនាំដើម (%LocalAppData%\\Programs\\TexTalk) ដែលត្រូវការទំហំយ៉ាងតិច 324.6 MB រួចចុច Next។',
+        ws2_t: 'បង្កើត Shortcut លើ Desktop',
+        ws2_d: 'ទុកធីក "Create a desktop shortcut" ដើម្បីងាយស្រួលបើកកម្មវិធី រួចចុច Next។',
+        ws3_t: 'ត្រៀមខ្លួនដំឡើង',
+        ws3_d: 'ពិនិត្យមើលទីតាំង និងជម្រើសដែលបានកំណត់ រួចចុច Install ដើម្បីចាប់ផ្តើម។',
+        ws4_t: 'កំពុងដំឡើង TexTalk.exe',
+        ws4_d: 'រង់ចាំមួយភ្លែតខណៈកម្មវិធីកំពុងពន្លា និងដំឡើង TexTalk.exe ចូលកុំព្យូទ័រ។',
+        ws5_t: 'បញ្ចប់ និងបើកប្រើ TexTalk',
+        ws5_d: 'ទុកធីក "Launch TexTalk" រួចចុច Finish ដើម្បីបើកកម្មវិធីប្រើប្រាស់ភ្លាមៗ!',
+        btn_zoom: 'ពង្រីក',
+        btn_prev: 'មុន',
+        btn_next: 'បន្ទាប់',
+        post1_t: 'ដាក់ឯកសារម៉ូដែល VoxCPM2',
+        post1_d: 'ចម្លង model.safetensors និង audiovae.pth ដាក់ក្នុងថត models/ នៃទីតាំងដំឡើង (%LocalAppData%\\Programs\\TexTalk\\models\\)។',
+        post2_t: 'បើកដំណើរការអាជ្ញាប័ណ្ណ',
+        post2_d: 'យល់ព្រមលក្ខខណ្ឌប្រើប្រាស់ ចម្លង Request Key ហើយផ្ញើទៅ @pheakpheasa លើ Telegram ដើម្បីទទួលកូដអាជ្ញាប័ណ្ណ។',
+        post3_t: 'ផលិតសំឡេង 100% Offline',
+        post3_d: 'បញ្ចូលអត្ថបទ ជ្រើសរើសសំឡេងគំរូ WAV/MP3 ប្រសិនបើត្រូវការ រួចចុច Add work ដើម្បីបង្កើតសំឡេង 24kHz!',
+        faq_title: 'សំណួរដែលសួរញឹកញាប់',
+        faq1_q: 'ហេតុអ្វីបានជា TexTalk ត្រូវការ NVIDIA CUDA GPU?',
+        faq1_a: 'TexTalk ដំណើរការម៉ូដែល AI VoxCPM2 ផ្ទាល់លើម៉ាស៊ីនកុំព្យូទ័រ។ ការប្រើប្រាស់ NVIDIA GPU ដែលមាន CUDA ជួយឱ្យការបង្កើតសំឡេងមានល្បឿនលឿន និងគុណភាពខ្ពស់។',
+        faq2_q: 'តើ TexTalk មានផ្ញើអត្ថបទ ឬសំឡេងរបស់ខ្ញុំទៅអ៊ីនធឺណិតទេ?',
+        faq2_a: 'មិនមានឡើយ។ ក្រោយដាក់ឯកសារម៉ូដែល និងបើកអាជ្ញាប័ណ្ណរួច កម្មវិធីដំណើរការ 100% Offline លើកុំព្យូទ័ររបស់អ្នកផ្ទាល់។',
+        faq3_q: 'តើធ្វើដូចម្តេចដើម្បីទទួលបានកូដអាជ្ញាប័ណ្ណ (License Key)?',
+        faq3_a: 'ពេលបើកកម្មវិធីដំបូង កម្មវិធីនឹងបង្កើត Request Key។ សូមចម្លងហើយផ្ញើទៅកាន់អ្នកអភិវឌ្ឍន៍តាម Telegram (@pheakpheasa) ឬអ៊ីមែល pheakpheasa@hotmail.com។',
+        faq4_q: 'តើគាំទ្រទម្រង់ឯកសារសំឡេងអ្វីខ្លះ?',
+        faq4_a: 'គាំទ្រឯកសារ WAV និង MP3 សម្រាប់ Voice Cloning ហើយសំឡេងដែលផលិតចេញជា WAV កម្រិត 24kHz លៃតម្រូវ -1.0 dB។',
+        faq5_q: 'តើកម្មវិធីដំឡើងនៅទីណា ហើយត្រូវដាក់ថត models នៅត្រង់ណា?',
+        faq5_a: 'លំនាំដើម TexTalk ដំឡើងនៅ C:\\Users\\<ឈ្មោះអ្នកប្រើ>\\AppData\\Local\\Programs\\TexTalk។ សូមបង្កើតថត models\\ ក្បែរ TexTalk.exe ហើយចម្លង model.safetensors និង audiovae.pth ចូលក្នុងនោះ។',
+        cta_title: 'ត្រៀមខ្លួនបង្កើតសំឡេង AI ដោយគ្មានដែនកំណត់ហើយឬនៅ?',
+        cta_desc: 'ទាញយក TexTalk Desktop ថ្ងៃនេះ ឬទាក់ទងអ្នកអភិវឌ្ឍន៍ Pheak Pheasa ផ្ទាល់តាម Telegram សម្រាប់អាជ្ញាប័ណ្ណ និងជំនួយបច្ចេកទេស។',
+        cta_dl: 'ទាញយក v1.0.0',
+      },
+    };
+
+    /**
+     * =========================================================================
+     * THREE.JS 3D INTERACTIVE ACOUSTIC NEURAL CORE
+     * =========================================================================
+     */
+    const AcousticCore3D = (function () {
+      let energyTarget = 0.28;
+      let energyCurrent = 0.28;
+      let speedTarget = 0.45;
+      let speedCurrent = 0.45;
+
+      function setMode(mode) {
+        if (mode === 'calm') {
+          energyTarget = 0.28;
+          speedTarget = 0.45;
+          $('#orb-hz-readout').text('24,000 Hz • IDLE').removeClass('text-purple-300 text-indigo-300').addClass('text-emerald-400');
+        } else if (mode === 'speaking') {
+          energyTarget = 0.72;
+          speedTarget = 1.25;
+          $('#orb-hz-readout').text('24,000 Hz • SYNTHESIZING').removeClass('text-emerald-400 text-purple-300').addClass('text-indigo-300');
+        } else if (mode === 'clone') {
+          energyTarget = 1.1;
+          speedTarget = 1.85;
+          $('#orb-hz-readout').text('24,000 Hz • VOICE CLONE').removeClass('text-emerald-400 text-indigo-300').addClass('text-purple-300');
+        }
+      }
+
+      function init() {
+        const canvas = document.getElementById('hero-3d-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        } catch (err) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(48, canvas.clientWidth / Math.max(1, canvas.clientHeight), 0.1, 100);
+        camera.position.set(0, 0.2, 8.2);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+
+        const coreGroup = new THREE.Group();
+        scene.add(coreGroup);
+
+        function updateGroupOffset() {
+          if (window.innerWidth >= 1024) {
+            coreGroup.position.set(2.35, 0.15, 0);
+            coreGroup.scale.setScalar(1.05);
+          } else {
+            coreGroup.position.set(0, 0.6, -1.2);
+            coreGroup.scale.setScalar(0.85);
+          }
+        }
+        updateGroupOffset();
+
+        // Lights
+        scene.add(new THREE.AmbientLight(0x818cf8, 0.72));
+        const keyLight = new THREE.PointLight(0x6366f1, 2.9, 25);
+        keyLight.position.set(6, 5, 7);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0xa855f7, 2.7, 25);
+        rimLight.position.set(-6, -4, 5);
+        scene.add(rimLight);
+
+        const accentLight = new THREE.PointLight(0x10b981, 1.6, 20);
+        accentLight.position.set(0, -6, 3);
+        scene.add(accentLight);
+
+        // 1. Morphing Acoustic Inner Sphere
+        const icosaGeo = new THREE.IcosahedronGeometry(1.72, 4);
+        const origPositions = new Float32Array(icosaGeo.attributes.position.array);
+        const icosaMat = new THREE.MeshStandardMaterial({
+          color: 0x1e1b4b,
+          emissive: 0x4f46e5,
+          emissiveIntensity: 0.45,
+          roughness: 0.22,
+          metalness: 0.88,
+          flatShading: true,
+        });
+        const coreMesh = new THREE.Mesh(icosaGeo, icosaMat);
+        coreGroup.add(coreMesh);
+
+        // 2. Wireframe Harmonic Shell
+        const wireGeo = new THREE.IcosahedronGeometry(2.04, 2);
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0x818cf8,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.24,
+        });
+        const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+        coreGroup.add(wireMesh);
+
+        // 3. Three Orbital Acoustic Rings
+        const ringConfigs = [
+          { r: 2.55, tube: 0.018, color: 0x6366f1, rot: [1.1, 0.3, 0], op: 0.68 },
+          { r: 2.95, tube: 0.014, color: 0xa855f7, rot: [-0.8, 0.9, 0.2], op: 0.56 },
+          { r: 3.35, tube: 0.011, color: 0x34d399, rot: [0.4, -1.1, 0.5], op: 0.38 },
+        ];
+        const rings = ringConfigs.map((cfg) => {
+          const mesh = new THREE.Mesh(
+            new THREE.TorusGeometry(cfg.r, cfg.tube, 16, 128),
+            new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: cfg.op })
+          );
+          mesh.rotation.set(cfg.rot[0], cfg.rot[1], cfg.rot[2]);
+          coreGroup.add(mesh);
+          return mesh;
+        });
+
+        // 4. Orbital Neural Particles
+        const pCount = 900;
+        const pPositions = new Float32Array(pCount * 3);
+        const pColors = new Float32Array(pCount * 3);
+        const c1 = new THREE.Color(0x6366f1);
+        const c2 = new THREE.Color(0xa855f7);
+        const c3 = new THREE.Color(0x10b981);
+
+        for (let i = 0; i < pCount; i++) {
+          const radius = 2.25 + Math.random() * 2.6;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          pPositions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+          pPositions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+          pPositions[i * 3 + 2] = radius * Math.cos(phi);
+
+          const mix = Math.random();
+          const col = mix < 0.55 ? c1 : mix < 0.88 ? c2 : c3;
+          pColors[i * 3] = col.r;
+          pColors[i * 3 + 1] = col.g;
+          pColors[i * 3 + 2] = col.b;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+        const pMat = new THREE.PointsMaterial({
+          size: 0.045,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        coreGroup.add(particles);
+
+        // 5. Background Starfield
+        const starCount = 450;
+        const starPos = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 28;
+          starPos[i * 3 + 1] = (Math.random() - 0.5) * 18;
+          starPos[i * 3 + 2] = -4 - Math.random() * 14;
+        }
+        const starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.035, transparent: true, opacity: 0.45 })
+        );
+        scene.add(stars);
+
+        // Pointer Parallax & Drag-to-Orbit
+        let pointerX = 0;
+        let pointerY = 0;
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let dragRotX = 0;
+        let dragRotY = 0;
+
+        window.addEventListener('pointermove', (e) => {
+          pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+          pointerY = -(e.clientY / window.innerHeight) * 2 + 1;
+          if (isDragging) {
+            dragRotY += (e.clientX - lastX) * 0.008;
+            dragRotX += (e.clientY - lastY) * 0.008;
+            lastX = e.clientX;
+            lastY = e.clientY;
+          }
+        });
+
+        canvas.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener('resize', () => {
+          const w = canvas.clientWidth;
+          const h = Math.max(1, canvas.clientHeight);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+          updateGroupOffset();
+        });
+
+        const clock = new THREE.Clock();
+        const posAttr = icosaGeo.attributes.position;
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          energyCurrent += (energyTarget - energyCurrent) * 0.06;
+          speedCurrent += (speedTarget - speedCurrent) * 0.06;
+
+          const amp = 0.08 + energyCurrent * 0.16;
+          const freq = 2.2 + energyCurrent * 1.9;
+          for (let i = 0; i < posAttr.count; i++) {
+            const ox = origPositions[i * 3];
+            const oy = origPositions[i * 3 + 1];
+            const oz = origPositions[i * 3 + 2];
+            const wave =
+              Math.sin(ox * freq + t * (2.0 + speedCurrent)) *
+              Math.cos(oy * freq - t * (1.7 + speedCurrent)) *
+              Math.sin(oz * freq + t * 1.4);
+            const scale = 1 + wave * amp;
+            posAttr.setXYZ(i, ox * scale, oy * scale, oz * scale);
+          }
+          posAttr.needsUpdate = true;
+
+          coreMesh.rotation.y += 0.0035 * speedCurrent;
+          coreMesh.rotation.x += 0.0018 * speedCurrent;
+          wireMesh.rotation.y -= 0.0028 * speedCurrent;
+          wireMesh.rotation.z += 0.0015 * speedCurrent;
+          particles.rotation.y += 0.0018 * speedCurrent;
+          particles.rotation.x = Math.sin(t * 0.25) * 0.15;
+
+          rings[0].rotation.z += 0.005 * speedCurrent;
+          rings[1].rotation.x -= 0.004 * speedCurrent;
+          rings[2].rotation.y += 0.006 * speedCurrent;
+
+          icosaMat.emissiveIntensity = 0.38 + energyCurrent * 0.45 + Math.sin(t * 3.5) * 0.08;
+          wireMat.opacity = 0.18 + energyCurrent * 0.18;
+
+          coreGroup.rotation.y += (dragRotY + pointerX * 0.35 - coreGroup.rotation.y) * 0.06;
+          coreGroup.rotation.x += (dragRotX - pointerY * 0.25 - coreGroup.rotation.x) * 0.06;
+          stars.rotation.y = pointerX * 0.05;
+          stars.rotation.x = -pointerY * 0.04;
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      }
+
+      return { init, setMode };
+    })();
+
+    /**
+     * =========================================================================
+     * JQUERY MAIN CONTROLLER
+     * =========================================================================
+     */
+    $(function () {
+      // Honor language preference shared with ../index.html ("app_language": "km" | "en")
+      const savedLang = localStorage.getItem('app_language');
+      let currentLang = savedLang === 'km' ? 'km' : 'en';
+      let isPreviewSpeaking = false;
+      let refEnabled = true;
+      let activeInstallStep = 0;
+
+      // 1. Initialize 3D WebGL Hero Scene
+      AcousticCore3D.init();
+
+      // 2. Initialize 3D Vanilla-Tilt on desktop hover devices
+      if (typeof VanillaTilt !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+        VanillaTilt.init(document.querySelectorAll('.feature-tilt, #studio-tilt-card'));
+      }
+
+      // 3. Mouse-tracking radial spotlight glow on cards
+      $(document).on('mousemove', '.spotlight-card', function (e) {
+        const rect = this.getBoundingClientRect();
+        this.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        this.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+
+      // 4. Toast Notification Helper
+      function showToast(message, type) {
+        const colors = {
+          success: 'border-emerald-500/40 text-emerald-200 bg-emerald-950/90',
+          info: 'border-indigo-500/40 text-indigo-100 bg-surface/95',
+        };
+        const cls = colors[type] || colors.info;
+        const $toast = $('<div>')
+          .addClass('pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium backdrop-blur-md transition-all duration-300 opacity-0 translate-y-2 ' + cls)
+          .text(message);
+        $('#toast-box').append($toast);
+        setTimeout(() => $toast.removeClass('opacity-0 translate-y-2'), 20);
+        setTimeout(() => {
+          $toast.addClass('opacity-0 translate-y-2');
+          setTimeout(() => $toast.remove(), 300);
+        }, 3200);
+      }
+
+      // 5. Scroll Effects: Reading Progress + Glass Nav + Scroll Spy + Reveal + Back-to-Top
+      const navSections = ['#preview', '#features', '#download', '#setup', '#faq'];
+
+      function handleScroll() {
+        const scrollTop = $(window).scrollTop();
+        const docHeight = $(document).height() - $(window).height();
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        $('#scroll-progress').css('width', pct + '%');
+
+        if (scrollTop > 30) {
+          $('#top-nav').addClass('glass-nav shadow-lg');
+        } else {
+          $('#top-nav').removeClass('glass-nav shadow-lg');
+        }
+
+        if (scrollTop > 480) {
+          $('#back-to-top-btn').removeClass('hidden').addClass('flex');
+        } else {
+          $('#back-to-top-btn').addClass('hidden').removeClass('flex');
+        }
+
+        const winBottom = scrollTop + $(window).height() * 0.92;
+        $('.reveal-on-scroll').each(function () {
+          if ($(this).offset().top < winBottom) {
+            $(this).addClass('revealed');
+          }
+        });
+
+        // Scroll spy active link
+        let currentSec = '';
+        for (let i = 0; i < navSections.length; i++) {
+          const $sec = $(navSections[i]);
+          if ($sec.length && scrollTop + 140 >= $sec.offset().top) {
+            currentSec = navSections[i];
+          }
+        }
+        $('.nav-link').removeClass('active');
+        if (currentSec) {
+          $('.nav-link[href="' + currentSec + '"]').addClass('active');
+        }
+      }
+      $(window).on('scroll resize', handleScroll);
+      handleScroll();
+
+      $('#back-to-top-btn').on('click', function () {
+        $('html, body').animate({ scrollTop: 0 }, 420);
+      });
+
+      // 6. Mobile Navigation Toggle
+      $('#mobile-menu-btn').on('click', function () {
+        $('#mobile-menu').stop(true, true).slideToggle(220);
+      });
+      $('.mobile-nav-link').on('click', function () {
+        $('#mobile-menu').slideUp(180);
+      });
+
+      // 7. Interactive 5-Step Installation Walkthrough Gallery
+      function renderInstallStep(index, animateSwap) {
+        const total = INSTALL_STEPS.length;
+        activeInstallStep = ((index % total) + total) % total;
+        const step = INSTALL_STEPS[activeInstallStep];
+        const copy = step[currentLang] || step.en;
+
+        $('.install-step-btn').removeClass('active');
+        $('.install-step-btn[data-install-step="' + activeInstallStep + '"]').addClass('active');
+
+        $('.install-thumb-btn').removeClass('active');
+        $('.install-thumb-btn[data-install-step="' + activeInstallStep + '"]').addClass('active');
+
+        $('#install-step-counter').text((currentLang === 'km' ? 'ជំហាន ' : 'Step ') + (activeInstallStep + 1) + ' / ' + total);
+        $('#install-preview-caption').text(copy.title);
+        $('#install-progress-fill').css('width', (((activeInstallStep + 1) / total) * 100) + '%');
+
+        const $img = $('#install-preview-img');
+        if (animateSwap) {
+          $img.addClass('is-swapping');
+          setTimeout(function () {
+            $img.attr('src', step.img).attr('alt', copy.title);
+            $img.removeClass('is-swapping');
+          }, 150);
+        } else {
+          $img.attr('src', step.img).attr('alt', copy.title);
+        }
+
+        // Sync lightbox if currently open
+        if ($('#lightbox-modal').hasClass('flex')) {
+          $('#lightbox-img').attr('src', step.img).attr('alt', copy.title);
+          $('#lightbox-title').text(copy.title);
+          $('#lightbox-desc').text(copy.desc);
+        }
+      }
+
+      $(document).on('click', '[data-install-step]', function () {
+        const idx = parseInt($(this).data('install-step'), 10);
+        renderInstallStep(idx, true);
+      });
+
+      $('#install-prev-btn, #lightbox-prev').on('click', function () {
+        renderInstallStep(activeInstallStep - 1, true);
+      });
+
+      $('#install-next-btn, #lightbox-next').on('click', function () {
+        renderInstallStep(activeInstallStep + 1, true);
+      });
+
+      function openLightbox() {
+        const step = INSTALL_STEPS[activeInstallStep];
+        const copy = step[currentLang] || step.en;
+        $('#lightbox-img').attr('src', step.img).attr('alt', copy.title);
+        $('#lightbox-title').text(copy.title);
+        $('#lightbox-desc').text(copy.desc);
+        $('#lightbox-modal').removeClass('hidden').addClass('flex');
+      }
+
+      $('#open-lightbox-btn, #install-img-stage').on('click', openLightbox);
+
+      // 8. Bilingual Language Toggle (EN <-> Khmer)
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = I18N[lang] || I18N.en;
+        $('html').attr('lang', lang);
+        $('body').toggleClass('lang-km', lang === 'km');
+        $('[data-i18n]').each(function () {
+          const key = $(this).data('i18n');
+          if (dict[key]) {
+            $(this).text(dict[key]);
+          }
+        });
+        $('#lang-label').text(lang === 'en' ? 'EN / ខ្មែរ' : 'ខ្មែរ / EN');
+        localStorage.setItem('app_language', lang);
+        renderInstallStep(activeInstallStep, false);
+      }
+
+      $('#lang-toggle-btn').on('click', function () {
+        const nextLang = currentLang === 'en' ? 'km' : 'en';
+        applyLanguage(nextLang);
+        showToast(nextLang === 'km' ? 'បានប្តូរទៅភាសាខ្មែរ' : 'Switched to English', 'info');
+      });
+
+      // Apply initial language & step gallery state
+      applyLanguage(currentLang);
+
+      // 9. Hero 3D Neural Core Mode Switcher
+      $('.orb-mode-btn').on('click', function () {
+        const mode = $(this).data('orb-mode');
+        $('.orb-mode-btn')
+          .removeClass('border-indigo-500/50 bg-indigo-500/20 text-white')
+          .addClass('border-white/10 bg-white/5 text-gray-300');
+        $(this)
+          .removeClass('border-white/10 bg-white/5 text-gray-300')
+          .addClass('border-indigo-500/50 bg-indigo-500/20 text-white');
+        AcousticCore3D.setMode(mode);
+      });
+
+      // 10. Build Equalizer Bars for Interactive Studio Preview
+      const $eqBars = $('#sim-eq-bars');
+      const barHeights = [28, 52, 76, 40, 92, 66, 84, 48, 96, 60, 74, 38, 86, 56, 70, 34, 80, 44];
+      $.each(barHeights, function (idx, h) {
+        $('<div>')
+          .addClass('eq-bar')
+          .css({
+            height: h + '%',
+            'animation-delay': (idx * 0.07).toFixed(2) + 's',
+          })
+          .appendTo($eqBars);
+      });
+
+      // 11. Interactive Studio Preview Tabs
+      $(document).on('click', '[data-studio-tab]', function () {
+        const target = $(this).data('studio-tab');
+        $('.studio-pane').addClass('hidden');
+        $('#studio-pane-' + target).removeClass('hidden');
+        $('.studio-tab-btn')
+          .removeClass('bg-indigo-600 text-white')
+          .addClass('text-gray-400');
+        $('.studio-tab-btn[data-studio-tab="' + target + '"]')
+          .removeClass('text-gray-400')
+          .addClass('bg-indigo-600 text-white');
+      });
+
+      // 12. Studio Script Character Counter & Presets
+      function updateCharCounter() {
+        const len = $('#sim-script').val().length;
+        $('#sim-char-counter').text(len + ' / 5000');
+      }
+      $('#sim-script').on('input', updateCharCounter);
+      updateCharCounter();
+
+      $('.voice-preset-chip').on('click', function () {
+        $('#sim-voice').val($(this).data('preset'));
+        showToast('Applied voice instruction preset', 'info');
+      });
+
+      $('#sim-toggle-ref').on('click', function () {
+        refEnabled = !refEnabled;
+        $('#sim-ref-name').text(refEnabled ? 'studio_reference_clean.wav' : 'No reference audio (Default Voice)');
+      });
+
+      // 13. Interactive Studio Audio Preview (Browser Web Speech API + 3D Core Sync)
+      function stopPreviewSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        isPreviewSpeaking = false;
+        $('#sim-eq-bars').removeClass('eq-playing');
+        $('#sim-eq-state').text('STANDBY').removeClass('bg-indigo-600 text-white').addClass('bg-gray-800 text-gray-300');
+        $('#sim-preview-btn-text').text('Test Voice Audio');
+        AcousticCore3D.setMode('calm');
+      }
+
+      function playDemoVoice(customText) {
+        const text = (customText || $('#sim-script').val() || '').trim();
+        if (!text) {
+          showToast('Please enter script text first.', 'info');
+          return;
+        }
+        if (isPreviewSpeaking) {
+          stopPreviewSpeech();
+          return;
+        }
+        isPreviewSpeaking = true;
+        $('#sim-eq-bars').addClass('eq-playing');
+        $('#sim-eq-state').text('PLAYING 24kHz').removeClass('bg-gray-800 text-gray-300').addClass('bg-indigo-600 text-white');
+        $('#sim-preview-btn-text').text('Stop Preview');
+        AcousticCore3D.setMode(refEnabled ? 'clone' : 'speaking');
+
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text.slice(0, 260));
+          utter.rate = 1.0;
+          utter.pitch = 1.0;
+          utter.onend = stopPreviewSpeech;
+          utter.onerror = stopPreviewSpeech;
+          window.speechSynthesis.speak(utter);
+        } else {
+          setTimeout(stopPreviewSpeech, 4000);
+        }
+      }
+
+      $('#sim-preview-audio-btn').on('click', function () {
+        playDemoVoice();
+      });
+
+      $(document).on('click', '.mock-play-task', function () {
+        playDemoVoice('TexTalk Desktop synthesized this studio-grade twenty-four kilohertz audio completely offline on your NVIDIA GPU.');
+      });
+
+      // 14. Simulate Adding a Task to the Work Queue
+      $('#sim-add-work-btn').on('click', function () {
+        const title = ($('#sim-title').val() || 'Untitled Synthesis').trim();
+        const script = ($('#sim-script').val() || '').trim();
+        if (!script) {
+          showToast('Script text is required.', 'info');
+          return;
+        }
+
+        const taskId = 'task-' + Date.now();
+        const count = $('#mock-queue-list').children().length + 1;
+        $('#mock-queue-count').text(count);
+        $('#mock-queue-badge').text(count + ' Tasks');
+        $('#sim-status-label').text('Queued #' + count + ' — Rendering...');
+        AcousticCore3D.setMode('speaking');
+
+        const safeTitle = $('<div>').text(title).html();
+        const $item = $(`
+          <div id="${taskId}" class="p-4 rounded-2xl bg-surface border border-indigo-500/40 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1.5 flex-1 min-w-[220px]">
+              <div class="flex items-center gap-2">
+                <span class="task-badge px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-semibold">Processing 15%</span>
+                <span class="text-sm font-bold text-white">${safeTitle}</span>
+              </div>
+              <div class="w-full max-w-md h-1.5 rounded-full bg-gray-800 overflow-hidden">
+                <div class="task-progress h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300" style="width: 15%"></div>
+              </div>
+              <p class="text-xs text-gray-400 font-mono">${script.length} chars • ${refEnabled ? 'Voice Cloned' : 'Default Voice'} • 24kHz WAV</p>
+            </div>
+            <button type="button" class="mock-play-task hidden px-3.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 text-xs font-semibold transition cursor-pointer">▶ Play Preview</button>
+          </div>
+        `);
+
+        $('#mock-queue-list').prepend($item);
+        $('.studio-tab-btn[data-studio-tab="queue"]').trigger('click');
+        showToast('Task added to Work Queue!', 'success');
+
+        let pct = 15;
+        const timer = setInterval(function () {
+          pct += Math.floor(18 + Math.random() * 20);
+          if (pct >= 100) {
+            pct = 100;
+            clearInterval(timer);
+            const $card = $('#' + taskId);
+            $card.removeClass('border-indigo-500/40').addClass('border-gray-800');
+            $card.find('.task-progress').css('width', '100%');
+            $card.find('.task-badge')
+              .text('Completed')
+              .removeClass('bg-amber-500/15 text-amber-300 border-amber-500/30')
+              .addClass('bg-emerald-500/15 text-emerald-400 border-emerald-500/30');
+            $card.find('.mock-play-task').removeClass('hidden');
+            $('#sim-status-label').text('Ready');
+            AcousticCore3D.setMode('calm');
+          } else {
+            $('#' + taskId).find('.task-progress').css('width', pct + '%');
+            $('#' + taskId).find('.task-badge').text('Processing ' + pct + '%');
+          }
+        }, 420);
+      });
+
+      // 15. Live Platform & WebGL GPU Compatibility Detection
+      (function detectSystem() {
+        const ua = navigator.userAgent || '';
+        const isWin = /Windows/i.test(ua);
+        const is64 = /WOW64|Win64|x64|x86_64/i.test(ua);
+        let gpuName = 'Unknown GPU';
+        let isNvidia = false;
+
+        try {
+          const testCanvas = document.createElement('canvas');
+          const gl = testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
+          if (gl) {
+            const ext = gl.getExtension('WEBGL_debug_renderer_info');
+            if (ext) {
+              gpuName = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || gpuName;
+              isNvidia = /NVIDIA|RTX|GTX|GeForce|Quadro|Tesla/i.test(gpuName);
+            }
+          }
+        } catch (e) { /* ignore */ }
+
+        const osText = isWin ? (is64 ? 'Windows 64-bit' : 'Windows') : (/Mac/i.test(ua) ? 'macOS' : (/Linux/i.test(ua) ? 'Linux' : 'Mobile / Other'));
+        const shortGpu = gpuName.length > 52 ? gpuName.slice(0, 52) + '…' : gpuName;
+
+        $('#sys-check-text').text(osText + '  •  ' + shortGpu);
+
+        if (isWin && isNvidia) {
+          $('#sys-check-badge')
+            .text('✓ Compatible (NVIDIA Detected)')
+            .removeClass('bg-indigo-500/20 text-indigo-300 border-indigo-500/30')
+            .addClass('bg-emerald-500/15 text-emerald-300 border-emerald-500/35');
+        } else if (isWin) {
+          $('#sys-check-badge')
+            .text('Windows Detected • Verify NVIDIA CUDA GPU')
+            .removeClass('bg-indigo-500/20 text-indigo-300 border-indigo-500/30')
+            .addClass('bg-amber-500/15 text-amber-300 border-amber-500/35');
+        } else {
+          $('#sys-check-badge')
+            .text('Requires Windows 10/11 x64 + NVIDIA GPU')
+            .removeClass('bg-indigo-500/20 text-indigo-300 border-indigo-500/30')
+            .addClass('bg-rose-500/15 text-rose-300 border-rose-500/35');
+        }
+      })();
+
+      // 16. Download Buttons + Modal Handler
+      $('#releases-link, #footer-releases-link').attr('href', APP_CONFIG.releasesPageUrl);
+      $('#modal-direct-link').attr('href', APP_CONFIG.installerUrl);
+
+      $(document).on('click', '[data-trigger-download]', function () {
+        const url = APP_CONFIG.installerUrl;
+        $('#modal-direct-link').attr('href', url);
+        $('#download-modal').removeClass('hidden').addClass('flex');
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.download = APP_CONFIG.installerFileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        showToast('Starting ' + APP_CONFIG.installerFileName + ' download...', 'success');
+      });
+
+      // 17. Modals & Keyboard Controls (Esc, ArrowLeft/ArrowRight in Lightbox)
+      $('#open-terms-btn').on('click', function () {
+        $('#terms-modal').removeClass('hidden').addClass('flex');
+      });
+
+      $('.close-modal-btn').on('click', function () {
+        $(this).closest('[role="dialog"]').addClass('hidden').removeClass('flex');
+      });
+
+      $('[role="dialog"]').on('click', function (e) {
+        if (e.target === this) {
+          $(this).addClass('hidden').removeClass('flex');
+        }
+      });
+
+      $(document).on('keydown', function (e) {
+        if (e.key === 'Escape') {
+          $('[role="dialog"]').addClass('hidden').removeClass('flex');
+        } else if ($('#lightbox-modal').hasClass('flex')) {
+          if (e.key === 'ArrowRight') {
+            renderInstallStep(activeInstallStep + 1, true);
+          } else if (e.key === 'ArrowLeft') {
+            renderInstallStep(activeInstallStep - 1, true);
+          }
+        }
+      });
+
+      // 18. Copy HuggingFace CLI Command
+      $('#copy-hf-cmd').on('click', function () {
+        const cmd = $('#hf-cmd-text').text().trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmd).then(function () {
+            showToast('Copied VoxCPM2 download command!', 'success');
+          });
+        } else {
+          showToast('Select and copy the command above.', 'info');
+        }
+      });
+
+      // 19. FAQ Accordion (jQuery slideToggle)
+      $('.faq-trigger').on('click', function () {
+        const $item = $(this).closest('.faq-item');
+        const $content = $item.find('.faq-content');
+        const isOpen = $item.hasClass('open');
+
+        $('.faq-item').not($item).removeClass('open').find('.faq-content').slideUp(220);
+        if (isOpen) {
+          $item.removeClass('open');
+          $content.slideUp(220);
+        } else {
+          $item.addClass('open');
+          $content.slideDown(240);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
