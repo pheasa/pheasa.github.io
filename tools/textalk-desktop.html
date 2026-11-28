@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TexTalk Desktop — 3D Parallax AI Voice Studio by Pheak Pheasa</title>
-  <meta name="description" content="Download TexTalk Desktop v1.0.0 by Pheak Pheasa — an offline, NVIDIA GPU-accelerated AI Text-to-Speech and Voice Cloning desktop studio." />
+  <title>TexTalk Desktop by Pheak Pheasa</title>
+  <meta name="description" content="Download TexTalk Desktop v1.0.0 by Pheak Pheasa — an offline, NVIDIA GPU-accelerated AI Text-to-Speech and Voice Cloning desktop studio. Affordable license from 5,000៛ (៥,០០០៛) / month or 200,000៛ (២០០,០០០៛) Lifetime." />
   <meta name="theme-color" content="#060913" />
-  <meta property="og:title" content="TexTalk Desktop — Offline AI Voice Synthesis Studio by Pheak Pheasa" />
-  <meta property="og:description" content="Studio-grade 24kHz AI Text-to-Speech, zero-shot voice cloning, and batch synthesis running 100% offline on your NVIDIA GPU." />
+  <meta property="og:title" content="TexTalk Desktop — Offline AI Voice Studio (5,000៛/mo or 200,000៛ Lifetime)" />
+  <meta property="og:description" content="Studio-grade 24kHz AI Text-to-Speech, zero-shot voice cloning, and batch synthesis running 100% offline on your NVIDIA GPU. Just 5,000៛/month or 200,000៛ one-time Lifetime license." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./assets/textalk/textalk-icon.png" />
 
@@ -195,6 +195,38 @@
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.55), rgba(168, 85, 247, 0.4), rgba(244, 63, 94, 0.45));
       padding: 1px;
       border-radius: 1.75rem;
+    }
+
+    /* Premium Pricing Card Glow & Animations */
+    .pricing-lifetime-wrap {
+      position: relative;
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 38%, #f43f5e 72%, #fbbf24 100%);
+      background-size: 240% 240%;
+      padding: 1.5px;
+      border-radius: 1.85rem;
+      animation: priceBorderShift 7s ease infinite;
+      box-shadow:
+        0 26px 75px -20px rgba(244, 63, 94, 0.38),
+        0 0 55px -15px rgba(99, 102, 241, 0.48);
+    }
+    @keyframes priceBorderShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .month-chip {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .month-chip.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(56, 189, 248, 0.22));
+      border-color: rgba(129, 140, 248, 0.75);
+      color: #ffffff;
+      box-shadow: 0 6px 18px -6px rgba(99, 102, 241, 0.65);
+    }
+    .plan-tab-btn.active {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.35), rgba(225, 29, 72, 0.25));
+      border-color: rgba(129, 140, 248, 0.7);
+      color: #ffffff;
+      box-shadow: 0 8px 24px -10px rgba(99, 102, 241, 0.6);
     }
 
     /* 3D Parallax Cutout Stages */
@@ -649,7 +681,8 @@
       .lic-cursor,
       .lic-ripple,
       .lic-typing-dot,
-      .lic-unlock-ring {
+      .lic-unlock-ring,
+      .pricing-lifetime-wrap {
         animation: none !important;
       }
     }
@@ -709,6 +742,10 @@
           <a href="#features" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_features">Features</a>
           <a href="#download" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_download">Download</a>
           <a href="#setup" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_setup">Install</a>
+          <a href="#pricing" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-semibold text-amber-200 hover:text-white hover:bg-white/5 rounded-full transition inline-flex items-center gap-1.5">
+            <span data-i18n="nav_pricing">Pricing</span>
+            <span class="px-1.5 py-0.2 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-mono text-emerald-300" data-i18n="nav_price_pill">5,000៛</span>
+          </a>
           <a href="#license" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_license">License</a>
           <a href="#developer" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_developer">Developer</a>
           <a href="#faq" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_faq">FAQ</a>
@@ -740,6 +777,10 @@
       <a href="#features" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_features">Features</a>
       <a href="#download" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_download">Download</a>
       <a href="#setup" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_setup">Install</a>
+      <a href="#pricing" class="mobile-nav-link flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-amber-200 hover:bg-white/5 hover:text-white">
+        <span data-i18n="nav_pricing">Pricing</span>
+        <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-[11px] font-mono text-emerald-300" data-i18n="mob_price_pill">5,000៛/mo • 200,000៛ Lifetime</span>
+      </a>
       <a href="#license" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_license">License</a>
       <a href="#developer" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_developer">Developer</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_faq">FAQ</a>
@@ -786,8 +827,23 @@
 
           <!-- Subtitle -->
           <p class="text-base sm:text-lg text-gray-300/95 max-w-2xl leading-relaxed" data-i18n="hero_desc">
-            Created by Pheak Pheasa — transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice and batch-render locally on your dedicated NVIDIA GPU.
+            Created by Pheak Pheasa — transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice and batch-render locally on your dedicated NVIDIA GPU — starting from just 5,000៛/month or 200,000៛ Lifetime.
           </p>
+
+          <!-- Instant Attractive Pricing Highlight Strip -->
+          <div class="flex flex-wrap items-center gap-2.5 max-w-2xl">
+            <a href="#pricing" class="group inline-flex flex-wrap items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-indigo-500/15 to-rose-500/15 hover:from-emerald-500/25 hover:via-indigo-500/25 hover:to-rose-500/25 border border-emerald-400/35 hover:border-amber-300/60 transition shadow-glow">
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-white">
+                <span class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/45 text-emerald-300 font-mono" data-i18n="hero_price_m">5,000៛ / mo</span>
+                <span class="text-gray-400 font-normal" data-i18n="hero_price_or">or</span>
+                <span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-amber-500/30 to-rose-500/30 border border-amber-400/50 text-amber-200 font-mono" data-i18n="hero_price_l">200,000៛ Lifetime</span>
+              </span>
+              <span class="text-xs font-semibold text-indigo-200 group-hover:text-white inline-flex items-center gap-1">
+                <span data-i18n="hero_price_cta">See Plans &amp; How to Buy</span>
+                <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+              </span>
+            </a>
+          </div>
 
           <!-- Primary CTA Buttons -->
           <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -806,9 +862,9 @@
               <span data-i18n="hero_try_preview">Try Interactive Studio</span>
             </a>
 
-            <a href="#developer" class="inline-flex items-center gap-2 px-4 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-gray-200 hover:text-white transition">
-              <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span data-i18n="hero_meet_dev">Meet Developer</span>
+            <a href="#pricing" class="inline-flex items-center gap-2 px-4 py-4 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/35 text-sm font-bold text-amber-200 hover:text-white transition">
+              <span>💎</span>
+              <span data-i18n="hero_get_license">Get License (5,000៛ / 200,000៛)</span>
             </a>
           </div>
 
@@ -1485,10 +1541,10 @@
             <h3 class="font-bold text-white" data-i18n="post2_t">Activate Your License</h3>
           </div>
           <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="post2_d">
-            Accept Terms &amp; Conditions on first launch, copy your encrypted PC Request Key, and send it to @pheakpheasa on Telegram to receive your key.
+            Accept Terms on first launch, pick Monthly (5,000៛/mo) or Lifetime (200,000៛), copy your Request Key, and send it with your bank receipt image to @pheakpheasa on Telegram.
           </p>
-          <a href="#license" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-rose-300 hover:text-rose-200 transition">
-            <span data-i18n="post2_link">View License Guide</span>
+          <a href="#pricing" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-rose-300 hover:text-rose-200 transition">
+            <span data-i18n="post2_link">View Pricing &amp; License Guide</span>
             <span>→</span>
           </a>
         </div>
@@ -1507,9 +1563,277 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- ATTRACTIVE PRICING PLANS (5,000៛/MONTH & 200,000៛ LIFETIME)           -->
+  <!-- ===================================================================== -->
+  <section id="pricing" class="relative py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Pricing Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">
+          <span>💎</span>
+          <span data-i18n="price_eyebrow">Simple, Honest Pricing (KHR)</span>
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white font-display">
+          <span data-i18n="price_title_1">Studio AI Voice from Just</span>
+          <span class="text-gradient" data-i18n="price_title_2"> 5,000៛ / Month</span>
+        </h2>
+        <p class="mt-3.5 text-gray-300 text-base sm:text-lg leading-relaxed" data-i18n="price_desc">
+          Stop paying ~90,000៛–400,000៛/month for cloud voice caps. Run unlimited 24kHz AI TTS &amp; Voice Cloning 100% offline on your own GPU — only 5,000៛ (ប្រាំពាន់រៀល)/month or 200,000៛ (ម្ភៃម៉ឺនរៀល) one-time Lifetime.
+        </p>
+      </div>
+
+      <!-- Dual Pricing Cards -->
+      <div class="grid lg:grid-cols-12 gap-7 max-w-5xl mx-auto items-stretch">
+
+        <!-- PLAN 1: MONTHLY (5,000៛ / month) -->
+        <div class="lg:col-span-6 reveal-on-scroll flex">
+          <div class="feature-tilt spotlight-card glass-panel rounded-[1.8rem] p-7 sm:p-8 border border-indigo-500/30 hover:border-indigo-400/60 transition shadow-card flex flex-col justify-between w-full" data-tilt data-tilt-max="4" data-tilt-speed="500" data-tilt-glare="true" data-tilt-max-glare="0.08">
+            <div>
+              <!-- Plan Top Row -->
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-xs font-semibold text-indigo-300" data-i18n="plan_m_badge">
+                  ⚡ Flexible • Start Anytime
+                </span>
+                <span class="text-[11px] font-mono text-gray-400" data-i18n="plan_1pc">1 PC License</span>
+              </div>
+
+              <h3 class="text-2xl font-black text-white font-display" data-i18n="plan_m_name">Monthly License</h3>
+              <p class="text-xs sm:text-sm text-gray-400 mt-1" data-i18n="plan_m_tag">
+                Perfect to try full studio power or pay only for the months you create.
+              </p>
+
+              <!-- Price Display -->
+              <div class="mt-6 pb-6 border-b border-white/10">
+                <div class="flex flex-wrap items-baseline gap-2">
+                  <span class="text-4xl sm:text-5xl font-black tracking-tight text-white font-display" data-i18n="plan_m_amount">5,000៛</span>
+                  <span class="text-base sm:text-lg font-semibold text-indigo-300" data-i18n="plan_m_per">/ month</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-xs font-semibold text-indigo-200" data-i18n="plan_m_words">(ប្រាំពាន់រៀល)</span>
+                </div>
+                <p class="text-xs text-emerald-300/90 font-mono mt-2" data-i18n="plan_m_sub">
+                  Pick any duration (1, 3, 6, 12+ months) right inside TexTalk
+                </p>
+
+                <!-- Interactive Month Picker -->
+                <div class="mt-4">
+                  <div class="text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-2" data-i18n="plan_m_pick_label">Choose duration:</div>
+                  <div class="grid grid-cols-4 gap-2" id="pricing-month-chips">
+                    <button type="button" data-months="1" class="month-chip active px-1.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-xs font-mono font-bold text-gray-300 cursor-pointer">
+                      <span class="block" data-i18n="mo_1">1 Mo</span>
+                      <span class="text-[10px] sm:text-[11px] text-emerald-300" data-i18n="mo_1_p">5,000៛</span>
+                    </button>
+                    <button type="button" data-months="3" class="month-chip px-1.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-xs font-mono font-bold text-gray-300 cursor-pointer">
+                      <span class="block" data-i18n="mo_3">3 Mo</span>
+                      <span class="text-[10px] sm:text-[11px] text-emerald-300" data-i18n="mo_3_p">15,000៛</span>
+                    </button>
+                    <button type="button" data-months="6" class="month-chip px-1.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-xs font-mono font-bold text-gray-300 cursor-pointer">
+                      <span class="block" data-i18n="mo_6">6 Mo</span>
+                      <span class="text-[10px] sm:text-[11px] text-emerald-300" data-i18n="mo_6_p">30,000៛</span>
+                    </button>
+                    <button type="button" data-months="12" class="month-chip px-1.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-xs font-mono font-bold text-gray-300 cursor-pointer">
+                      <span class="block" data-i18n="mo_12">12 Mo</span>
+                      <span class="text-[10px] sm:text-[11px] text-emerald-300" data-i18n="mo_12_p">60,000៛</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Feature List -->
+              <ul class="mt-6 space-y-3 text-xs sm:text-sm text-gray-200">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                  <span data-i18n="pf_1">Unlimited 100% Offline 24kHz WAV generation</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                  <span data-i18n="pf_2">Zero-Shot Voice Cloning (WAV / MP3 reference)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                  <span data-i18n="pf_3">Up to 5,000 chars per script + Batch Work Queue</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                  <span data-i18n="pf_m4">Pick exact Expire Date in app • Renew anytime</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                  <span data-i18n="pf_5">Fast direct activation via Telegram (@pheakpheasa)</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-8 space-y-2.5">
+              <button type="button" id="buy-monthly-btn" class="open-order-modal w-full inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 text-white font-bold text-sm sm:text-base shadow-glow transition cursor-pointer" data-plan="monthly">
+                <span>⚡</span>
+                <span id="buy-monthly-btn-label" data-i18n="plan_m_cta">Get Monthly License — 5,000៛</span>
+              </button>
+              <a href="#license" class="block text-center text-xs text-gray-400 hover:text-indigo-300 transition py-1" data-i18n="plan_how_link">
+                See how to activate step-by-step ↓
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLAN 2: LIFETIME (200,000៛ ONE-TIME — FEATURED BEST VALUE) -->
+        <div class="lg:col-span-6 reveal-on-scroll flex">
+          <div class="pricing-lifetime-wrap w-full flex">
+            <div class="feature-tilt spotlight-card rounded-[1.76rem] bg-gradient-to-b from-[#131932] via-[#0e1426] to-[#0a0f1f] p-7 sm:p-8 relative overflow-hidden flex flex-col justify-between w-full" data-tilt data-tilt-max="4" data-tilt-speed="500" data-tilt-glare="true" data-tilt-max-glare="0.12">
+              <!-- Best Value Corner Ribbon -->
+              <div class="absolute top-0 right-0 px-4 py-1.5 bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-600 text-[11px] font-black uppercase tracking-wider text-white rounded-bl-2xl shadow-lg" data-i18n="plan_l_ribbon">
+                ★ Best Value
+              </div>
+
+              <div>
+                <!-- Plan Top Row -->
+                <div class="flex items-center gap-2 mb-5">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-xs font-semibold text-amber-200" data-i18n="plan_l_badge">
+                    ♾️ Pay Once • Own Forever
+                  </span>
+                </div>
+
+                <h3 class="text-2xl font-black text-white font-display" data-i18n="plan_l_name">Lifetime License</h3>
+                <p class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="plan_l_tag">
+                  One single payment — unlock TexTalk Desktop permanently with zero renewals ever.
+                </p>
+
+                <!-- Price Display -->
+                <div class="mt-6 pb-6 border-b border-white/10">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <span class="text-4xl sm:text-5xl font-black tracking-tight text-gradient font-display" data-i18n="plan_l_amount">200,000៛</span>
+                    <span class="text-base sm:text-lg font-bold text-rose-300" data-i18n="plan_l_per">one-time</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-xs font-semibold text-amber-200" data-i18n="plan_l_words">(ម្ភៃម៉ឺនរៀល)</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/45 text-[11px] font-mono font-bold text-emerald-300" data-i18n="plan_l_save">
+                      No Renewal Ever
+                    </span>
+                  </div>
+                  <p class="text-xs text-amber-200/90 font-mono mt-2.5" data-i18n="plan_l_sub">
+                    ♾️ Tick "Lifetime" in TexTalk activation screen — unlocked permanently on your PC
+                  </p>
+                  <div class="mt-4 rounded-2xl bg-obsidian/70 border border-amber-400/25 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                    <span class="text-gray-300" data-i18n="plan_l_compare">vs Cloud AI Voice (~90,000៛–400,000៛/mo):</span>
+                    <span class="font-mono font-bold text-emerald-300 shrink-0" data-i18n="plan_l_payback">Pays back in 1–2 mo!</span>
+                  </div>
+                </div>
+
+                <!-- Feature List -->
+                <ul class="mt-6 space-y-3 text-xs sm:text-sm text-gray-100">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-300 flex items-center justify-center text-[11px] shrink-0">★</span>
+                    <span class="font-semibold text-white" data-i18n="pf_l1">Everything in Monthly — Unlimited Forever</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                    <span data-i18n="pf_l2">Pay once (200,000៛) — 0៛ monthly or renewal fees ever</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                    <span data-i18n="pf_l3">Unlimited 24kHz WAV TTS &amp; Zero-Shot Voice Cloning</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                    <span data-i18n="pf_l4">100% Offline encrypted license bound to 1 PC</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[11px] shrink-0">✓</span>
+                    <span data-i18n="pf_l5">Free v1.x updates &amp; priority Telegram support</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- CTA -->
+              <div class="mt-8 space-y-2.5">
+                <button type="button" class="open-order-modal w-full inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl btn-primary-glow text-white font-extrabold text-sm sm:text-base shadow-glow cursor-pointer" data-plan="lifetime">
+                  <span>💎</span>
+                  <span data-i18n="plan_l_cta">Get Lifetime License — 200,000៛</span>
+                </button>
+                <a href="https://t.me/pheakpheasa?text=Hi%20Pheak%20Pheasa!%20I%20would%20like%20to%20buy%20a%20TexTalk%20Desktop%20Lifetime%20License%20(200%2C000%E1%9F%9B).%20Please%20share%20your%20KHQR%20%2F%20Bank%20info." target="_blank" rel="noopener noreferrer" class="block text-center text-xs font-semibold text-sky-300 hover:text-sky-200 transition py-1" data-i18n="plan_l_direct_tg">
+                  Or message @pheakpheasa directly on Telegram ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cloud vs TexTalk Value Comparison Bar -->
+      <div class="max-w-5xl mx-auto mt-8 glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 reveal-on-scroll">
+        <div class="grid md:grid-cols-2 gap-4 items-center">
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-rose-950/25 border border-rose-500/20">
+            <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center text-xs font-bold shrink-0">✕</span>
+            <div>
+              <div class="text-xs font-bold text-rose-200" data-i18n="cmp_cloud_t">Cloud AI Voice Services (~90,000៛ – 400,000៛ / month)</div>
+              <p class="text-[11px] sm:text-xs text-gray-400 mt-0.5" data-i18n="cmp_cloud_d">Strict monthly character limits, requires internet, uploads your private scripts &amp; voice clips.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/25 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <div>
+              <div class="text-xs font-bold text-emerald-200" data-i18n="cmp_tt_t">TexTalk Desktop (5,000៛/month or 200,000៛ Lifetime)</div>
+              <p class="text-[11px] sm:text-xs text-gray-300 mt-0.5" data-i18n="cmp_tt_d">Unlimited local GPU synthesis, 24kHz broadcast WAV, zero cloud uploads, 100% private forever.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick 3-Step "How to Buy & Get Your License" Visual Bridge -->
+      <div class="max-w-5xl mx-auto mt-8 glass-panel rounded-3xl p-6 sm:p-8 border border-sky-500/25 shadow-card reveal-on-scroll">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-sky-300" data-i18n="easy_eyebrow">Fast • Direct • Verified in Minutes</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white font-display mt-0.5" data-i18n="easy_title">How to Get Your License in 3 Easy Steps</h3>
+          </div>
+          <button type="button" class="open-order-modal inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer" data-plan="lifetime">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            <span data-i18n="easy_cta_btn">Instant Order Helper</span>
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <!-- Easy Step 1 -->
+          <div class="p-5 rounded-2xl bg-obsidian/75 border border-white/10 relative">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono font-black text-sm flex items-center justify-center">01</span>
+              <h4 class="font-bold text-white text-sm sm:text-base" data-i18n="easy_s1_t">Pick Plan &amp; Copy Key</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="easy_s1_d">
+              Install &amp; open TexTalk. Pick your Expire Date (5,000៛/mo) or tick Lifetime (200,000៛), then click Copy next to Your Request Key.
+            </p>
+          </div>
+
+          <!-- Easy Step 2 -->
+          <div class="p-5 rounded-2xl bg-obsidian/75 border border-sky-500/25 relative">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono font-black text-sm flex items-center justify-center">02</span>
+              <h4 class="font-bold text-white text-sm sm:text-base" data-i18n="easy_s2_t">Pay &amp; Send on Telegram</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="easy_s2_d">
+              Message @pheakpheasa on Telegram for KHQR / Bank details, transfer 5,000៛/mo or 200,000៛, and send your Request Key + receipt screenshot.
+            </p>
+          </div>
+
+          <!-- Easy Step 3 -->
+          <div class="p-5 rounded-2xl bg-obsidian/75 border border-emerald-500/25 relative">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono font-black text-sm flex items-center justify-center">03</span>
+              <h4 class="font-bold text-white text-sm sm:text-base" data-i18n="easy_s3_t">Paste License &amp; Click OK</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="easy_s3_d">
+              Developer verifies &amp; sends your encrypted License Key right in Telegram. Paste it into TexTalk, click OK, and start creating offline!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- ANIMATED LICENSE GUIDE (COPY -> TELEGRAM -> RECEIVE -> ACTIVATE -> DONE) -->
   <!-- ===================================================================== -->
-  <section id="license" class="relative py-20 lg:py-28">
+  <section id="license" class="relative py-16 lg:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Header -->
       <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
@@ -1636,7 +1960,7 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/35 text-xs font-mono text-indigo-300">01 • Real App Screen</span>
                 <h3 class="text-lg sm:text-xl font-extrabold text-white font-display" data-i18n="lic_sc1_t">Click Copy on Request Key</h3>
                 <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="lic_sc1_d">
-                  Pick your Requested Expire Date (or check Lifetime), then click Copy next to Your Request Key.
+                  Pick your Requested Expire Date (5,000៛/month) or check Lifetime (200,000៛ one-time), then click Copy next to Your Request Key.
                 </p>
                 <div class="text-[11px] text-gray-400 font-mono" data-i18n="lic_zoom_hint">Click screen to zoom</div>
               </div>
@@ -1668,8 +1992,8 @@
                         </div>
                         <div class="h-px bg-white/10"></div>
                         <div class="flex items-center justify-between text-[10px] font-mono">
-                          <span class="text-gray-300">Status: Success</span>
-                          <span class="text-emerald-300 font-bold">KHQR / Bank</span>
+                          <span class="text-gray-300">5,000៛/mo • 200,000៛</span>
+                          <span class="text-emerald-300 font-bold">KHQR (KHR)</span>
                         </div>
                       </div>
                       <!-- Pasted Request Key -->
@@ -1847,9 +2171,9 @@
         <!-- Compact Key Rules + Direct Telegram CTA -->
         <div class="mt-6 space-y-4">
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10">
-              <div class="text-xs font-bold text-indigo-300 mb-1" data-i18n="lic_n1_t">Flexible Plans</div>
-              <p class="text-xs text-gray-400 leading-relaxed" data-i18n="lic_n1_d">Pick a custom Expire Date or tick Lifetime. Your Request Key updates automatically.</p>
+            <div class="p-4 rounded-2xl bg-obsidian/70 border border-amber-400/25">
+              <div class="text-xs font-bold text-amber-300 mb-1" data-i18n="lic_n1_t">5,000៛/Month or 200,000៛ Lifetime</div>
+              <p class="text-xs text-gray-400 leading-relaxed" data-i18n="lic_n1_d">Pick any Expire Date (5,000៛/mo) or tick Lifetime (200,000៛ one-time). Your Request Key updates automatically.</p>
             </div>
             <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10">
               <div class="text-xs font-bold text-rose-300 mb-1" data-i18n="lic_n2_t">1 License = 1 PC</div>
@@ -1866,6 +2190,10 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button type="button" class="open-order-modal inline-flex items-center gap-2.5 px-5 py-3 rounded-xl btn-primary-glow text-white font-bold text-xs sm:text-sm transition shadow-lg cursor-pointer" data-plan="lifetime">
+              <span>💎</span>
+              <span data-i18n="lic_open_helper">Order License (5,000៛/mo or 200,000៛ Lifetime)</span>
+            </button>
             <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white font-bold text-xs sm:text-sm transition shadow-lg">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
               <span data-i18n="lic_cta_tg">Get / Buy License on Telegram</span>
@@ -1973,7 +2301,7 @@
               <h3 class="text-2xl sm:text-3xl font-black text-white font-display" data-i18n="dev_display_name">Pheak Pheasa</h3>
               <p class="text-sm font-semibold text-rose-300 mt-0.5" data-i18n="dev_full_role">Software Developer &amp; Creator of TexTalk</p>
               <p class="mt-3 text-sm sm:text-base text-gray-300 leading-relaxed" data-i18n="dev_bio">
-                Passionate about building practical desktop software and privacy-first offline AI applications. TexTalk Desktop was crafted from the ground up so creators can generate studio-grade 24kHz voiceovers and clone voices locally without monthly subscriptions.
+                Passionate about building practical desktop software and privacy-first offline AI applications. TexTalk Desktop was crafted from the ground up so creators can generate studio-grade 24kHz voiceovers and clone voices locally without expensive cloud API bills — at an honest 5,000៛/month or 200,000៛ Lifetime license.
               </p>
             </div>
 
@@ -2068,6 +2396,16 @@
       </div>
 
       <div class="space-y-3 reveal-on-scroll">
+        <div class="faq-item open glass-panel rounded-2xl border border-amber-400/30 overflow-hidden">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
+            <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq0_q">How much does a TexTalk Desktop license cost?</span>
+            <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-content px-6 pb-5 text-sm text-gray-300 leading-relaxed" data-i18n="faq0_a">
+            TexTalk Desktop offers two simple, affordable KHR plans: 5,000៛ (ប្រាំពាន់រៀល) per month (choose 1, 3, 6, 12, or any number of months right in the app) or 200,000៛ (ម្ភៃម៉ឺនរៀល) one-time for a Lifetime License (pay once, never renew). Both plans unlock unlimited 100% offline 24kHz TTS and Zero-Shot Voice Cloning on 1 PC.
+          </div>
+        </div>
+
         <div class="faq-item glass-panel rounded-2xl border border-white/10 overflow-hidden">
           <button type="button" class="faq-trigger w-full flex items-center justify-between px-6 py-4 text-left cursor-pointer">
             <span class="font-semibold text-white text-sm sm:text-base" data-i18n="faq1_q">Why does TexTalk require a dedicated NVIDIA GPU?</span>
@@ -2094,7 +2432,7 @@
             <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="faq-content hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed" data-i18n="faq3_a">
-            On first launch, TexTalk generates an encrypted hardware Request Key. Copy it and send it together with an image of your bank transaction receipt to the developer on Telegram (@pheakpheasa) to receive your machine-bound license key (time-limited or lifetime).
+            On first launch, TexTalk generates an encrypted hardware Request Key. Pick your Expire Date (5,000៛/month) or tick Lifetime (200,000៛ one-time), click Copy, and send your Request Key together with your bank/KHQR receipt screenshot to the developer on Telegram (@pheakpheasa) to receive your License Key.
           </div>
         </div>
 
@@ -2129,12 +2467,21 @@
       <div class="relative rounded-3xl p-8 sm:p-10 overflow-hidden border border-rose-500/30 bg-gradient-to-br from-indigo-950/85 via-surface to-rose-950/65 shadow-glow">
         <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-xs font-mono font-bold text-amber-200 mb-3">
+              <span data-i18n="cta_pill_m">💎 5,000៛ / Month</span>
+              <span class="text-gray-400">•</span>
+              <span data-i18n="cta_pill_l">♾️ 200,000៛ Lifetime</span>
+            </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-display" data-i18n="cta_title">Ready to Unlock Offline AI Voices?</h2>
             <p class="mt-2 text-sm sm:text-base text-gray-300" data-i18n="cta_desc">
-              Download TexTalk Desktop today or contact developer Pheak Pheasa directly on Telegram for licensing, demos, and priority support.
+              Download TexTalk Desktop today and activate from just 5,000៛/month or 200,000៛ one-time Lifetime — directly via Telegram with developer Pheak Pheasa.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" class="open-order-modal inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl btn-primary-glow text-white font-bold text-sm transition shadow-lg cursor-pointer" data-plan="lifetime">
+              <span>💎</span>
+              <span data-i18n="cta_get_lic">Get License (5,000៛ / 200,000៛)</span>
+            </button>
             <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white font-bold text-sm transition shadow-lg">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
               <span>Telegram @pheakpheasa</span>
@@ -2212,12 +2559,105 @@
       <ol class="space-y-2.5 text-xs sm:text-sm text-gray-300 mb-5 bg-obsidian/70 border border-gray-800 rounded-2xl p-4">
         <li><strong class="text-white">1. Run Setup:</strong> Launch <code class="text-indigo-300 font-mono">TexTalk-Setup.exe</code> and follow the 5-step wizard.</li>
         <li><strong class="text-white">2. Add Voice Model:</strong> Place the 2 downloaded offline voice model files inside <code class="text-indigo-300 font-mono">models/</code> next to <code class="text-indigo-300 font-mono">TexTalk.exe</code>.</li>
-        <li><strong class="text-white">3. Activate Key:</strong> Send your Request Key + bank transaction receipt image to <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">@pheakpheasa</a> on Telegram.</li>
+        <li><strong class="text-white">3. Activate License (5,000៛/mo or 200,000៛ Lifetime):</strong> Pick your plan in TexTalk, copy your Request Key, and send it + bank/KHQR receipt to <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">@pheakpheasa</a> on Telegram.</li>
       </ol>
 
       <div class="flex flex-wrap items-center justify-end gap-2.5">
+        <button type="button" class="open-order-modal px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs sm:text-sm font-bold text-amber-200 transition cursor-pointer" data-plan="lifetime">💎 Get License (5,000៛ / 200,000៛)</button>
         <a id="modal-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white transition">Open Download Link</a>
         <button type="button" class="close-modal-btn px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs sm:text-sm font-semibold text-gray-300 cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INSTANT LICENSE ORDER HELPER MODAL (5,000៛/MO OR 200,000៛ LIFETIME)   -->
+  <!-- ===================================================================== -->
+  <div id="license-order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-7 border border-amber-400/35 shadow-glow relative max-h-[90vh] overflow-y-auto">
+      <button type="button" class="close-modal-btn absolute top-4 right-4 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white cursor-pointer" aria-label="Close">✕</button>
+
+      <!-- Header -->
+      <div class="flex items-center gap-3 mb-5 pr-8">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-600 flex items-center justify-center text-xl shadow-glow shrink-0">💎</div>
+        <div>
+          <h3 id="order-modal-title" class="text-lg sm:text-xl font-extrabold text-white font-display" data-i18n="ord_title">Get Your TexTalk License</h3>
+          <p class="text-xs text-gray-400" data-i18n="ord_subtitle">Choose your plan, copy or send on Telegram — activated in minutes.</p>
+        </div>
+      </div>
+
+      <!-- Plan Selector Tabs -->
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <button type="button" data-order-plan="monthly" class="plan-tab-btn p-3.5 rounded-2xl bg-obsidian/80 border border-white/10 text-left transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-indigo-300" data-i18n="ord_tab_monthly">Monthly Plan</span>
+            <span class="text-xs sm:text-sm font-mono font-black text-white" data-i18n="ord_tab_m_price">5,000៛/mo</span>
+          </div>
+          <div class="text-[11px] text-gray-400 mt-0.5" data-i18n="ord_tab_m_sub">ប្រាំពាន់រៀល / ខែ</div>
+        </button>
+
+        <button type="button" data-order-plan="lifetime" class="plan-tab-btn active p-3.5 rounded-2xl bg-obsidian/80 border border-white/10 text-left transition cursor-pointer">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-amber-300" data-i18n="ord_tab_lifetime">Lifetime ★</span>
+            <span class="text-xs sm:text-sm font-mono font-black text-white" data-i18n="ord_tab_l_price">200,000៛</span>
+          </div>
+          <div class="text-[11px] text-gray-400 mt-0.5" data-i18n="ord_tab_l_sub">ម្ភៃម៉ឺនរៀល • Forever</div>
+        </button>
+      </div>
+
+      <!-- Monthly Duration Picker (Visible only when Monthly selected) -->
+      <div id="order-months-wrap" class="hidden mb-4 p-3.5 rounded-2xl bg-obsidian/70 border border-indigo-500/25">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-semibold text-gray-300" data-i18n="ord_months_label">Select number of months (5,000៛ / month):</span>
+          <span id="order-months-readout" class="text-xs font-mono font-bold text-emerald-300">1 Month = 5,000៛</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-order-months="1" class="order-month-chip month-chip active px-2 py-2 rounded-xl bg-surface border border-white/10 text-[11px] font-mono font-bold text-gray-200 cursor-pointer" data-i18n="ord_mo_1">1 Mo (5,000៛)</button>
+          <button type="button" data-order-months="3" class="order-month-chip month-chip px-2 py-2 rounded-xl bg-surface border border-white/10 text-[11px] font-mono font-bold text-gray-200 cursor-pointer" data-i18n="ord_mo_3">3 Mo (15,000៛)</button>
+          <button type="button" data-order-months="6" class="order-month-chip month-chip px-2 py-2 rounded-xl bg-surface border border-white/10 text-[11px] font-mono font-bold text-gray-200 cursor-pointer" data-i18n="ord_mo_6">6 Mo (30,000៛)</button>
+          <button type="button" data-order-months="12" class="order-month-chip month-chip px-2 py-2 rounded-xl bg-surface border border-white/10 text-[11px] font-mono font-bold text-gray-200 cursor-pointer" data-i18n="ord_mo_12">12 Mo (60,000៛)</button>
+        </div>
+      </div>
+
+      <!-- Price Summary Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-950/80 via-surface to-emerald-950/60 border border-emerald-400/30 p-4 mb-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-gray-400" data-i18n="ord_total_label">Total Amount (KHQR / Bank Transfer — KHR)</div>
+          <div id="order-plan-summary" class="text-sm font-bold text-white mt-0.5">Lifetime License (ម្ភៃម៉ឺនរៀល) — 1 PC Forever</div>
+        </div>
+        <div id="order-total-price" class="text-xl sm:text-2xl font-black font-display text-emerald-300 shrink-0">200,000៛</div>
+      </div>
+
+      <!-- Optional Request Key Input -->
+      <div class="mb-4">
+        <label for="order-req-key-input" class="block text-xs font-semibold text-gray-300 mb-1.5" data-i18n="ord_key_label">Your TexTalk Request Key (Optional — paste if already installed)</label>
+        <input id="order-req-key-input" type="text" placeholder="e.g. C9RGnKAptrJiXCCN9JiYh0BB_FBguYP3ZPorl6WyFyFA==" class="w-full rounded-xl bg-obsidian/90 border border-gray-700 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 px-3.5 py-2.5 text-xs font-mono text-sky-200 placeholder-gray-500 outline-none transition" />
+      </div>
+
+      <!-- Auto-Generated Telegram Message Preview -->
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-semibold text-gray-300" data-i18n="ord_msg_label">Ready-to-Send Telegram Message:</span>
+          <button type="button" id="order-copy-msg-btn" class="text-xs font-semibold text-indigo-300 hover:text-indigo-200 transition cursor-pointer" data-i18n="ord_copy_msg">Copy Message</button>
+        </div>
+        <pre id="order-msg-preview" class="whitespace-pre-wrap break-words rounded-xl bg-obsidian/90 border border-gray-800 p-3 text-xs font-mono text-gray-200 leading-relaxed"></pre>
+      </div>
+
+      <!-- Quick 3-Step Reminder -->
+      <div class="rounded-2xl bg-amber-500/10 border border-amber-400/25 p-3.5 mb-5 text-xs text-amber-100/95 space-y-1.5 leading-relaxed">
+        <div class="font-bold text-amber-300" data-i18n="ord_guide_title">Quick Checklist:</div>
+        <p data-i18n="ord_guide_1">1. Click "Open Telegram" below to message @pheakpheasa (ask for KHQR / Bank info if needed).</p>
+        <p data-i18n="ord_guide_2">2. Send your Bank / KHQR receipt screenshot + Request Key from TexTalk.</p>
+        <p data-i18n="ord_guide_3">3. Receive your License Key in chat, paste into TexTalk, and click OK!</p>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <a id="order-telegram-link" href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white font-bold text-sm shadow-lg transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+          <span data-i18n="ord_send_tg">Open Telegram @pheakpheasa</span>
+        </a>
+        <button type="button" id="order-copy-btn-2" class="px-4 py-3.5 rounded-2xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs sm:text-sm font-semibold text-gray-200 transition cursor-pointer" data-i18n="ord_copy_msg">Copy Message</button>
       </div>
     </div>
   </div>
@@ -2522,6 +2962,9 @@
         nav_features: 'Features',
         nav_download: 'Download',
         nav_setup: 'Install',
+        nav_pricing: 'Pricing',
+        nav_price_pill: '5,000៛',
+        mob_price_pill: '5,000៛/mo • 200,000៛ Lifetime',
         nav_license: 'License',
         nav_developer: 'Developer',
         nav_faq: 'FAQ',
@@ -2529,9 +2972,14 @@
         hero_badge: 'TexTalk Desktop v1.0.0 • 100% Offline AI Voice • Windows x64',
         hero_title_1: 'Studio-Grade AI Voice',
         hero_title_2: '100% Offline on Your GPU.',
-        hero_desc: 'Created by Pheak Pheasa — transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice and batch-render locally on your dedicated NVIDIA GPU.',
+        hero_desc: 'Created by Pheak Pheasa — transform scripts into lifelike 24kHz audio with zero cloud fees and total privacy. Clone any reference voice and batch-render locally on your dedicated NVIDIA GPU — starting from just 5,000៛/month or 200,000៛ Lifetime.',
+        hero_price_m: '5,000៛ / mo',
+        hero_price_or: 'or',
+        hero_price_l: '200,000៛ Lifetime',
+        hero_price_cta: 'See Plans & How to Buy',
         hero_download_btn: 'Download for Windows',
         hero_try_preview: 'Try Interactive Studio',
+        hero_get_license: 'Get License (5,000៛ / 200,000៛)',
         hero_meet_dev: 'Meet Developer',
         hero_chip_creator: 'Creator & Lead Dev',
         stat_engine: 'Voice Mode',
@@ -2589,10 +3037,69 @@
         post1_t: 'Add Offline Voice Model',
         post1_d: 'Copy the 2 downloaded voice model files into the models/ folder inside your TexTalk directory (%LocalAppData%\\Programs\\TexTalk\\models\\).',
         post2_t: 'Activate Your License',
-        post2_d: 'Accept Terms on first launch, copy your Request Key, and send it with your bank transaction receipt image to @pheakpheasa on Telegram.',
-        post2_link: 'View License Guide',
+        post2_d: 'Accept Terms on first launch, pick Monthly (5,000៛/mo) or Lifetime (200,000៛), copy your Request Key, and send it with your bank receipt image to @pheakpheasa on Telegram.',
+        post2_link: 'View Pricing & License Guide',
         post3_t: 'Synthesize 100% Offline',
         post3_d: 'Paste your script, optionally attach a WAV/MP3 voice clone sample, click Add work, and enjoy studio-grade 24kHz audio!',
+        price_eyebrow: 'Simple, Honest Pricing (KHR)',
+        price_title_1: 'Studio AI Voice from Just',
+        price_title_2: ' 5,000៛ / Month',
+        price_desc: 'Stop paying ~90,000៛–400,000៛/month for cloud voice caps. Run unlimited 24kHz AI TTS & Voice Cloning 100% offline on your own GPU — only 5,000៛ (ប្រាំពាន់រៀល)/month or 200,000៛ (ម្ភៃម៉ឺនរៀល) one-time Lifetime.',
+        plan_m_badge: '⚡ Flexible • Start Anytime',
+        plan_1pc: '1 PC License',
+        plan_m_name: 'Monthly License',
+        plan_m_tag: 'Perfect to try full studio power or pay only for the months you create.',
+        plan_m_amount: '5,000៛',
+        plan_m_per: '/ month',
+        plan_m_words: '(ប្រាំពាន់រៀល)',
+        plan_m_sub: 'Pick any duration (1, 3, 6, 12+ months) right inside TexTalk',
+        plan_m_pick_label: 'Choose duration:',
+        mo_1: '1 Mo',
+        mo_1_p: '5,000៛',
+        mo_3: '3 Mo',
+        mo_3_p: '15,000៛',
+        mo_6: '6 Mo',
+        mo_6_p: '30,000៛',
+        mo_12: '12 Mo',
+        mo_12_p: '60,000៛',
+        pf_1: 'Unlimited 100% Offline 24kHz WAV generation',
+        pf_2: 'Zero-Shot Voice Cloning (WAV / MP3 reference)',
+        pf_3: 'Up to 5,000 chars per script + Batch Work Queue',
+        pf_m4: 'Pick exact Expire Date in app • Renew anytime',
+        pf_5: 'Fast direct activation via Telegram (@pheakpheasa)',
+        plan_m_cta: 'Get Monthly License — 5,000៛',
+        plan_how_link: 'See how to activate step-by-step ↓',
+        plan_l_ribbon: '★ Best Value',
+        plan_l_badge: '♾️ Pay Once • Own Forever',
+        plan_l_name: 'Lifetime License',
+        plan_l_tag: 'One single payment — unlock TexTalk Desktop permanently with zero renewals ever.',
+        plan_l_amount: '200,000៛',
+        plan_l_per: 'one-time',
+        plan_l_words: '(ម្ភៃម៉ឺនរៀល)',
+        plan_l_save: 'No Renewal Ever',
+        plan_l_sub: '♾️ Tick "Lifetime" in TexTalk activation screen — unlocked permanently on your PC',
+        plan_l_compare: 'vs Cloud AI Voice (~90,000៛–400,000៛/mo):',
+        plan_l_payback: 'Pays back in 1–2 mo!',
+        pf_l1: 'Everything in Monthly — Unlimited Forever',
+        pf_l2: 'Pay once (200,000៛) — 0៛ monthly or renewal fees ever',
+        pf_l3: 'Unlimited 24kHz WAV TTS & Zero-Shot Voice Cloning',
+        pf_l4: '100% Offline encrypted license bound to 1 PC',
+        pf_l5: 'Free v1.x updates & priority Telegram support',
+        plan_l_cta: 'Get Lifetime License — 200,000៛',
+        plan_l_direct_tg: 'Or message @pheakpheasa directly on Telegram ↗',
+        cmp_cloud_t: 'Cloud AI Voice Services (~90,000៛ – 400,000៛ / month)',
+        cmp_cloud_d: 'Strict monthly character limits, requires internet, uploads your private scripts & voice clips.',
+        cmp_tt_t: 'TexTalk Desktop (5,000៛/month or 200,000៛ Lifetime)',
+        cmp_tt_d: 'Unlimited local GPU synthesis, 24kHz broadcast WAV, zero cloud uploads, 100% private forever.',
+        easy_eyebrow: 'Fast • Direct • Verified in Minutes',
+        easy_title: 'How to Get Your License in 3 Easy Steps',
+        easy_cta_btn: 'Instant Order Helper',
+        easy_s1_t: 'Pick Plan & Copy Key',
+        easy_s1_d: 'Install & open TexTalk. Pick your Expire Date (5,000៛/mo) or tick Lifetime (200,000៛), then click Copy next to Your Request Key.',
+        easy_s2_t: 'Pay & Send on Telegram',
+        easy_s2_d: 'Message @pheakpheasa on Telegram for KHQR / Bank details, transfer 5,000៛/mo or 200,000៛, and send your Request Key + receipt screenshot.',
+        easy_s3_t: 'Paste License & Click OK',
+        easy_s3_d: 'Developer verifies & sends your encrypted License Key right in Telegram. Paste it into TexTalk, click OK, and start creating offline!',
         lic_eyebrow: 'License Activation',
         lic_title: 'Get & Activate Your License',
         lic_desc: 'Copy Request Key → Send key + bank transaction receipt image on Telegram → Developer verifies & replies → Paste back & click OK.',
@@ -2610,7 +3117,7 @@
         lic_play: 'Auto-Play',
         lic_replay: '↻ Replay Guide',
         lic_sc1_t: 'Click Copy on Request Key',
-        lic_sc1_d: 'Pick your Requested Expire Date (or check Lifetime), then click Copy next to Your Request Key.',
+        lic_sc1_d: 'Pick your Requested Expire Date (5,000៛/month) or check Lifetime (200,000៛ one-time), then click Copy next to Your Request Key.',
         lic_sc2_t: 'Send Key + Bank Transaction Receipt',
         lic_sc2_d: 'Open Telegram chat with @pheakpheasa, paste your copied Request Key, and send it together with an image of your bank transaction receipt.',
         lic_sc2_note: 'Required: Attach a clear screenshot/image of your bank transaction receipt along with your Request Key for fast verification.',
@@ -2621,14 +3128,15 @@
         lic_sc5_t: 'Done! Ready to Use TexTalk',
         lic_sc5_d: 'Your license is saved and encrypted on this PC. Start generating 24kHz AI voices 100% offline.',
         lic_zoom_hint: 'Click screen to zoom',
-        lic_n1_t: 'Flexible Plans',
-        lic_n1_d: 'Pick a custom Expire Date or tick Lifetime. Your Request Key updates automatically.',
+        lic_n1_t: '5,000៛/Month or 200,000៛ Lifetime',
+        lic_n1_d: 'Pick any Expire Date (5,000៛/mo) or tick Lifetime (200,000៛ one-time). Your Request Key updates automatically.',
         lic_n2_t: '1 License = 1 PC',
         lic_n2_d: 'Each key is bound to one computer and cannot be transferred to another PC.',
         lic_n3_t: 'Works 100% Offline',
         lic_n3_d: 'No internet required after activation. Keep your system date and time accurate.',
         lic_n4_t: 'Easy Renewal',
         lic_n4_d: 'When a timed license expires, copy a new Request Key and send it on Telegram.',
+        lic_open_helper: 'Order License (5,000៛/mo or 200,000៛ Lifetime)',
         lic_cta_tg: 'Get / Buy License on Telegram',
         lic_copy_tg: 'Copy @pheakpheasa',
         dev_eyebrow: 'Meet the Creator',
@@ -2637,7 +3145,7 @@
         dev_subtitle: 'Direct support, custom offline licensing, and continuous updates straight from the software developer behind TexTalk Desktop.',
         dev_role_label: 'Software Developer • TexTalk Creator',
         dev_full_role: 'Software Developer & Creator of TexTalk',
-        dev_bio: 'Passionate about building practical desktop software and privacy-first offline AI applications. TexTalk Desktop was crafted from the ground up so creators can generate studio-grade 24kHz voiceovers and clone voices locally without monthly subscriptions.',
+        dev_bio: 'Passionate about building practical desktop software and privacy-first offline AI applications. TexTalk Desktop was crafted from the ground up so creators can generate studio-grade 24kHz voiceovers and clone voices locally without expensive cloud API bills — at an honest 5,000៛/month or 200,000៛ Lifetime license.',
         dev_tg_hint: 'License activation & support',
         dev_email_hint: 'Business & inquiries',
         dev_phone_hint: 'Cambodia Direct Line',
@@ -2650,19 +3158,46 @@
         terms_notice: 'Important Notice: Each license is valid for one computer only, and cloning another person\'s voice without permission is strictly prohibited.',
         terms_close_btn: 'Understood',
         faq_title: 'Frequently Asked Questions',
+        faq0_q: 'How much does a TexTalk Desktop license cost?',
+        faq0_a: 'TexTalk Desktop offers two simple, affordable KHR plans: 5,000៛ (ប្រាំពាន់រៀល) per month (choose 1, 3, 6, 12, or any number of months right in the app) or 200,000៛ (ម្ភៃម៉ឺនរៀល) one-time for a Lifetime License (pay once, never renew). Both plans unlock unlimited 100% offline 24kHz TTS and Zero-Shot Voice Cloning on 1 PC.',
         faq1_q: 'Why does TexTalk require a dedicated NVIDIA GPU?',
         faq1_a: 'TexTalk runs high-definition offline AI voice synthesis directly on your computer. A dedicated NVIDIA GPU ensures fast, studio-quality audio generation without slowing down your PC.',
         faq2_q: 'Does TexTalk upload my scripts or cloned voices to the cloud?',
         faq2_a: 'Never. Once the offline voice model files are placed in the local models folder and your license is activated, TexTalk operates 100% offline. Your scripts, reference audio clips, and exported WAV files stay strictly on your own computer.',
         faq3_q: 'How do I obtain a license key after installing?',
-        faq3_a: 'On first launch, TexTalk generates an encrypted hardware Request Key. Copy it and send it together with an image of your bank transaction receipt to the developer on Telegram (@pheakpheasa) to receive your machine-bound license key (time-limited or lifetime).',
+        faq3_a: 'On first launch, TexTalk generates an encrypted hardware Request Key. Pick your Expire Date (5,000៛/month) or tick Lifetime (200,000៛ one-time), click Copy, and send your Request Key together with your bank/KHQR receipt screenshot to the developer on Telegram (@pheakpheasa) to receive your License Key.',
         faq4_q: 'What audio formats are supported for Voice Cloning and Export?',
         faq4_a: 'You can load clean WAV or MP3 files as your voice clone reference audio. All synthesized outputs are exported as uncompressed 24kHz WAV files normalized to -1.0 dB peak amplitude and saved inside your chosen Textalk output folder.',
         faq5_q: 'Where does TexTalk install and where do I place the models folder?',
         faq5_a: 'By default, TexTalk Setup installs to C:\\Users\\<YourName>\\AppData\\Local\\Programs\\TexTalk. Create a models\\ folder right next to TexTalk.exe and copy the 2 downloaded model files inside it.',
+        cta_pill_m: '💎 5,000៛ / Month',
+        cta_pill_l: '♾️ 200,000៛ Lifetime',
         cta_title: 'Ready to Unlock Offline AI Voices?',
-        cta_desc: 'Download TexTalk Desktop today or contact developer Pheak Pheasa directly on Telegram for licensing, demos, and priority support.',
+        cta_desc: 'Download TexTalk Desktop today and activate from just 5,000៛/month or 200,000៛ one-time Lifetime — directly via Telegram with developer Pheak Pheasa.',
+        cta_get_lic: 'Get License (5,000៛ / 200,000៛)',
         cta_dl: 'Download v1.0.0',
+        ord_title: 'Get Your TexTalk License',
+        ord_subtitle: 'Choose your plan, copy or send on Telegram — activated in minutes.',
+        ord_tab_monthly: 'Monthly Plan',
+        ord_tab_m_price: '5,000៛/mo',
+        ord_tab_m_sub: 'ប្រាំពាន់រៀល / ខែ',
+        ord_tab_lifetime: 'Lifetime ★',
+        ord_tab_l_price: '200,000៛',
+        ord_tab_l_sub: 'ម្ភៃម៉ឺនរៀល • Forever',
+        ord_months_label: 'Select number of months (5,000៛ / month):',
+        ord_mo_1: '1 Mo (5,000៛)',
+        ord_mo_3: '3 Mo (15,000៛)',
+        ord_mo_6: '6 Mo (30,000៛)',
+        ord_mo_12: '12 Mo (60,000៛)',
+        ord_total_label: 'Total Amount (KHQR / Bank Transfer — KHR)',
+        ord_key_label: 'Your TexTalk Request Key (Optional — paste if already installed)',
+        ord_msg_label: 'Ready-to-Send Telegram Message:',
+        ord_copy_msg: 'Copy Message',
+        ord_guide_title: 'Quick Checklist:',
+        ord_guide_1: '1. Click "Open Telegram" below to message @pheakpheasa (ask for KHQR / Bank info if needed).',
+        ord_guide_2: '2. Send your Bank / KHQR receipt screenshot + Request Key from TexTalk.',
+        ord_guide_3: '3. Receive your License Key in chat, paste into TexTalk, and click OK!',
+        ord_send_tg: 'Open Telegram @pheakpheasa',
       },
       km: {
         nav_back: 'ឧបករណ៍ទាំងអស់',
@@ -2671,6 +3206,9 @@
         nav_features: 'មុខងារ',
         nav_download: 'ទាញយក',
         nav_setup: 'របៀបដំឡើង',
+        nav_pricing: 'តម្លៃ',
+        nav_price_pill: '៥,០០០៛',
+        mob_price_pill: '៥,០០០៛/ខែ • ២០០,០០០៛ Lifetime',
         nav_license: 'អាជ្ញាប័ណ្ណ',
         nav_developer: 'អ្នកអភិវឌ្ឍន៍',
         nav_faq: 'សំណួរញឹកញាប់',
@@ -2678,9 +3216,14 @@
         hero_badge: 'TexTalk Desktop ជំនាន់ 1.0.0 • សំឡេង AI 100% Offline • Windows x64',
         hero_title_1: 'បំប្លែងអត្ថបទជាសំឡេង AI កម្រិតស្ទូឌីយោ',
         hero_title_2: 'ដំណើរការ 100% Offline លើ GPU របស់អ្នក។',
-        hero_desc: 'បង្កើតដោយ ភ័ក្ត ភាសា — បំប្លែងអត្ថបទជាសំឡេងធម្មជាតិ 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ និងរក្សាភាពឯកជនទាំងស្រុង លើ NVIDIA GPU របស់អ្នក។',
+        hero_desc: 'បង្កើតដោយ ភ័ក្ត ភាសា — បំប្លែងអត្ថបទជាសំឡេងធម្មជាតិ 24kHz ដោយគ្មានថ្លៃ Cloud និងរក្សាភាពឯកជនទាំងស្រុង លើ NVIDIA GPU របស់អ្នក — តម្លៃចាប់ពី ៥,០០០៛/ខែ (ប្រាំពាន់រៀល) ឬ ២០០,០០០៛ (ម្ភៃម៉ឺនរៀល) ពេញមួយជីវិត។',
+        hero_price_m: '៥,០០០៛ / ខែ',
+        hero_price_or: 'ឬ',
+        hero_price_l: '២០០,០០០៛ ពេញមួយជីវិត',
+        hero_price_cta: 'មើលតម្លៃ និងរបៀបទិញ',
         hero_download_btn: 'ទាញយកសម្រាប់ Windows',
         hero_try_preview: 'សាកល្បងផ្ទៃកម្មវិធី',
+        hero_get_license: 'ទិញអាជ្ញាប័ណ្ណ (៥,០០០៛ / ២០០,០០០៛)',
         hero_meet_dev: 'ស្គាល់អ្នកអភិវឌ្ឍន៍',
         hero_chip_creator: 'អ្នកបង្កើត & អភិវឌ្ឍន៍',
         stat_engine: 'មុខងារសំឡេង',
@@ -2738,10 +3281,69 @@
         post1_t: 'ដាក់ឯកសារម៉ូដែលសំឡេង Offline',
         post1_d: 'ចម្លងឯកសារម៉ូដែលសំឡេងទាំង ២ ដែលបានទាញយក ដាក់ក្នុងថត models/ នៃទីតាំងដំឡើង (%LocalAppData%\\Programs\\TexTalk\\models\\)។',
         post2_t: 'បើកដំណើរការអាជ្ញាប័ណ្ណ',
-        post2_d: 'យល់ព្រមលក្ខខណ្ឌ ចម្លង Request Key ហើយផ្ញើរួមជាមួយរូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារទៅ @pheakpheasa លើ Telegram។',
-        post2_link: 'មើលរបៀបយកអាជ្ញាប័ណ្ណ',
+        post2_d: 'យល់ព្រមលក្ខខណ្ឌ ជ្រើសគម្រោងប្រចាំខែ (៥,០០០៛/ខែ) ឬ Lifetime (២០០,០០០៛) ចម្លង Request Key ហើយផ្ញើរួមជាមួយរូបវិក្កយបត្រធនាគារទៅ @pheakpheasa លើ Telegram។',
+        post2_link: 'មើលតម្លៃ និងរបៀបយកអាជ្ញាប័ណ្ណ',
         post3_t: 'ផលិតសំឡេង 100% Offline',
         post3_d: 'បញ្ចូលអត្ថបទ ជ្រើសរើសសំឡេងគំរូ WAV/MP3 ប្រសិនបើត្រូវការ រួចចុច Add work ដើម្បីបង្កើតសំឡេង 24kHz!',
+        price_eyebrow: 'តម្លៃសមរម្យ និងច្បាស់លាស់ (ប្រាក់រៀល)',
+        price_title_1: 'សំឡេង AI កម្រិតស្ទូឌីយោ ចាប់ពី',
+        price_title_2: ' ៥,០០០៛ / ខែ',
+        price_desc: 'ឈប់បង់ ~៩០,០០០៛–៤០០,០០០៛/ខែ សម្រាប់សេវា Cloud ដែលកំណត់តួអក្សរ! ប្រើប្រាស់ TTS 24kHz & Voice Cloning 100% Offline លើ GPU ផ្ទាល់ — ត្រឹមតែ ៥,០០០៛ (ប្រាំពាន់រៀល)/ខែ ឬ ២០០,០០០៛ (ម្ភៃម៉ឺនរៀល) ពេញមួយជីវិត។',
+        plan_m_badge: '⚡ បត់បែន • ចាប់ផ្តើមភ្លាម',
+        plan_1pc: 'អាជ្ញាប័ណ្ណ ១ កុំព្យូទ័រ',
+        plan_m_name: 'អាជ្ញាប័ណ្ណប្រចាំខែ (Monthly)',
+        plan_m_tag: 'ស័ក្តិសមសម្រាប់សាកល្បងពេញសមត្ថភាព ឬបង់តាមខែដែលអ្នកត្រូវការប្រើ។',
+        plan_m_amount: '៥,០០០៛',
+        plan_m_per: '/ ខែ',
+        plan_m_words: '(ប្រាំពាន់រៀល)',
+        plan_m_sub: 'អាចជ្រើសរើស ១, ៣, ៦, ១២ ខែ ឬតាមតម្រូវការផ្ទាល់ក្នុងកម្មវិធី',
+        plan_m_pick_label: 'ជ្រើសរយៈពេល៖',
+        mo_1: '១ ខែ',
+        mo_1_p: '៥,០០០៛',
+        mo_3: '៣ ខែ',
+        mo_3_p: '១៥,០០០៛',
+        mo_6: '៦ ខែ',
+        mo_6_p: '៣០,០០០៛',
+        mo_12: '១២ ខែ',
+        mo_12_p: '៦០,០០០៛',
+        pf_1: 'ផលិតសំឡេង WAV 24kHz 100% Offline ដោយគ្មានដែនកំណត់',
+        pf_2: 'មុខងារចម្លងទម្រង់សំឡេង Voice Cloning (WAV / MP3)',
+        pf_3: 'ដាក់អត្ថបទបាន 5,000 តួអក្សរ/ការងារ + Work Queue',
+        pf_m4: 'ជ្រើសថ្ងៃផុតកំណត់ផ្ទាល់ក្នុងកម្មវិធី • បន្តបានគ្រប់ពេល',
+        pf_5: 'ទទួលកូដបើកដំណើរការរហ័សតាម Telegram (@pheakpheasa)',
+        plan_m_cta: 'ទិញអាជ្ញាប័ណ្ណប្រចាំខែ — ៥,០០០៛',
+        plan_how_link: 'មើលរបៀបបើកអាជ្ញាប័ណ្ណតាមជំហាន ↓',
+        plan_l_ribbon: '★ ល្អបំផុត & ចំណេញជាងគេ',
+        plan_l_badge: '♾️ បង់តែម្តង • ប្រើមួយជីវិត',
+        plan_l_name: 'អាជ្ញាប័ណ្ណពេញមួយជីវិត (Lifetime)',
+        plan_l_tag: 'បង់ប្រាក់តែម្តងគត់ — ប្រើប្រាស់ TexTalk Desktop ជារៀងរហូត គ្មានការបន្តប្រចាំខែឡើយ។',
+        plan_l_amount: '២០០,០០០៛',
+        plan_l_per: 'បង់តែម្តង',
+        plan_l_words: '(ម្ភៃម៉ឺនរៀល)',
+        plan_l_save: 'គ្មានការបន្តទៀតទេ',
+        plan_l_sub: '♾️ ធីកជម្រើស "Lifetime" ក្នុងផ្ទាំងអាជ្ញាប័ណ្ណ — ប្រើបានរហូតលើកុំព្យូទ័ររបស់អ្នក',
+        plan_l_compare: 'ធៀបនឹង Cloud AI Voice (~៩០,០០០៛–៤០០,០០០៛/ខែ)៖',
+        plan_l_payback: 'ចំណេញវិញក្នុង ១–២ ខែ!',
+        pf_l1: 'ទទួលបានគ្រប់មុខងារទាំងអស់ — ប្រើពេញមួយជីវិត',
+        pf_l2: 'បង់តែ ២០០,០០០៛ (ម្ភៃម៉ឺនរៀល) ម្តងគត់ — ០៛ ថ្លៃប្រចាំខែជារៀងរហូត',
+        pf_l3: 'ផលិតសំឡេង 24kHz WAV & Voice Cloning ដោយគ្មានដែនកំណត់',
+        pf_l4: 'អាជ្ញាប័ណ្ណអ៊ិនគ្រីប 100% Offline សម្រាប់ ១ កុំព្យូទ័រ',
+        pf_l5: 'ទទួលបានអាប់ដេត v1.x ឥតគិតថ្លៃ និងជំនួយអាទិភាពតាម Telegram',
+        plan_l_cta: 'ទិញអាជ្ញាប័ណ្ណ Lifetime — ២០០,០០០៛',
+        plan_l_direct_tg: 'ឬផ្ញើសារផ្ទាល់ទៅ @pheakpheasa លើ Telegram ↗',
+        cmp_cloud_t: 'សេវា Cloud AI Voice ទូទៅ (~៩០,០០០៛ – ៤០០,០០០៛ / ខែ)',
+        cmp_cloud_d: 'កំណត់ចំនួនតួអក្សរប្រចាំខែ ត្រូវការអ៊ីនធឺណិតជានិច្ច និងបញ្ជូនសំឡេងទៅម៉ាស៊ីនមេខាងក្រៅ។',
+        cmp_tt_t: 'TexTalk Desktop (៥,០០០៛/ខែ ឬ ២០០,០០០៛ Lifetime)',
+        cmp_tt_d: 'ផលិតសំឡេងគ្មានដែនកំណត់លើ GPU ផ្ទាល់ កម្រិត 24kHz WAV 100% Offline និងឯកជនភាពខ្ពស់។',
+        easy_eyebrow: 'រហ័ស • ផ្ទាល់ជាមួយអ្នកអភិវឌ្ឍន៍ • ទទួលកូដក្នុងប៉ុន្មាននាទី',
+        easy_title: 'របៀបទទួលបានអាជ្ញាប័ណ្ណងាយៗ ត្រឹម ៣ ជំហាន',
+        easy_cta_btn: 'បង្កើតសារកុម្ម៉ង់រហ័ស',
+        easy_s1_t: 'ជ្រើសគម្រោង & ចម្លងកូដ',
+        easy_s1_d: 'ដំឡើង និងបើក TexTalk។ ជ្រើសថ្ងៃផុតកំណត់ (៥,០០០៛/ខែ) ឬធីក Lifetime (២០០,០០០៛) រួចចុច Copy លើ Your Request Key។',
+        easy_s2_t: 'ផ្ទេរប្រាក់ & ផ្ញើតាម Telegram',
+        easy_s2_d: 'ឆាតទៅ @pheakpheasa ដើម្បីសុំ KHQR / គណនីធនាគារ ផ្ទេរប្រាក់ (៥,០០០៛/ខែ ឬ ២០០,០០០៛) រួចផ្ញើ Request Key + រូបវិក្កយបត្រ។',
+        easy_s3_t: 'បិទភ្ជាប់កូដ & ចុច OK',
+        easy_s3_d: 'អ្នកអភិវឌ្ឍន៍ផ្ទៀងផ្ទាត់ និងផ្ញើ License Key តាម Telegram។ បិទភ្ជាប់ក្នុង TexTalk រួចចុច OK ជាការស្រេច!',
         lic_eyebrow: 'ការបើកដំណើរការអាជ្ញាប័ណ្ណ',
         lic_title: 'របៀបស្នើសុំ និងបើកអាជ្ញាប័ណ្ណ',
         lic_desc: 'ចុច Copy កូដ → ផ្ញើកូដ + រូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារតាម Telegram → អ្នកអភិវឌ្ឍន៍ពិនិត្យជោគជ័យ → បិទភ្ជាប់ License Key រួចចុច OK។',
@@ -2759,7 +3361,7 @@
         lic_play: 'លេងស្វ័យប្រវត្តិ',
         lic_replay: '↻ មើលម្តងទៀត',
         lic_sc1_t: 'ចុច Copy លើ Request Key',
-        lic_sc1_d: 'ជ្រើសថ្ងៃផុតកំណត់ ឬធីក Lifetime រួចចុចប៊ូតុង Copy នៅក្បែរ Your Request Key។',
+        lic_sc1_d: 'ជ្រើសថ្ងៃផុតកំណត់ (៥,០០០៛/ខែ) ឬធីក Lifetime (២០០,០០០៛ បង់ម្តង) រួចចុចប៊ូតុង Copy នៅក្បែរ Your Request Key។',
         lic_sc2_t: 'ផ្ញើកូដ + រូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារ',
         lic_sc2_d: 'បើក Telegram ឆាតទៅ @pheakpheasa បិទភ្ជាប់ Request Key ហើយផ្ញើភ្ជាប់មកជាមួយរូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគាររបស់អ្នក។',
         lic_sc2_note: 'ចាំបាច់៖ សូមភ្ជាប់រូបភាពវិក្កយបត្រផ្ទេរប្រាក់ធនាគារឱ្យបានច្បាស់ រួមជាមួយ Request Key ដើម្បីឱ្យអ្នកអភិវឌ្ឍន៍ផ្ទៀងផ្ទាត់បានរហ័ស។',
@@ -2770,14 +3372,15 @@
         lic_sc5_t: 'រួចរាល់! អាចប្រើ TexTalk បានហើយ',
         lic_sc5_d: 'អាជ្ញាប័ណ្ណត្រូវបានរក្សាទុកដោយសុវត្ថិភាពលើកុំព្យូទ័រនេះ។ ប្រើប្រាស់បាន 100% Offline។',
         lic_zoom_hint: 'ចុចលើរូបដើម្បីពង្រីក',
-        lic_n1_t: 'ជម្រើសអាជ្ញាប័ណ្ណ',
-        lic_n1_d: 'ជ្រើសថ្ងៃផុតកំណត់ ឬធីក Lifetime — Request Key នឹងប្តូរដោយស្វ័យប្រវត្តិ។',
+        lic_n1_t: '៥,០០០៛/ខែ ឬ ២០០,០០០៛ Lifetime',
+        lic_n1_d: 'ជ្រើសថ្ងៃផុតកំណត់ (៥,០០០៛/ខែ) ឬធីក Lifetime (២០០,០០០៛ បង់តែម្តង) — Request Key នឹងប្តូរដោយស្វ័យប្រវត្តិ។',
         lic_n2_t: '១ អាជ្ញាប័ណ្ណ = ១ កុំព្យូទ័រ',
         lic_n2_d: 'កូដអាជ្ញាប័ណ្ណប្រើបានតែសម្រាប់កុំព្យូទ័រមួយគ្រឿងប៉ុណ្ណោះ មិនអាចផ្ទេរបានទេ។',
         lic_n3_t: 'ដំណើរការ 100% Offline',
         lic_n3_d: 'មិនត្រូវការអ៊ីនធឺណិតក្រោយបើកដំណើរការ។ សូមរក្សាថ្ងៃ និងម៉ោងកុំព្យូទ័រឱ្យត្រឹមត្រូវ។',
         lic_n4_t: 'ងាយស្រួលបន្តអាជ្ញាប័ណ្ណ',
         lic_n4_d: 'ពេលអាជ្ញាប័ណ្ណផុតកំណត់ គ្រាន់តែចម្លង Request Key ថ្មីផ្ញើតាម Telegram ម្តងទៀត។',
+        lic_open_helper: 'កុម្ម៉ង់អាជ្ញាប័ណ្ណ (៥,០០០៛/ខែ ឬ ២០០,០០០៛ Lifetime)',
         lic_cta_tg: 'ទិញ / ស្នើសុំអាជ្ញាប័ណ្ណតាម Telegram',
         lic_copy_tg: 'ចម្លង @pheakpheasa',
         dev_eyebrow: 'ស្គាល់អ្នកអភិវឌ្ឍន៍',
@@ -2786,7 +3389,7 @@
         dev_subtitle: 'ទទួលបានជំនួយបច្ចេកទេសផ្ទាល់ អាជ្ញាប័ណ្ណប្រើប្រាស់ Offline និងការអាប់ដេតថ្មីៗពីអ្នកអភិវឌ្ឍន៍កម្មវិធី TexTalk Desktop។',
         dev_role_label: 'អ្នកអភិវឌ្ឍន៍កម្មវិធី • អ្នកបង្កើត TexTalk',
         dev_full_role: 'អ្នកអភិវឌ្ឍន៍កម្មវិធី និងអ្នកបង្កើត TexTalk',
-        dev_bio: 'ស្រឡាញ់ការបង្កើតកម្មវិធីកុំព្យូទ័រមានប្រយោជន៍ និងកម្មវិធី AI ដំណើរការ Offline ដែលរក្សាភាពឯកជនខ្ពស់។ TexTalk Desktop ត្រូវបានបង្កើតឡើងដើម្បីជួយអ្នកផលិតមាតិកាបង្កើត និងចម្លងសំឡេង 24kHz ដោយគ្មានថ្លៃសេវាប្រចាំខែ។',
+        dev_bio: 'ស្រឡាញ់ការបង្កើតកម្មវិធីកុំព្យូទ័រមានប្រយោជន៍ និងកម្មវិធី AI ដំណើរការ Offline ដែលរក្សាភាពឯកជនខ្ពស់។ TexTalk Desktop ត្រូវបានបង្កើតឡើងដើម្បីជួយអ្នកផលិតមាតិកាបង្កើត និងចម្លងសំឡេង 24kHz ដោយគ្មានថ្លៃ Cloud ថ្លៃៗ — ត្រឹមតែ ៥,០០០៛/ខែ ឬ ២០០,០០០៛ Lifetime។',
         dev_tg_hint: 'បើកអាជ្ញាប័ណ្ណ និងជំនួយបច្ចេកទេស',
         dev_email_hint: 'ទំនាក់ទំនងការងារ',
         dev_phone_hint: 'លេខទូរស័ព្ទផ្ទាល់ (កម្ពុជា)',
@@ -2799,19 +3402,46 @@
         terms_notice: 'ចំណាំសំខាន់៖ អាជ្ញាប័ណ្ណប្រើបានសម្រាប់តែកុំព្យូទ័រមួយគ្រឿងប៉ុណ្ណោះ និងហាមចម្លងសំឡេងអ្នកដទៃដោយគ្មានការអនុញ្ញាត។',
         terms_close_btn: 'យល់ព្រម / បិទ',
         faq_title: 'សំណួរដែលសួរញឹកញាប់',
+        faq0_q: 'តើអាជ្ញាប័ណ្ណ TexTalk Desktop មានតម្លៃប៉ុន្មាន?',
+        faq0_a: 'TexTalk Desktop មានជម្រើសតម្លៃងាយស្រួល ២ (ប្រាក់រៀល)៖ ៥,០០០៛ (ប្រាំពាន់រៀល) ក្នុងមួយខែ (អាចជ្រើស ១, ៣, ៦, ១២ ខែ ឬតាមតម្រូវការក្នុងកម្មវិធី) ឬ ២០០,០០០៛ (ម្ភៃម៉ឺនរៀល) បង់តែម្តងសម្រាប់ Lifetime License (ប្រើពេញមួយជីវិត គ្មានការបន្តទៀតទេ)។ គម្រោងទាំងពីរប្រើ TTS 24kHz & Voice Cloning 100% Offline ដោយគ្មានដែនកំណត់លើកុំព្យូទ័រ ១ គ្រឿង។',
         faq1_q: 'ហេតុអ្វីបានជា TexTalk ត្រូវការ NVIDIA GPU?',
         faq1_a: 'TexTalk ដំណើរការការផលិតសំឡេង AI កម្រិតខ្ពស់ផ្ទាល់លើម៉ាស៊ីនកុំព្យូទ័រ។ ការប្រើប្រាស់ NVIDIA GPU ជួយឱ្យការបង្កើតសំឡេងមានល្បឿនលឿន និងគុណភាពខ្ពស់។',
         faq2_q: 'តើ TexTalk មានផ្ញើអត្ថបទ ឬសំឡេងរបស់ខ្ញុំទៅអ៊ីនធឺណិតទេ?',
         faq2_a: 'មិនមានឡើយ។ ក្រោយដាក់ឯកសារម៉ូដែល និងបើកអាជ្ញាប័ណ្ណរួច កម្មវិធីដំណើរការ 100% Offline លើកុំព្យូទ័ររបស់អ្នកផ្ទាល់។',
         faq3_q: 'តើធ្វើដូចម្តេចដើម្បីទទួលបានកូដអាជ្ញាប័ណ្ណ (License Key)?',
-        faq3_a: 'ពេលបើកកម្មវិធីដំបូង កម្មវិធីនឹងបង្កើត Request Key។ សូមចម្លងហើយផ្ញើរួមជាមួយរូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារទៅអ្នកអភិវឌ្ឍន៍តាម Telegram (@pheakpheasa)។',
+        faq3_a: 'ពេលបើកកម្មវិធីដំបូង កម្មវិធីនឹងបង្កើត Request Key។ សូមជ្រើសថ្ងៃផុតកំណត់ (៥,០០០៛/ខែ) ឬធីក Lifetime (២០០,០០០៛) ចុច Copy ហើយផ្ញើរួមជាមួយរូបវិក្កយបត្រធនាគារ/KHQR ទៅអ្នកអភិវឌ្ឍន៍តាម Telegram (@pheakpheasa)។',
         faq4_q: 'តើគាំទ្រទម្រង់ឯកសារសំឡេងអ្វីខ្លះ?',
         faq4_a: 'គាំទ្រឯកសារ WAV និង MP3 សម្រាប់ Voice Cloning ហើយសំឡេងដែលផលិតចេញជា WAV កម្រិត 24kHz លៃតម្រូវ -1.0 dB។',
         faq5_q: 'តើកម្មវិធីដំឡើងនៅទីណា ហើយត្រូវដាក់ថត models នៅត្រង់ណា?',
         faq5_a: 'លំនាំដើម TexTalk ដំឡើងនៅ C:\\Users\\<ឈ្មោះអ្នកប្រើ>\\AppData\\Local\\Programs\\TexTalk។ សូមបង្កើតថត models\\ ក្បែរ TexTalk.exe ហើយចម្លងឯកសារម៉ូដែលសំឡេងទាំង ២ ចូលក្នុងនោះ។',
+        cta_pill_m: '💎 ៥,០០០៛ / ខែ (ប្រាំពាន់រៀល)',
+        cta_pill_l: '♾️ ២០០,០០០៛ ពេញមួយជីវិត',
         cta_title: 'ត្រៀមខ្លួនបង្កើតសំឡេង AI ដោយគ្មានដែនកំណត់ហើយឬនៅ?',
-        cta_desc: 'ទាញយក TexTalk Desktop ថ្ងៃនេះ ឬទាក់ទងអ្នកអភិវឌ្ឍន៍ ភ័ក្ត ភាសា ផ្ទាល់តាម Telegram សម្រាប់អាជ្ញាប័ណ្ណ និងជំនួយបច្ចេកទេស។',
+        cta_desc: 'ទាញយក TexTalk Desktop ថ្ងៃនេះ ហើយបើកអាជ្ញាប័ណ្ណចាប់ពី ៥,០០០៛/ខែ ឬ ២០០,០០០៛ ពេញមួយជីវិត — ផ្ទាល់តាម Telegram ជាមួយអ្នកអភិវឌ្ឍន៍ ភ័ក្ត ភាសា។',
+        cta_get_lic: 'ទិញអាជ្ញាប័ណ្ណ (៥,០០០៛ / ២០០,០០០៛)',
         cta_dl: 'ទាញយក v1.0.0',
+        ord_title: 'ទិញ / ស្នើសុំអាជ្ញាប័ណ្ណ TexTalk',
+        ord_subtitle: 'ជ្រើសគម្រោងរបស់អ្នក ចម្លង ឬផ្ញើតាម Telegram — បើកដំណើរការក្នុងប៉ុន្មាននាទី។',
+        ord_tab_monthly: 'គម្រោងប្រចាំខែ',
+        ord_tab_m_price: '៥,០០០៛/ខែ',
+        ord_tab_m_sub: 'ប្រាំពាន់រៀល / ខែ',
+        ord_tab_lifetime: 'Lifetime ★',
+        ord_tab_l_price: '២០០,០០០៛',
+        ord_tab_l_sub: 'ម្ភៃម៉ឺនរៀល • មួយជីវិត',
+        ord_months_label: 'ជ្រើសចំនួនខែ (៥,០០០៛ / ខែ)៖',
+        ord_mo_1: '១ ខែ (៥,០០០៛)',
+        ord_mo_3: '៣ ខែ (១៥,០០០៛)',
+        ord_mo_6: '៦ ខែ (៣០,០០០៛)',
+        ord_mo_12: '១២ ខែ (៦០,០០០៛)',
+        ord_total_label: 'ទឹកប្រាក់សរុប (ផ្ទេរតាម KHQR / ធនាគារ — ប្រាក់រៀល)',
+        ord_key_label: 'TexTalk Request Key របស់អ្នក (មិនបង្ខំ — បិទភ្ជាប់បើបានដំឡើងរួច)',
+        ord_msg_label: 'សារដែលរៀបចំរួចសម្រាប់ផ្ញើលើ Telegram៖',
+        ord_copy_msg: 'ចម្លងសារ',
+        ord_guide_title: 'ជំហានងាយៗ៖',
+        ord_guide_1: '១. ចុច "បើក Telegram" ខាងក្រោមដើម្បីផ្ញើសារទៅ @pheakpheasa (អាចសុំលេខ KHQR / ធនាគារបាន)។',
+        ord_guide_2: '២. ផ្ញើរូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារ/KHQR រួមជាមួយ Request Key ពីកម្មវិធី TexTalk។',
+        ord_guide_3: '៣. ទទួល License Key ក្នុងឆាត បិទភ្ជាប់ក្នុង TexTalk រួចចុច OK ជាការស្រេច!',
+        ord_send_tg: 'បើក Telegram @pheakpheasa',
       },
     };
 
@@ -3177,7 +3807,7 @@
       }
 
       // Scroll handler: Progress + 3D Camera Sync + Glass Nav + Scroll Spy + Reveal
-      const navSections = ['#preview', '#features', '#download', '#setup', '#license', '#developer', '#faq'];
+      const navSections = ['#preview', '#features', '#download', '#setup', '#pricing', '#license', '#developer', '#faq'];
 
       function handleScroll() {
         const scrollTop = $(window).scrollTop();
@@ -3392,6 +4022,147 @@
         }
       }, LIC_TICK_MS);
 
+      // Interactive Pricing Card Month Selector & Instant License Order Helper Modal (KHR)
+      const MONTHLY_PRICE_KHR = 5000;
+      const LIFETIME_PRICE_KHR = 200000;
+      const KM_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+      let selectedCardMonths = 1;
+      let orderPlan = 'lifetime';
+      let orderMonths = 1;
+
+      function toKhmerNum(val) {
+        return String(val).replace(/[0-9]/g, function (d) {
+          return KM_DIGITS[parseInt(d, 10)];
+        });
+      }
+
+      function formatKHR(amount, lang) {
+        const grouped = amount.toLocaleString('en-US');
+        return (lang === 'km' ? toKhmerNum(grouped) : grouped) + '៛';
+      }
+
+      function updatePricingCardUI() {
+        $('#pricing-month-chips .month-chip').each(function () {
+          const m = parseInt($(this).data('months'), 10);
+          $(this).toggleClass('active', m === selectedCardMonths);
+        });
+        const total = selectedCardMonths * MONTHLY_PRICE_KHR;
+        const isKm = currentLang === 'km';
+        const priceStr = formatKHR(total, currentLang);
+        const label = isKm
+          ? 'ទិញអាជ្ញាប័ណ្ណ ' + toKhmerNum(selectedCardMonths) + ' ខែ — ' + priceStr
+          : 'Get ' + (selectedCardMonths === 1 ? 'Monthly' : selectedCardMonths + '-Month') + ' License — ' + priceStr;
+        $('#buy-monthly-btn-label').text(label);
+      }
+
+      $(document).on('click', '#pricing-month-chips .month-chip', function () {
+        selectedCardMonths = parseInt($(this).data('months'), 10) || 1;
+        orderMonths = selectedCardMonths;
+        updatePricingCardUI();
+        renderOrderHelper();
+      });
+
+      function buildOrderMessage() {
+        const isKm = currentLang === 'km';
+        const reqKey = ($('#order-req-key-input').val() || '').trim();
+        const isLifetime = orderPlan === 'lifetime';
+        const amount = isLifetime ? LIFETIME_PRICE_KHR : orderMonths * MONTHLY_PRICE_KHR;
+        const priceStr = formatKHR(amount, currentLang);
+
+        if (isKm) {
+          const planLine = isLifetime
+            ? 'គម្រោង៖ Lifetime License (' + priceStr + ' / ម្ភៃម៉ឺនរៀល — បង់តែម្តង ប្រើមួយជីវិត)'
+            : 'គម្រោង៖ អាជ្ញាប័ណ្ណប្រចាំខែ (' + toKhmerNum(orderMonths) + ' ខែ — ' + priceStr + ')';
+          const keyLine = reqKey
+            ? 'Request Key៖ ' + reqKey
+            : 'Request Key៖ (នឹងផ្ញើជូនភ្លាម / សូមផ្ញើ KHQR ឬលេខគណនីធនាគារ)';
+          return 'សួស្តីបង ភ័ក្ត ភាសា! ខ្ញុំចង់ទិញអាជ្ញាប័ណ្ណ TexTalk Desktop។\n' + planLine + '\n' + keyLine;
+        }
+
+        const planLine = isLifetime
+          ? 'Plan: Lifetime License (' + priceStr + ' / ម្ភៃម៉ឺនរៀល one-time)'
+          : 'Plan: Monthly License (' + orderMonths + ' ' + (orderMonths === 1 ? 'Month' : 'Months') + ' — ' + priceStr + ')';
+        const keyLine = reqKey
+          ? 'Request Key: ' + reqKey
+          : 'Request Key: (will attach shortly — please share KHQR / Bank transfer details)';
+        return 'Hi Pheak Pheasa! I would like to buy a TexTalk Desktop license.\n' + planLine + '\n' + keyLine;
+      }
+
+      function renderOrderHelper() {
+        const isKm = currentLang === 'km';
+        const isLifetime = orderPlan === 'lifetime';
+        const amount = isLifetime ? LIFETIME_PRICE_KHR : orderMonths * MONTHLY_PRICE_KHR;
+        const priceStr = formatKHR(amount, currentLang);
+
+        $('[data-order-plan]').each(function () {
+          $(this).toggleClass('active', $(this).data('order-plan') === orderPlan);
+        });
+        $('#order-months-wrap').toggleClass('hidden', isLifetime);
+
+        $('.order-month-chip').each(function () {
+          const m = parseInt($(this).data('order-months'), 10);
+          $(this).toggleClass('active', m === orderMonths);
+        });
+
+        $('#order-months-readout').text(
+          isKm
+            ? toKhmerNum(orderMonths) + ' ខែ = ' + priceStr
+            : orderMonths + ' ' + (orderMonths === 1 ? 'Month' : 'Months') + ' = ' + priceStr
+        );
+
+        $('#order-total-price').text(priceStr);
+        $('#order-plan-summary').text(
+          isLifetime
+            ? (isKm ? 'អាជ្ញាប័ណ្ណ Lifetime (ម្ភៃម៉ឺនរៀល) — ១ កុំព្យូទ័រ ពេញមួយជីវិត' : 'Lifetime License (ម្ភៃម៉ឺនរៀល) — 1 PC Forever')
+            : (isKm
+                ? 'អាជ្ញាប័ណ្ណ ' + toKhmerNum(orderMonths) + ' ខែ (៥,០០០៛/ខែ) — ១ កុំព្យូទ័រ'
+                : orderMonths + '-' + (orderMonths === 1 ? 'Month' : 'Months') + ' License (5,000៛/mo) — 1 PC')
+        );
+
+        const msg = buildOrderMessage();
+        $('#order-msg-preview').text(msg);
+        $('#order-telegram-link').attr('href', APP_CONFIG.telegramUrl + '?text=' + encodeURIComponent(msg));
+      }
+
+      $(document).on('click', '.open-order-modal', function () {
+        const requestedPlan = $(this).data('plan');
+        if (requestedPlan === 'monthly' || requestedPlan === 'lifetime') {
+          orderPlan = requestedPlan;
+        }
+        if (orderPlan === 'monthly') {
+          orderMonths = selectedCardMonths;
+        }
+        renderOrderHelper();
+        $('[role="dialog"]').addClass('hidden').removeClass('flex');
+        $('#license-order-modal').removeClass('hidden').addClass('flex');
+      });
+
+      $(document).on('click', '[data-order-plan]', function () {
+        orderPlan = $(this).data('order-plan');
+        renderOrderHelper();
+      });
+
+      $(document).on('click', '[data-order-months]', function () {
+        orderMonths = parseInt($(this).data('order-months'), 10) || 1;
+        selectedCardMonths = orderMonths;
+        updatePricingCardUI();
+        renderOrderHelper();
+      });
+
+      $('#order-req-key-input').on('input', renderOrderHelper);
+
+      $('#order-copy-msg-btn, #order-copy-btn-2').on('click', function () {
+        const msg = buildOrderMessage();
+        const isKm = currentLang === 'km';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            showToast(isKm ? 'បានចម្លងសារកុម្ម៉ង់រួចរាល់! បិទភ្ជាប់ក្នុង Telegram @pheakpheasa' : 'Order message copied! Paste it in Telegram @pheakpheasa', 'success');
+          });
+        } else {
+          showToast(isKm ? 'សូមចម្លងសារពីប្រអប់ខាងលើ' : 'Please copy the message from the box above', 'info');
+        }
+      });
+
       // Bilingual Switcher
       function applyLanguage(lang) {
         currentLang = lang;
@@ -3412,6 +4183,8 @@
         renderInstallStep(activeInstallStep, false);
         renderLicenseStep(activeLicStep, false);
         updateLicPlayBtn();
+        updatePricingCardUI();
+        renderOrderHelper();
       }
 
       $('#lang-toggle-btn, #terms-lang-btn').on('click', function () {
