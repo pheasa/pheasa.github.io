@@ -338,11 +338,318 @@
       color: #fb7185;
     }
 
+    /* Animated License Guideline Pipeline */
+    .lic-connector-line {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.25), rgba(16, 185, 129, 0.2));
+    }
+    .lic-connector-fill {
+      background: linear-gradient(90deg, #6366f1 0%, #38bdf8 35%, #a855f7 68%, #10b981 100%);
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.65);
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lic-connector-dash {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.7) 0px,
+        rgba(255, 255, 255, 0.7) 6px,
+        transparent 6px,
+        transparent 16px
+      );
+      background-size: 32px 100%;
+      animation: licDashFlow 1.1s linear infinite;
+    }
+    @keyframes licDashFlow {
+      0% { background-position: 0 0; }
+      100% { background-position: 32px 0; }
+    }
+    .lic-node-btn {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .lic-node-btn .lic-node-circle {
+      transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lic-node-btn.is-done .lic-node-circle {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(52, 211, 153, 0.7);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+    }
+    .lic-node-btn.is-active {
+      background: linear-gradient(145deg, rgba(79, 70, 229, 0.22), rgba(56, 189, 248, 0.12));
+      border-color: rgba(129, 140, 248, 0.65);
+      box-shadow: 0 12px 32px -14px rgba(99, 102, 241, 0.7);
+      transform: translateY(-2px);
+    }
+    .lic-node-btn.is-active .lic-node-circle {
+      background: linear-gradient(135deg, #4f46e5, #a855f7, #f43f5e);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(129, 140, 248, 0.75);
+      transform: scale(1.08);
+    }
+    .lic-node-btn.is-active.is-final-step .lic-node-circle {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      box-shadow: 0 0 26px rgba(16, 185, 129, 0.75);
+    }
+    .lic-stage-scene {
+      animation: licSceneIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes licSceneIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Realistic Mouse Cursor & Click Ripples over Real UI */
+    .lic-cursor {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+      z-index: 30;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
+      transform-origin: 2px 2px;
+      will-change: left, top, transform, opacity;
+    }
+    .lic-ripple {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 9999px;
+      border: 2.5px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.25);
+      pointer-events: none;
+      z-index: 25;
+      opacity: 0;
+    }
+
+    /* Stage 0: Move cursor to real Copy button (82.9%, 62.4%) & click */
+    .lic-run .anim-cursor-copy {
+      animation: licCursorCopy 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes licCursorCopy {
+      0% { left: 36%; top: 44%; opacity: 0; transform: scale(1); }
+      10% { left: 36%; top: 44%; opacity: 1; transform: scale(1); }
+      34% { left: 82.5%; top: 62.4%; opacity: 1; transform: scale(1); }
+      41% { left: 82.5%; top: 62.4%; opacity: 1; transform: scale(0.82); }
+      48% { left: 82.5%; top: 62.4%; opacity: 1; transform: scale(1); }
+      100% { left: 84%; top: 63.5%; opacity: 1; transform: scale(1); }
+    }
+    .lic-run .anim-ripple-copy {
+      animation: licRippleAt41 5s ease-out forwards;
+    }
+    @keyframes licRippleAt41 {
+      0%, 40% { opacity: 0; transform: scale(0.35); }
+      43% { opacity: 0.95; transform: scale(0.85); }
+      56% { opacity: 0; transform: scale(2.1); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+    .lic-run .anim-copy-highlight {
+      animation: licCopyBtnFlash 5s ease forwards;
+    }
+    @keyframes licCopyBtnFlash {
+      0%, 36% { border-color: rgba(129, 140, 248, 0.9); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35); background: transparent; }
+      42%, 100% { border-color: rgba(52, 211, 153, 0.95); box-shadow: 0 0 20px rgba(16, 185, 129, 0.65); background: rgba(16, 185, 129, 0.92); }
+    }
+    .lic-run .anim-copied-text {
+      animation: licShowAfter42 5s ease forwards;
+    }
+    .lic-run .anim-copied-toast {
+      animation: licToastPop44 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes licShowAfter42 {
+      0%, 41% { opacity: 0; }
+      44%, 100% { opacity: 1; }
+    }
+    @keyframes licToastPop44 {
+      0%, 43% { opacity: 0; transform: translate(-50%, 8px) scale(0.92); }
+      52%, 100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    /* Stage 1: Telegram chat attach bank receipt image -> paste key -> click Send */
+    .lic-run .anim-cursor-tg-send {
+      animation: licCursorTgSend 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes licCursorTgSend {
+      0% { left: 26%; top: 44%; opacity: 0; transform: scale(1); }
+      7% { left: 26%; top: 44%; opacity: 1; transform: scale(1); }
+      18% { left: 7.5%; top: 87%; opacity: 1; transform: scale(1); }
+      23% { left: 7.5%; top: 87%; opacity: 1; transform: scale(0.82); }
+      28% { left: 7.5%; top: 87%; opacity: 1; transform: scale(1); }
+      39% { left: 45%; top: 87%; opacity: 1; transform: scale(1); }
+      44% { left: 45%; top: 87%; opacity: 1; transform: scale(0.84); }
+      49% { left: 45%; top: 87%; opacity: 1; transform: scale(1); }
+      60% { left: 91%; top: 87%; opacity: 1; transform: scale(1); }
+      65% { left: 91%; top: 87%; opacity: 1; transform: scale(0.82); }
+      71% { left: 91%; top: 87%; opacity: 1; transform: scale(1); }
+      100% { left: 91%; top: 87%; opacity: 0.9; transform: scale(1); }
+    }
+    .lic-run .anim-ripple-tg-attach {
+      animation: licRippleAt23 5s ease-out forwards;
+    }
+    @keyframes licRippleAt23 {
+      0%, 21% { opacity: 0; transform: scale(0.35); }
+      25% { opacity: 0.95; transform: scale(0.85); }
+      36% { opacity: 0; transform: scale(1.9); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+    .lic-run .anim-ripple-tg-send {
+      animation: licRippleAt65 5s ease-out forwards;
+    }
+    @keyframes licRippleAt65 {
+      0%, 63% { opacity: 0; transform: scale(0.35); }
+      67% { opacity: 0.95; transform: scale(0.9); }
+      79% { opacity: 0; transform: scale(2.1); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+    .lic-run .anim-tg-draft-img {
+      animation: licTgDraftImg 5s ease forwards;
+    }
+    @keyframes licTgDraftImg {
+      0%, 23% { opacity: 0; transform: scale(0.85); }
+      28%, 64% { opacity: 1; transform: scale(1); }
+      68%, 100% { opacity: 0; transform: scale(0.9); }
+    }
+    .lic-run .anim-tg-draft-key {
+      animation: licTgDraftKey 5s ease forwards;
+    }
+    @keyframes licTgDraftKey {
+      0%, 44% { opacity: 0; transform: translateX(-4px); }
+      49%, 64% { opacity: 1; transform: translateX(0); }
+      68%, 100% { opacity: 0; }
+    }
+    .lic-run .anim-tg-sent-msg {
+      animation: licTgSentBubble 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes licTgSentBubble {
+      0%, 66% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      75%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Stage 2: Developer verifies payment & replies with License Key -> cursor copies */
+    .lic-run .anim-dev-verify {
+      animation: licPopAt14 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes licPopAt14 {
+      0%, 12% { opacity: 0; transform: scale(0.9); }
+      20%, 100% { opacity: 1; transform: scale(1); }
+    }
+    .lic-run .anim-dev-reply {
+      animation: licPopAt34 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes licPopAt34 {
+      0%, 30% { opacity: 0; transform: translateY(12px) scale(0.96); }
+      40%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .lic-run .anim-cursor-tg-copy {
+      animation: licCursorTgCopy 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes licCursorTgCopy {
+      0%, 38% { left: 32%; top: 38%; opacity: 0; transform: scale(1); }
+      44% { left: 32%; top: 38%; opacity: 1; transform: scale(1); }
+      62% { left: 76%; top: 75%; opacity: 1; transform: scale(1); }
+      68% { left: 76%; top: 75%; opacity: 1; transform: scale(0.82); }
+      74% { left: 76%; top: 75%; opacity: 1; transform: scale(1); }
+      100% { left: 77%; top: 76%; opacity: 1; transform: scale(1); }
+    }
+    .lic-run .anim-ripple-tg-copy {
+      animation: licRippleAt68 5s ease-out forwards;
+    }
+    @keyframes licRippleAt68 {
+      0%, 66% { opacity: 0; transform: scale(0.35); }
+      70% { opacity: 0.95; transform: scale(0.9); }
+      82% { opacity: 0; transform: scale(2.1); }
+      100% { opacity: 0; transform: scale(2.1); }
+    }
+    .lic-run .anim-dev-copied {
+      animation: licPopAt70 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes licPopAt70 {
+      0%, 68% { opacity: 0; transform: translateY(6px); }
+      76%, 100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stage 3: Back on real UI -> Paste into License Key box (50%, 76.4%) -> Click OK (29%, 89.4%) */
+    .lic-run .anim-cursor-activate {
+      animation: licCursorActivate 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes licCursorActivate {
+      0% { left: 68%; top: 44%; opacity: 0; transform: scale(1); }
+      8% { left: 68%; top: 44%; opacity: 1; transform: scale(1); }
+      24% { left: 48%; top: 76.4%; opacity: 1; transform: scale(1); }
+      30% { left: 48%; top: 76.4%; opacity: 1; transform: scale(0.82); }
+      36% { left: 48%; top: 76.4%; opacity: 1; transform: scale(1); }
+      58% { left: 29%; top: 89.4%; opacity: 1; transform: scale(1); }
+      66% { left: 29%; top: 89.4%; opacity: 1; transform: scale(0.82); }
+      73% { left: 29%; top: 89.4%; opacity: 1; transform: scale(1); }
+      100% { left: 29%; top: 89.4%; opacity: 1; transform: scale(1); }
+    }
+    .lic-run .anim-ripple-paste {
+      animation: licRippleAt30 5s ease-out forwards;
+    }
+    @keyframes licRippleAt30 {
+      0%, 28% { opacity: 0; transform: scale(0.35); }
+      32% { opacity: 0.95; transform: scale(0.85); }
+      44% { opacity: 0; transform: scale(2); }
+      100% { opacity: 0; transform: scale(2); }
+    }
+    .lic-run .anim-pasted-key-box {
+      animation: licPastedFill 5s ease forwards;
+    }
+    @keyframes licPastedFill {
+      0%, 30% { opacity: 0; border-color: rgba(129, 140, 248, 0.85); }
+      34%, 100% { opacity: 1; border-color: rgba(52, 211, 153, 0.9); box-shadow: 0 0 14px rgba(16, 185, 129, 0.35); }
+    }
+    .lic-run .anim-ok-ring {
+      animation: licOkHighlight 5s ease forwards;
+    }
+    @keyframes licOkHighlight {
+      0%, 52% { opacity: 0; }
+      58% { opacity: 1; border-color: rgba(165, 180, 252, 0.95); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.45); }
+      67%, 100% { opacity: 1; border-color: rgba(52, 211, 153, 0.95); box-shadow: 0 0 24px rgba(16, 185, 129, 0.7); }
+    }
+    .lic-run .anim-ripple-ok {
+      animation: licRippleAt66 5s ease-out forwards;
+    }
+    @keyframes licRippleAt66 {
+      0%, 64% { opacity: 0; transform: scale(0.35); }
+      68% { opacity: 0.95; transform: scale(0.9); }
+      80% { opacity: 0; transform: scale(2.2); }
+      100% { opacity: 0; transform: scale(2.2); }
+    }
+
+    .lic-typing-dot {
+      animation: licTypingBounce 1.2s ease-in-out infinite;
+    }
+    .lic-typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .lic-typing-dot:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes licTypingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .lic-unlock-ring {
+      animation: licUnlockPulse 2s ease-out infinite;
+    }
+    @keyframes licUnlockPulse {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      70% { transform: scale(1.38); opacity: 0; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .lic-timer-bar {
+      transition: width 0.12s linear;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .animate-spin-slow,
       .animate-spin-reverse,
       .animate-float-gentle,
-      .animate-float-delayed {
+      .animate-float-delayed,
+      .lic-connector-dash,
+      .lic-cursor,
+      .lic-ripple,
+      .lic-typing-dot,
+      .lic-unlock-ring {
         animation: none !important;
       }
     }
@@ -402,6 +709,7 @@
           <a href="#features" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_features">Features</a>
           <a href="#download" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_download">Download</a>
           <a href="#setup" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_setup">Install</a>
+          <a href="#license" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_license">License</a>
           <a href="#developer" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_developer">Developer</a>
           <a href="#faq" class="nav-link px-3 py-1.5 text-xs xl:text-sm font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_faq">FAQ</a>
         </nav>
@@ -432,6 +740,7 @@
       <a href="#features" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_features">Features</a>
       <a href="#download" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_download">Download</a>
       <a href="#setup" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_setup">Install</a>
+      <a href="#license" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_license">License</a>
       <a href="#developer" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_developer">Developer</a>
       <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white" data-i18n="nav_faq">FAQ</a>
       <a href="#download" class="mobile-nav-link mt-2 flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl btn-primary-glow text-sm font-semibold text-white">
@@ -1178,6 +1487,10 @@
           <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" data-i18n="post2_d">
             Accept Terms &amp; Conditions on first launch, copy your encrypted PC Request Key, and send it to @pheakpheasa on Telegram to receive your key.
           </p>
+          <a href="#license" class="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-rose-300 hover:text-rose-200 transition">
+            <span data-i18n="post2_link">View License Guide</span>
+            <span>→</span>
+          </a>
         </div>
 
         <div class="spotlight-card glass-panel rounded-2xl p-6 border border-white/10 reveal-on-scroll">
@@ -1189,6 +1502,380 @@
             Paste your script, optionally attach a WAV/MP3 voice clone sample, click Add work, and enjoy studio-grade 24kHz audio!
           </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ANIMATED LICENSE GUIDE (COPY -> TELEGRAM -> RECEIVE -> ACTIVATE -> DONE) -->
+  <!-- ===================================================================== -->
+  <section id="license" class="relative py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-3" data-i18n="lic_eyebrow">License Activation</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-display" data-i18n="lic_title">Get &amp; Activate Your License</h2>
+        <p class="mt-3 text-gray-400 text-sm sm:text-base" data-i18n="lic_desc">
+          Copy your Request Key, send it on Telegram, paste your License Key back into TexTalk — done.
+        </p>
+      </div>
+
+      <!-- Animated 5-Step Guideline Pipeline + Live Visual Stage -->
+      <div class="max-w-6xl mx-auto glass-panel rounded-3xl p-5 sm:p-7 lg:p-8 border border-indigo-500/25 shadow-card reveal-on-scroll">
+
+        <!-- Animated Horizontal Guide-Line Stepper -->
+        <div class="relative mb-7">
+          <!-- Flowing Animated Guide Line (Desktop) -->
+          <div class="hidden md:block absolute top-6 left-[10%] right-[10%] h-1.5 rounded-full lic-connector-line overflow-hidden pointer-events-none">
+            <div id="lic-line-fill" class="h-full rounded-full lic-connector-fill relative" style="width: 0%;">
+              <div class="absolute inset-0 lic-connector-dash opacity-60"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 relative z-10">
+            <!-- Step 1: Copy -->
+            <button type="button" data-lic-step="0" class="lic-node-btn is-active group flex flex-col items-center text-center p-3 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-indigo-400/50 cursor-pointer">
+              <div class="lic-node-circle w-11 h-11 rounded-2xl bg-surface border border-white/15 text-gray-200 flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-300">01</span>
+              <span class="text-xs sm:text-sm font-bold text-white mt-0.5" data-i18n="lic_s1_t">Click Copy</span>
+              <span class="text-[11px] text-gray-400 mt-0.5 leading-snug" data-i18n="lic_s1_s">Copy Request Key</span>
+            </button>
+
+            <!-- Step 2: Telegram + Bank Receipt -->
+            <button type="button" data-lic-step="1" class="lic-node-btn group flex flex-col items-center text-center p-3 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-sky-400/50 cursor-pointer">
+              <div class="lic-node-circle w-11 h-11 rounded-2xl bg-surface border border-white/15 text-gray-200 flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-sky-300">02</span>
+              <span class="text-xs sm:text-sm font-bold text-white mt-0.5" data-i18n="lic_s2_t">Send on Telegram</span>
+              <span class="text-[11px] text-gray-400 mt-0.5 leading-snug" data-i18n="lic_s2_s">Key + Bank Receipt</span>
+            </button>
+
+            <!-- Step 3: Developer Verify -->
+            <button type="button" data-lic-step="2" class="lic-node-btn group flex flex-col items-center text-center p-3 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-purple-400/50 cursor-pointer">
+              <div class="lic-node-circle w-11 h-11 rounded-2xl bg-surface border border-white/15 text-gray-200 flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-purple-300">03</span>
+              <span class="text-xs sm:text-sm font-bold text-white mt-0.5" data-i18n="lic_s3_t">Verified &amp; Reply</span>
+              <span class="text-[11px] text-gray-400 mt-0.5 leading-snug" data-i18n="lic_s3_s">Copy License Key</span>
+            </button>
+
+            <!-- Step 4: Paste Back & Click OK -->
+            <button type="button" data-lic-step="3" class="lic-node-btn group flex flex-col items-center text-center p-3 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-rose-400/50 cursor-pointer">
+              <div class="lic-node-circle w-11 h-11 rounded-2xl bg-surface border border-white/15 text-gray-200 flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-rose-300">04</span>
+              <span class="text-xs sm:text-sm font-bold text-white mt-0.5" data-i18n="lic_s4_t">Paste &amp; OK</span>
+              <span class="text-[11px] text-gray-400 mt-0.5 leading-snug" data-i18n="lic_s4_s">Activate in App</span>
+            </button>
+
+            <!-- Step 5: Done -->
+            <button type="button" data-lic-step="4" class="lic-node-btn is-final-step col-span-2 sm:col-span-1 group flex flex-col items-center text-center p-3 rounded-2xl bg-obsidian/65 border border-white/10 hover:border-emerald-400/50 cursor-pointer">
+              <div class="lic-node-circle w-11 h-11 rounded-2xl bg-surface border border-white/15 text-gray-200 flex items-center justify-center mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-300">05</span>
+              <span class="text-xs sm:text-sm font-bold text-white mt-0.5" data-i18n="lic_s5_t">Done!</span>
+              <span class="text-[11px] text-gray-400 mt-0.5 leading-snug" data-i18n="lic_s5_s">Ready to use app</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Real-UI Cursor-Guided Animated Stage -->
+        <div id="lic-anim-stage" class="rounded-2xl bg-[#080d1a] border border-gray-800 overflow-hidden shadow-card">
+          <!-- Stage Control Bar -->
+          <div class="px-4 py-3 bg-[#0f172a] border-b border-gray-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="lic-stage-pill" class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 border border-indigo-500/40 text-[11px] font-mono font-bold text-indigo-200">STEP 1 / 5</span>
+              <span id="lic-stage-heading" class="text-xs sm:text-sm font-bold text-white truncate">Move Cursor to Copy &amp; Click</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="lic-prev-btn" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceLight border border-gray-700 text-xs font-semibold text-gray-200 transition cursor-pointer" aria-label="Previous step">←</button>
+              <button type="button" id="lic-play-btn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600/25 hover:bg-indigo-600/40 border border-indigo-500/40 text-xs font-semibold text-indigo-200 transition cursor-pointer">
+                <span id="lic-play-icon">❚❚</span>
+                <span id="lic-play-label" data-i18n="lic_pause">Pause</span>
+              </button>
+              <button type="button" id="lic-next-btn" class="px-2.5 py-1 rounded-lg bg-surface hover:bg-surfaceLight border border-gray-700 text-xs font-semibold text-gray-200 transition cursor-pointer" aria-label="Next step">→</button>
+            </div>
+          </div>
+
+          <!-- Auto-play progress bar -->
+          <div class="h-[2px] w-full bg-gray-900 overflow-hidden">
+            <div id="lic-timer-fill" class="lic-timer-bar h-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400" style="width: 0%;"></div>
+          </div>
+
+          <!-- Dynamic Scenes Using REAL UI Screenshot + Animated Mouse Cursor -->
+          <div class="p-4 sm:p-6 lg:p-8 min-h-[420px] sm:min-h-[470px] flex items-center justify-center relative overflow-hidden">
+
+            <!-- SCENE 0: REAL UI — Cursor glides to exact Copy button & clicks -->
+            <div data-lic-scene="0" class="lic-stage-scene lic-run w-full max-w-4xl grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 flex justify-center">
+                <div class="license-zoom-trigger relative inline-block w-full max-w-[400px] rounded-2xl overflow-hidden border border-indigo-500/35 shadow-2xl cursor-zoom-in select-none">
+                  <img src="./assets/textalk/license-activation.png" alt="TexTalk License Activation Screen" class="block w-full h-auto" />
+                  <!-- Exact Copy Button Overlay (74.39%, 59.1%, 17.02%, 6.57%) -->
+                  <div class="anim-copy-highlight absolute rounded-md border-2 flex items-center justify-center pointer-events-none" style="left: 74.39%; top: 59.1%; width: 17.02%; height: 6.57%;">
+                    <span class="anim-copied-text text-[10px] sm:text-xs font-bold text-white tracking-tight opacity-0">Copied!</span>
+                  </div>
+                  <!-- Click Ripple on Copy Button Center -->
+                  <div class="lic-ripple anim-ripple-copy" style="left: 82.9%; top: 62.39%;"></div>
+                  <!-- Floating Copied Pill -->
+                  <div class="anim-copied-toast absolute pointer-events-none px-2.5 py-1 rounded-lg bg-emerald-600/95 border border-emerald-300/60 text-[11px] font-mono font-bold text-white shadow-xl whitespace-nowrap opacity-0" style="left: 72%; top: 49%;">
+                    ✓ Request Key Copied
+                  </div>
+                  <!-- Realistic Animated Mouse Cursor -->
+                  <svg class="lic-cursor anim-cursor-copy" viewBox="0 0 28 28" fill="none">
+                    <path d="M4 2.5L23 14.2L14.5 16L11 24.5L4 2.5Z" fill="#ffffff" stroke="#0b0f19" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="lg:col-span-5 space-y-3.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/35 text-xs font-mono text-indigo-300">01 • Real App Screen</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white font-display" data-i18n="lic_sc1_t">Click Copy on Request Key</h3>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="lic_sc1_d">
+                  Pick your Requested Expire Date (or check Lifetime), then click Copy next to Your Request Key.
+                </p>
+                <div class="text-[11px] text-gray-400 font-mono" data-i18n="lic_zoom_hint">Click screen to zoom</div>
+              </div>
+            </div>
+
+            <!-- SCENE 1: Telegram Chat — Paste Key + Bank Transfer Receipt & Click Send -->
+            <div data-lic-scene="1" class="lic-stage-scene hidden w-full max-w-4xl grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 flex justify-center">
+                <div class="relative w-full max-w-[420px] h-[390px] rounded-2xl bg-[#0e1621] border border-sky-500/40 overflow-hidden shadow-2xl flex flex-col select-none">
+                  <!-- Telegram Header -->
+                  <div class="px-4 py-3 bg-[#17212b] border-b border-white/10 flex items-center gap-3 shrink-0">
+                    <img src="./assets/textalk/developer-pheak-pheasa.png" alt="Pheak Pheasa" class="w-9 h-9 rounded-full object-cover bg-indigo-950 ring-1 ring-sky-400/60" />
+                    <div class="leading-tight">
+                      <div class="text-xs sm:text-sm font-bold text-white">Pheak Pheasa</div>
+                      <div class="text-[11px] font-mono text-sky-400">@pheakpheasa • Telegram</div>
+                    </div>
+                  </div>
+                  <!-- Chat Messages Area -->
+                  <div class="flex-1 p-3.5 flex flex-col justify-end space-y-2.5 bg-[#0e1621]">
+                    <div class="anim-tg-sent-msg ml-auto w-[86%] rounded-2xl rounded-tr-sm bg-[#2b5278] p-2.5 text-[11px] text-white space-y-2 shadow-lg opacity-0">
+                      <!-- Bank Transfer Receipt Image Card -->
+                      <div class="rounded-xl bg-gradient-to-br from-emerald-950 via-[#0d2230] to-slate-900 border border-emerald-400/40 p-2.5 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                          <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300">
+                            <span class="w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] flex items-center justify-center">✓</span>
+                            <span>Bank Transfer Receipt</span>
+                          </span>
+                          <span class="text-[9px] font-mono text-gray-400">IMG • PAID</span>
+                        </div>
+                        <div class="h-px bg-white/10"></div>
+                        <div class="flex items-center justify-between text-[10px] font-mono">
+                          <span class="text-gray-300">Status: Success</span>
+                          <span class="text-emerald-300 font-bold">KHQR / Bank</span>
+                        </div>
+                      </div>
+                      <!-- Pasted Request Key -->
+                      <div class="rounded-lg bg-black/25 px-2 py-1.5 font-mono text-[10px] text-sky-100 break-all">
+                        C9RGnKAptrJiXCCN9JiYh0BB_FBguYP3ZPorl6WyFyFA==
+                      </div>
+                      <div class="text-right text-[9px] text-sky-200/85">Sent ✓✓</div>
+                    </div>
+                  </div>
+                  <!-- Telegram Composer Bar -->
+                  <div class="px-3 py-2.5 bg-[#17212b] border-t border-white/10 flex items-center gap-2 shrink-0">
+                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 flex items-center justify-center text-xs shrink-0" title="Attach Bank Transaction Receipt Image">📎</span>
+                    <div class="flex-1 min-w-0 h-8 rounded-lg bg-[#0e1621] border border-white/10 px-2.5 flex items-center overflow-hidden relative">
+                      <span class="text-[11px] text-gray-500 truncate">Attach receipt image + paste key...</span>
+                      <div class="absolute inset-0 bg-transparent px-2 flex items-center gap-1.5 pointer-events-none">
+                        <span class="anim-tg-draft-img px-1.5 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/50 text-[9px] font-mono text-emerald-200 shrink-0 opacity-0">🖼 bank_receipt.jpg</span>
+                        <span class="anim-tg-draft-key font-mono text-[10px] text-sky-200 truncate opacity-0">C9RGnKAptrJiX...==</span>
+                      </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-[#229ED9] text-white flex items-center justify-center shrink-0 shadow-md">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </div>
+                  </div>
+                  <!-- Click Ripple on Attach Button -->
+                  <div class="lic-ripple anim-ripple-tg-attach" style="left: 7.5%; top: 87%; border-color: #fbbf24; background: rgba(251, 191, 36, 0.25);"></div>
+                  <!-- Click Ripple on Send Button -->
+                  <div class="lic-ripple anim-ripple-tg-send" style="left: 91%; top: 87%;"></div>
+                  <!-- Realistic Animated Mouse Cursor -->
+                  <svg class="lic-cursor anim-cursor-tg-send" viewBox="0 0 28 28" fill="none">
+                    <path d="M4 2.5L23 14.2L14.5 16L11 24.5L4 2.5Z" fill="#ffffff" stroke="#0b0f19" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="lg:col-span-5 space-y-3.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/35 text-xs font-mono text-sky-300">02 • Telegram Chat</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white font-display" data-i18n="lic_sc2_t">Send Key + Bank Transaction Receipt</h3>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="lic_sc2_d">
+                  Open Telegram chat with @pheakpheasa, paste your copied Request Key, and send it together with an image of your bank transaction receipt.
+                </p>
+                <div class="rounded-xl bg-amber-500/10 border border-amber-400/35 px-3.5 py-2.5 flex items-start gap-2.5 text-xs text-amber-200 leading-relaxed">
+                  <span class="shrink-0 mt-0.5">🧾</span>
+                  <span data-i18n="lic_sc2_note">Required: Attach a clear screenshot/image of your bank transaction receipt along with your Request Key for fast verification.</span>
+                </div>
+                <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white text-xs font-bold transition shadow-lg">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                  <span>@pheakpheasa</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- SCENE 2: Developer Verifies Payment & Replies with License Key -->
+            <div data-lic-scene="2" class="lic-stage-scene hidden w-full max-w-4xl grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 flex justify-center">
+                <div class="relative w-full max-w-[420px] h-[390px] rounded-2xl bg-[#0e1621] border border-purple-500/40 overflow-hidden shadow-2xl flex flex-col select-none">
+                  <!-- Telegram Header -->
+                  <div class="px-4 py-3 bg-[#17212b] border-b border-white/10 flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-3">
+                      <img src="./assets/textalk/developer-pheak-pheasa.png" alt="Pheak Pheasa" class="w-9 h-9 rounded-full object-cover bg-indigo-950 ring-1 ring-purple-400/60" />
+                      <div class="leading-tight">
+                        <div class="text-xs sm:text-sm font-bold text-white">Pheak Pheasa</div>
+                        <div class="text-[11px] font-mono text-emerald-400">Developer • Online</div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="w-1.5 h-1.5 rounded-full bg-purple-400 lic-typing-dot"></span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-purple-400 lic-typing-dot"></span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-purple-400 lic-typing-dot"></span>
+                    </div>
+                  </div>
+                  <!-- Chat Content -->
+                  <div class="flex-1 p-3.5 flex flex-col justify-center space-y-3">
+                    <!-- User's Previous Message + Verified Badge -->
+                    <div class="ml-auto w-[80%] rounded-2xl rounded-tr-sm bg-[#2b5278]/70 p-2.5 text-[10px] text-sky-100/90 space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold">🖼 Bank Receipt + Request Key</span>
+                        <span class="anim-dev-verify px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/60 text-emerald-300 font-bold text-[9px] opacity-0">✓ Verified</span>
+                      </div>
+                    </div>
+
+                    <!-- Developer Reply with License Key -->
+                    <div class="anim-dev-reply mr-auto w-[92%] rounded-2xl rounded-tl-sm bg-[#182533] border border-purple-500/40 p-3 space-y-2 shadow-xl opacity-0">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-emerald-300">✓ Payment Verified! Your License Key:</span>
+                      </div>
+                      <div class="flex items-center gap-2 rounded-xl bg-obsidian/90 border border-purple-500/35 p-2">
+                        <span class="flex-1 font-mono text-[10px] text-emerald-300 truncate">gAAAAABpDEV_LICENSE_KEY_X9kLm2PqR7vW8z==</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[10px] font-bold shrink-0">Copy</span>
+                      </div>
+                    </div>
+
+                    <!-- Copied Confirmation Pill -->
+                    <div class="anim-dev-copied mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[11px] font-mono font-bold text-emerald-300 opacity-0">
+                      <span>✓</span>
+                      <span>License Key Copied!</span>
+                    </div>
+                  </div>
+                  <!-- Click Ripple on Developer Key Copy -->
+                  <div class="lic-ripple anim-ripple-tg-copy" style="left: 76%; top: 75%;"></div>
+                  <!-- Realistic Animated Mouse Cursor -->
+                  <svg class="lic-cursor anim-cursor-tg-copy" viewBox="0 0 28 28" fill="none">
+                    <path d="M4 2.5L23 14.2L14.5 16L11 24.5L4 2.5Z" fill="#ffffff" stroke="#0b0f19" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="lg:col-span-5 space-y-3.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs font-mono text-purple-300">03 • Verified by Developer</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white font-display" data-i18n="lic_sc3_t">Receive &amp; Copy License Key</h3>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="lic_sc3_d">
+                  Developer verifies your bank transfer and Request Key, then sends your PC-bound License Key. Copy the entire key.
+                </p>
+              </div>
+            </div>
+
+            <!-- SCENE 3: REAL UI — Cursor pastes into real License Key input -> clicks real OK button -->
+            <div data-lic-scene="3" class="lic-stage-scene hidden w-full max-w-4xl grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 flex justify-center">
+                <div class="license-zoom-trigger relative inline-block w-full max-w-[400px] rounded-2xl overflow-hidden border border-rose-500/35 shadow-2xl cursor-zoom-in select-none">
+                  <img src="./assets/textalk/license-activation.png" alt="TexTalk License Activation Screen" class="block w-full h-auto" />
+                  <!-- Exact License Key Input Overlay (9.05%, 72.84%, 82.36%, 7.16%) -->
+                  <div class="anim-pasted-key-box absolute rounded-lg border-2 bg-[#161e2e] px-2.5 flex items-center overflow-hidden pointer-events-none opacity-0" style="left: 9.05%; top: 72.84%; width: 82.36%; height: 7.16%;">
+                    <span class="font-mono text-[10px] sm:text-xs text-emerald-300 truncate">gAAAAABpDEV_LICENSE_KEY_X9kLm2PqR7vW8z==</span>
+                  </div>
+                  <!-- Exact OK Button Highlight Overlay (9.2%, 85.82%, 39.72%, 7.16%) -->
+                  <div class="anim-ok-ring absolute rounded-lg border-2 pointer-events-none opacity-0" style="left: 9.2%; top: 85.82%; width: 39.72%; height: 7.16%;"></div>
+                  <!-- Click Ripple on Input Paste -->
+                  <div class="lic-ripple anim-ripple-paste" style="left: 48%; top: 76.4%;"></div>
+                  <!-- Click Ripple on OK Button -->
+                  <div class="lic-ripple anim-ripple-ok" style="left: 29.06%; top: 89.4%; border-color: #34d399; background: rgba(52, 211, 153, 0.25);"></div>
+                  <!-- Realistic Animated Mouse Cursor -->
+                  <svg class="lic-cursor anim-cursor-activate" viewBox="0 0 28 28" fill="none">
+                    <path d="M4 2.5L23 14.2L14.5 16L11 24.5L4 2.5Z" fill="#ffffff" stroke="#0b0f19" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="lg:col-span-5 space-y-3.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-xs font-mono text-rose-300">04 • Back in TexTalk</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white font-display" data-i18n="lic_sc4_t">Paste License Key &amp; Click OK</h3>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="lic_sc4_d">
+                  Return to TexTalk, paste into "License Key from Developer", then click the purple OK button.
+                </p>
+                <div class="text-[11px] text-gray-400 font-mono" data-i18n="lic_zoom_hint">Click screen to zoom</div>
+              </div>
+            </div>
+
+            <!-- SCENE 4: Done! App Unlocked & Ready to Use -->
+            <div data-lic-scene="4" class="lic-stage-scene hidden w-full max-w-3xl flex flex-col sm:flex-row items-center justify-center gap-7 text-center sm:text-left py-6">
+              <div class="relative flex items-center justify-center shrink-0">
+                <span class="lic-unlock-ring absolute w-24 h-24 rounded-full border-2 border-emerald-400/60"></span>
+                <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-2xl">
+                  <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+              <div class="space-y-3 max-w-md">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300">
+                  <span>♾️ Lifetime / Active License</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white font-display" data-i18n="lic_sc5_t">Done! Ready to Use TexTalk</h3>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed" data-i18n="lic_sc5_d">
+                  Your license is saved and encrypted on this PC. Start generating 24kHz AI voices 100% offline.
+                </p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-2.5 pt-1">
+                  <button type="button" data-lic-step="0" class="px-4 py-2 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs font-semibold text-gray-200 transition cursor-pointer" data-i18n="lic_replay">
+                    ↻ Replay Guide
+                  </button>
+                  <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white text-xs font-bold transition shadow-lg">
+                    <span data-i18n="lic_cta_tg">Get / Buy License on Telegram</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Compact Key Rules + Direct Telegram CTA -->
+        <div class="mt-6 space-y-4">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="text-xs font-bold text-indigo-300 mb-1" data-i18n="lic_n1_t">Flexible Plans</div>
+              <p class="text-xs text-gray-400 leading-relaxed" data-i18n="lic_n1_d">Pick a custom Expire Date or tick Lifetime. Your Request Key updates automatically.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="text-xs font-bold text-rose-300 mb-1" data-i18n="lic_n2_t">1 License = 1 PC</div>
+              <p class="text-xs text-gray-400 leading-relaxed" data-i18n="lic_n2_d">Each key is bound to one computer and cannot be transferred to another PC.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="text-xs font-bold text-emerald-300 mb-1" data-i18n="lic_n3_t">Works 100% Offline</div>
+              <p class="text-xs text-gray-400 leading-relaxed" data-i18n="lic_n3_d">No internet required after activation. Keep your system date and time accurate.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-obsidian/70 border border-white/10">
+              <div class="text-xs font-bold text-sky-300 mb-1" data-i18n="lic_n4_t">Easy Renewal</div>
+              <p class="text-xs text-gray-400 leading-relaxed" data-i18n="lic_n4_d">When a timed license expires, copy a new Request Key and send it on Telegram.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#229ED9] hover:bg-[#1c8cc2] text-white font-bold text-xs sm:text-sm transition shadow-lg">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+              <span data-i18n="lic_cta_tg">Get / Buy License on Telegram</span>
+            </a>
+            <button type="button" data-copy-text="@pheakpheasa" class="copy-info-btn px-4 py-3 rounded-xl bg-surface hover:bg-surfaceLight border border-gray-700 text-xs sm:text-sm font-semibold text-gray-200 transition cursor-pointer" data-i18n="lic_copy_tg">
+              Copy @pheakpheasa
+            </button>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1407,7 +2094,7 @@
             <svg class="faq-chevron w-5 h-5 text-gray-400 transition-transform duration-300 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="faq-content hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed" data-i18n="faq3_a">
-            On first launch, TexTalk generates an encrypted hardware Request Key. Simply copy it and message the developer directly on Telegram (@pheakpheasa) or email pheakpheasa@hotmail.com to receive your machine-bound license key (time-limited or lifetime).
+            On first launch, TexTalk generates an encrypted hardware Request Key. Copy it and send it together with an image of your bank transaction receipt to the developer on Telegram (@pheakpheasa) to receive your machine-bound license key (time-limited or lifetime).
           </div>
         </div>
 
@@ -1525,7 +2212,7 @@
       <ol class="space-y-2.5 text-xs sm:text-sm text-gray-300 mb-5 bg-obsidian/70 border border-gray-800 rounded-2xl p-4">
         <li><strong class="text-white">1. Run Setup:</strong> Launch <code class="text-indigo-300 font-mono">TexTalk-Setup.exe</code> and follow the 5-step wizard.</li>
         <li><strong class="text-white">2. Add Voice Model:</strong> Place the 2 downloaded offline voice model files inside <code class="text-indigo-300 font-mono">models/</code> next to <code class="text-indigo-300 font-mono">TexTalk.exe</code>.</li>
-        <li><strong class="text-white">3. Activate Key:</strong> Message <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">@pheakpheasa</a> on Telegram with your Request Key.</li>
+        <li><strong class="text-white">3. Activate Key:</strong> Send your Request Key + bank transaction receipt image to <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline">@pheakpheasa</a> on Telegram.</li>
       </ol>
 
       <div class="flex flex-wrap items-center justify-end gap-2.5">
@@ -1759,7 +2446,7 @@
       name: 'TexTalk Desktop',
       version: '1.0.0',
       installerFileName: 'TexTalk-Setup.exe',
-      installerUrl: 'https://github.com/pheasa/pheasa.github.io/releases/download/textalk-v1.0.0/TexTalk-Setup.exe',
+      installerUrl: 'https://github.com/pheasa/pheasa.github.io/releases/download/v1.0.0/TexTalk-Setup.exe',
       releasesPageUrl: 'https://github.com/pheasa/pheasa.github.io/releases',
       telegramUrl: 'https://t.me/pheakpheasa',
     };
@@ -1835,6 +2522,7 @@
         nav_features: 'Features',
         nav_download: 'Download',
         nav_setup: 'Install',
+        nav_license: 'License',
         nav_developer: 'Developer',
         nav_faq: 'FAQ',
         nav_cta: 'Download',
@@ -1901,9 +2589,48 @@
         post1_t: 'Add Offline Voice Model',
         post1_d: 'Copy the 2 downloaded voice model files into the models/ folder inside your TexTalk directory (%LocalAppData%\\Programs\\TexTalk\\models\\).',
         post2_t: 'Activate Your License',
-        post2_d: 'Accept Terms & Conditions on first launch, copy your encrypted PC Request Key, and send it to @pheakpheasa on Telegram to receive your key.',
+        post2_d: 'Accept Terms on first launch, copy your Request Key, and send it with your bank transaction receipt image to @pheakpheasa on Telegram.',
+        post2_link: 'View License Guide',
         post3_t: 'Synthesize 100% Offline',
         post3_d: 'Paste your script, optionally attach a WAV/MP3 voice clone sample, click Add work, and enjoy studio-grade 24kHz audio!',
+        lic_eyebrow: 'License Activation',
+        lic_title: 'Get & Activate Your License',
+        lic_desc: 'Copy Request Key → Send key + bank transaction receipt image on Telegram → Developer verifies & replies → Paste back & click OK.',
+        lic_s1_t: 'Click Copy',
+        lic_s1_s: 'Copy Request Key',
+        lic_s2_t: 'Send on Telegram',
+        lic_s2_s: 'Key + Receipt Image',
+        lic_s3_t: 'Verified & Reply',
+        lic_s3_s: 'Copy License Key',
+        lic_s4_t: 'Paste & OK',
+        lic_s4_s: 'Activate in App',
+        lic_s5_t: 'Done!',
+        lic_s5_s: 'Ready to use app',
+        lic_pause: 'Pause',
+        lic_play: 'Auto-Play',
+        lic_replay: '↻ Replay Guide',
+        lic_sc1_t: 'Click Copy on Request Key',
+        lic_sc1_d: 'Pick your Requested Expire Date (or check Lifetime), then click Copy next to Your Request Key.',
+        lic_sc2_t: 'Send Key + Bank Transaction Receipt',
+        lic_sc2_d: 'Open Telegram chat with @pheakpheasa, paste your copied Request Key, and send it together with an image of your bank transaction receipt.',
+        lic_sc2_note: 'Required: Attach a clear screenshot/image of your bank transaction receipt along with your Request Key for fast verification.',
+        lic_sc3_t: 'Receive & Copy License Key',
+        lic_sc3_d: 'Developer verifies your bank transfer and Request Key, then sends your PC-bound License Key. Copy the entire key.',
+        lic_sc4_t: 'Paste License Key & Click OK',
+        lic_sc4_d: 'Return to TexTalk, paste into "License Key from Developer", then click the purple OK button.',
+        lic_sc5_t: 'Done! Ready to Use TexTalk',
+        lic_sc5_d: 'Your license is saved and encrypted on this PC. Start generating 24kHz AI voices 100% offline.',
+        lic_zoom_hint: 'Click screen to zoom',
+        lic_n1_t: 'Flexible Plans',
+        lic_n1_d: 'Pick a custom Expire Date or tick Lifetime. Your Request Key updates automatically.',
+        lic_n2_t: '1 License = 1 PC',
+        lic_n2_d: 'Each key is bound to one computer and cannot be transferred to another PC.',
+        lic_n3_t: 'Works 100% Offline',
+        lic_n3_d: 'No internet required after activation. Keep your system date and time accurate.',
+        lic_n4_t: 'Easy Renewal',
+        lic_n4_d: 'When a timed license expires, copy a new Request Key and send it on Telegram.',
+        lic_cta_tg: 'Get / Buy License on Telegram',
+        lic_copy_tg: 'Copy @pheakpheasa',
         dev_eyebrow: 'Meet the Creator',
         dev_display_name: 'Pheak Pheasa',
         dev_title: 'Crafted by Pheak Pheasa',
@@ -1928,7 +2655,7 @@
         faq2_q: 'Does TexTalk upload my scripts or cloned voices to the cloud?',
         faq2_a: 'Never. Once the offline voice model files are placed in the local models folder and your license is activated, TexTalk operates 100% offline. Your scripts, reference audio clips, and exported WAV files stay strictly on your own computer.',
         faq3_q: 'How do I obtain a license key after installing?',
-        faq3_a: 'On first launch, TexTalk generates an encrypted hardware Request Key. Simply copy it and message the developer directly on Telegram (@pheakpheasa) or email pheakpheasa@hotmail.com to receive your machine-bound license key (time-limited or lifetime).',
+        faq3_a: 'On first launch, TexTalk generates an encrypted hardware Request Key. Copy it and send it together with an image of your bank transaction receipt to the developer on Telegram (@pheakpheasa) to receive your machine-bound license key (time-limited or lifetime).',
         faq4_q: 'What audio formats are supported for Voice Cloning and Export?',
         faq4_a: 'You can load clean WAV or MP3 files as your voice clone reference audio. All synthesized outputs are exported as uncompressed 24kHz WAV files normalized to -1.0 dB peak amplitude and saved inside your chosen Textalk output folder.',
         faq5_q: 'Where does TexTalk install and where do I place the models folder?',
@@ -1944,6 +2671,7 @@
         nav_features: 'មុខងារ',
         nav_download: 'ទាញយក',
         nav_setup: 'របៀបដំឡើង',
+        nav_license: 'អាជ្ញាប័ណ្ណ',
         nav_developer: 'អ្នកអភិវឌ្ឍន៍',
         nav_faq: 'សំណួរញឹកញាប់',
         nav_cta: 'ទាញយក',
@@ -2010,9 +2738,48 @@
         post1_t: 'ដាក់ឯកសារម៉ូដែលសំឡេង Offline',
         post1_d: 'ចម្លងឯកសារម៉ូដែលសំឡេងទាំង ២ ដែលបានទាញយក ដាក់ក្នុងថត models/ នៃទីតាំងដំឡើង (%LocalAppData%\\Programs\\TexTalk\\models\\)។',
         post2_t: 'បើកដំណើរការអាជ្ញាប័ណ្ណ',
-        post2_d: 'យល់ព្រមលក្ខខណ្ឌប្រើប្រាស់ ចម្លង Request Key ហើយផ្ញើទៅ @pheakpheasa លើ Telegram ដើម្បីទទួលកូដអាជ្ញាប័ណ្ណ។',
+        post2_d: 'យល់ព្រមលក្ខខណ្ឌ ចម្លង Request Key ហើយផ្ញើរួមជាមួយរូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារទៅ @pheakpheasa លើ Telegram។',
+        post2_link: 'មើលរបៀបយកអាជ្ញាប័ណ្ណ',
         post3_t: 'ផលិតសំឡេង 100% Offline',
         post3_d: 'បញ្ចូលអត្ថបទ ជ្រើសរើសសំឡេងគំរូ WAV/MP3 ប្រសិនបើត្រូវការ រួចចុច Add work ដើម្បីបង្កើតសំឡេង 24kHz!',
+        lic_eyebrow: 'ការបើកដំណើរការអាជ្ញាប័ណ្ណ',
+        lic_title: 'របៀបស្នើសុំ និងបើកអាជ្ញាប័ណ្ណ',
+        lic_desc: 'ចុច Copy កូដ → ផ្ញើកូដ + រូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារតាម Telegram → អ្នកអភិវឌ្ឍន៍ពិនិត្យជោគជ័យ → បិទភ្ជាប់ License Key រួចចុច OK។',
+        lic_s1_t: 'ចុច Copy',
+        lic_s1_s: 'ចម្លង Request Key',
+        lic_s2_t: 'ផ្ញើតាម Telegram',
+        lic_s2_s: 'កូដ + រូបវិក្កយបត្រធនាគារ',
+        lic_s3_t: 'ផ្ទៀងផ្ទាត់ជោគជ័យ',
+        lic_s3_s: 'ចម្លង License Key',
+        lic_s4_t: 'បិទភ្ជាប់ & OK',
+        lic_s4_s: 'បើកក្នុងកម្មវិធី',
+        lic_s5_t: 'រួចរាល់!',
+        lic_s5_s: 'ប្រើកម្មវិធីបានភ្លាមៗ',
+        lic_pause: 'ផ្អាក',
+        lic_play: 'លេងស្វ័យប្រវត្តិ',
+        lic_replay: '↻ មើលម្តងទៀត',
+        lic_sc1_t: 'ចុច Copy លើ Request Key',
+        lic_sc1_d: 'ជ្រើសថ្ងៃផុតកំណត់ ឬធីក Lifetime រួចចុចប៊ូតុង Copy នៅក្បែរ Your Request Key។',
+        lic_sc2_t: 'ផ្ញើកូដ + រូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារ',
+        lic_sc2_d: 'បើក Telegram ឆាតទៅ @pheakpheasa បិទភ្ជាប់ Request Key ហើយផ្ញើភ្ជាប់មកជាមួយរូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគាររបស់អ្នក។',
+        lic_sc2_note: 'ចាំបាច់៖ សូមភ្ជាប់រូបភាពវិក្កយបត្រផ្ទេរប្រាក់ធនាគារឱ្យបានច្បាស់ រួមជាមួយ Request Key ដើម្បីឱ្យអ្នកអភិវឌ្ឍន៍ផ្ទៀងផ្ទាត់បានរហ័ស។',
+        lic_sc3_t: 'ពិនិត្យជោគជ័យ និងទទួល License Key',
+        lic_sc3_d: 'អ្នកអភិវឌ្ឍន៍ផ្ទៀងផ្ទាត់ការបង់ប្រាក់ និង Request Key រួចផ្ញើ License Key ត្រឡប់មកវិញ។ សូមចម្លងកូដទាំងស្រុង។',
+        lic_sc4_t: 'បិទភ្ជាប់ License Key រួចចុច OK',
+        lic_sc4_d: 'ត្រឡប់មកកម្មវិធី TexTalk បិទភ្ជាប់ក្នុងប្រអប់ "License Key from Developer" រួចចុចប៊ូតុង OK ពណ៌ស្វាយ។',
+        lic_sc5_t: 'រួចរាល់! អាចប្រើ TexTalk បានហើយ',
+        lic_sc5_d: 'អាជ្ញាប័ណ្ណត្រូវបានរក្សាទុកដោយសុវត្ថិភាពលើកុំព្យូទ័រនេះ។ ប្រើប្រាស់បាន 100% Offline។',
+        lic_zoom_hint: 'ចុចលើរូបដើម្បីពង្រីក',
+        lic_n1_t: 'ជម្រើសអាជ្ញាប័ណ្ណ',
+        lic_n1_d: 'ជ្រើសថ្ងៃផុតកំណត់ ឬធីក Lifetime — Request Key នឹងប្តូរដោយស្វ័យប្រវត្តិ។',
+        lic_n2_t: '១ អាជ្ញាប័ណ្ណ = ១ កុំព្យូទ័រ',
+        lic_n2_d: 'កូដអាជ្ញាប័ណ្ណប្រើបានតែសម្រាប់កុំព្យូទ័រមួយគ្រឿងប៉ុណ្ណោះ មិនអាចផ្ទេរបានទេ។',
+        lic_n3_t: 'ដំណើរការ 100% Offline',
+        lic_n3_d: 'មិនត្រូវការអ៊ីនធឺណិតក្រោយបើកដំណើរការ។ សូមរក្សាថ្ងៃ និងម៉ោងកុំព្យូទ័រឱ្យត្រឹមត្រូវ។',
+        lic_n4_t: 'ងាយស្រួលបន្តអាជ្ញាប័ណ្ណ',
+        lic_n4_d: 'ពេលអាជ្ញាប័ណ្ណផុតកំណត់ គ្រាន់តែចម្លង Request Key ថ្មីផ្ញើតាម Telegram ម្តងទៀត។',
+        lic_cta_tg: 'ទិញ / ស្នើសុំអាជ្ញាប័ណ្ណតាម Telegram',
+        lic_copy_tg: 'ចម្លង @pheakpheasa',
         dev_eyebrow: 'ស្គាល់អ្នកអភិវឌ្ឍន៍',
         dev_display_name: 'ភ័ក្ត ភាសា',
         dev_title: 'បង្កើត និងអភិវឌ្ឍដោយ ភ័ក្ត ភាសា',
@@ -2037,7 +2804,7 @@
         faq2_q: 'តើ TexTalk មានផ្ញើអត្ថបទ ឬសំឡេងរបស់ខ្ញុំទៅអ៊ីនធឺណិតទេ?',
         faq2_a: 'មិនមានឡើយ។ ក្រោយដាក់ឯកសារម៉ូដែល និងបើកអាជ្ញាប័ណ្ណរួច កម្មវិធីដំណើរការ 100% Offline លើកុំព្យូទ័ររបស់អ្នកផ្ទាល់។',
         faq3_q: 'តើធ្វើដូចម្តេចដើម្បីទទួលបានកូដអាជ្ញាប័ណ្ណ (License Key)?',
-        faq3_a: 'ពេលបើកកម្មវិធីដំបូង កម្មវិធីនឹងបង្កើត Request Key។ សូមចម្លងហើយផ្ញើទៅកាន់អ្នកអភិវឌ្ឍន៍តាម Telegram (@pheakpheasa) ឬអ៊ីមែល pheakpheasa@hotmail.com។',
+        faq3_a: 'ពេលបើកកម្មវិធីដំបូង កម្មវិធីនឹងបង្កើត Request Key។ សូមចម្លងហើយផ្ញើរួមជាមួយរូបវិក្កយបត្រផ្ទេរប្រាក់ធនាគារទៅអ្នកអភិវឌ្ឍន៍តាម Telegram (@pheakpheasa)។',
         faq4_q: 'តើគាំទ្រទម្រង់ឯកសារសំឡេងអ្វីខ្លះ?',
         faq4_a: 'គាំទ្រឯកសារ WAV និង MP3 សម្រាប់ Voice Cloning ហើយសំឡេងដែលផលិតចេញជា WAV កម្រិត 24kHz លៃតម្រូវ -1.0 dB។',
         faq5_q: 'តើកម្មវិធីដំឡើងនៅទីណា ហើយត្រូវដាក់ថត models នៅត្រង់ណា?',
@@ -2410,7 +3177,7 @@
       }
 
       // Scroll handler: Progress + 3D Camera Sync + Glass Nav + Scroll Spy + Reveal
-      const navSections = ['#preview', '#features', '#download', '#setup', '#developer', '#faq'];
+      const navSections = ['#preview', '#features', '#download', '#setup', '#license', '#developer', '#faq'];
 
       function handleScroll() {
         const scrollTop = $(window).scrollTop();
@@ -2511,15 +3278,119 @@
         renderInstallStep(activeInstallStep + 1, true);
       });
 
+      let lightboxMode = 'install';
+
       function openLightbox() {
+        lightboxMode = 'install';
         const step = INSTALL_STEPS[activeInstallStep];
         const copy = step[currentLang] || step.en;
         $('#lightbox-img').attr('src', step.img).attr('alt', copy.title);
         $('#lightbox-title').text(copy.title);
         $('#lightbox-desc').text(copy.desc);
+        $('#lightbox-prev, #lightbox-next').removeClass('hidden');
         $('#lightbox-modal').removeClass('hidden').addClass('flex');
       }
       $('#open-lightbox-btn, #install-img-stage').on('click', openLightbox);
+
+      $(document).on('click', '.license-zoom-trigger', function () {
+        lightboxMode = 'license';
+        const isKm = currentLang === 'km';
+        $('#lightbox-img')
+          .attr('src', './assets/textalk/license-activation.png')
+          .attr('alt', 'TexTalk License Activation Required Screen');
+        $('#lightbox-title').text(isKm ? 'ផ្ទាំងស្នើសុំអាជ្ញាប័ណ្ណ (License Activation Required)' : 'License Activation Required Screen');
+        $('#lightbox-desc').text(isKm
+          ? 'ជ្រើសថ្ងៃផុតកំណត់ ឬ Lifetime ចុច Copy ផ្ញើកូដ + រូបបង់ប្រាក់ទៅ @pheakpheasa លើ Telegram រួចបិទភ្ជាប់ License Key ហើយចុច OK។'
+          : 'Pick Expire Date or Lifetime, click Copy, send key + bank transfer receipt to @pheakpheasa on Telegram, then paste License Key and click OK.');
+        $('#lightbox-prev, #lightbox-next').addClass('hidden');
+        $('#lightbox-modal').removeClass('hidden').addClass('flex');
+      });
+
+      // Interactive Animated License Guideline Flow (Real UI + Cursor Choreography)
+      const LIC_STEP_TITLES = {
+        en: [
+          'Move Cursor to Copy & Click',
+          'Paste Request Key + Bank Receipt on Telegram',
+          'Developer Verifies & Sends License Key',
+          'Paste License Key in TexTalk & Click OK',
+          'Done! Ready to Use TexTalk',
+        ],
+        km: [
+          'ចុច Copy លើ Request Key',
+          'បិទភ្ជាប់កូដ + រូបវិក្កយបត្រធនាគារលើ Telegram',
+          'អ្នកអភិវឌ្ឍន៍ផ្ទៀងផ្ទាត់ និងផ្ញើ License Key',
+          'បិទភ្ជាប់ License Key ក្នុងកម្មវិធី រួចចុច OK',
+          'រួចរាល់! អាចប្រើប្រាស់កម្មវិធីបានហើយ',
+        ],
+      };
+      let activeLicStep = 0;
+      let licAutoPlaying = true;
+      let licElapsedMs = 0;
+      const LIC_DURATION_MS = 5200;
+      const LIC_TICK_MS = 100;
+
+      function updateLicPlayBtn() {
+        const dict = I18N[currentLang] || I18N.en;
+        $('#lic-play-icon').text(licAutoPlaying ? '❚❚' : '▶');
+        $('#lic-play-label').text(licAutoPlaying ? dict.lic_pause : dict.lic_play);
+      }
+
+      function renderLicenseStep(index, resetTimer) {
+        const total = 5;
+        activeLicStep = ((index % total) + total) % total;
+        const pct = (activeLicStep / (total - 1)) * 100;
+        $('#lic-line-fill').css('width', pct + '%');
+
+        $('.lic-node-btn').each(function () {
+          const i = parseInt($(this).data('lic-step'), 10);
+          $(this)
+            .toggleClass('is-active', i === activeLicStep)
+            .toggleClass('is-done', i < activeLicStep);
+        });
+
+        const titles = LIC_STEP_TITLES[currentLang] || LIC_STEP_TITLES.en;
+        $('#lic-stage-pill').text((currentLang === 'km' ? 'ជំហាន ' : 'STEP ') + (activeLicStep + 1) + ' / ' + total);
+        $('#lic-stage-heading').text(titles[activeLicStep]);
+
+        $('[data-lic-scene]').addClass('hidden').removeClass('lic-run');
+        const $scene = $('[data-lic-scene="' + activeLicStep + '"]');
+        $scene.removeClass('hidden');
+        // Restart all cursor/ripple/keyframe child animations from 0%
+        const el = $scene.get(0);
+        if (el) {
+          void el.offsetWidth;
+          $scene.addClass('lic-run');
+        }
+
+        if (resetTimer) {
+          licElapsedMs = 0;
+          $('#lic-timer-fill').css('width', '0%');
+        }
+      }
+
+      $(document).on('click', '[data-lic-step]', function () {
+        renderLicenseStep(parseInt($(this).data('lic-step'), 10), true);
+      });
+      $('#lic-prev-btn').on('click', function () {
+        renderLicenseStep(activeLicStep - 1, true);
+      });
+      $('#lic-next-btn').on('click', function () {
+        renderLicenseStep(activeLicStep + 1, true);
+      });
+      $('#lic-play-btn').on('click', function () {
+        licAutoPlaying = !licAutoPlaying;
+        updateLicPlayBtn();
+      });
+
+      setInterval(function () {
+        if (!licAutoPlaying) return;
+        licElapsedMs += LIC_TICK_MS;
+        const progress = Math.min(100, (licElapsedMs / LIC_DURATION_MS) * 100);
+        $('#lic-timer-fill').css('width', progress + '%');
+        if (licElapsedMs >= LIC_DURATION_MS) {
+          renderLicenseStep(activeLicStep + 1, true);
+        }
+      }, LIC_TICK_MS);
 
       // Bilingual Switcher
       function applyLanguage(lang) {
@@ -2539,6 +3410,8 @@
         $('#terms-lang-btn').text(lang === 'km' ? 'Switch to EN' : 'អានជាភាសាខ្មែរ');
         localStorage.setItem('app_language', lang);
         renderInstallStep(activeInstallStep, false);
+        renderLicenseStep(activeLicStep, false);
+        updateLicPlayBtn();
       }
 
       $('#lang-toggle-btn, #terms-lang-btn').on('click', function () {
@@ -2788,7 +3661,7 @@
       $(document).on('keydown', function (e) {
         if (e.key === 'Escape') {
           $('[role="dialog"]').addClass('hidden').removeClass('flex');
-        } else if ($('#lightbox-modal').hasClass('flex')) {
+        } else if ($('#lightbox-modal').hasClass('flex') && lightboxMode === 'install') {
           if (e.key === 'ArrowRight') renderInstallStep(activeInstallStep + 1, true);
           else if (e.key === 'ArrowLeft') renderInstallStep(activeInstallStep - 1, true);
         }
