@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="km" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laptop Mac Keys — Mac Shortcuts for Built-in Laptop Keyboard</title>
+  <meta name="description" content="Laptop Mac Keys v1.0.0 by ភ័ក្ត ភាសា (Pheak Pheasa) — Standalone Windows utility that remaps Alt+A/B/C/N/V/X/Z to Ctrl+A/B/C/N/V/X/Z only on your built-in laptop keyboard while keeping external USB keyboards 100% normal." />
+  <meta name="theme-color" content="#060913" />
+  <meta property="og:title" content="Laptop Mac Keys v1.0.0 — Mac Shortcuts for Laptop" />
+  <meta property="og:description" content="Remap Alt+A, Alt+B, Alt+C, Alt+N, Alt+V, Alt+X, Alt+Z to Ctrl on your built-in laptop keyboard only while external USB/wireless keyboards stay completely normal." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" />
+
+  <!-- App Favicon & Touch Icon -->
+  <link rel="icon" type="image/x-icon" href="./assets/laptop-mac-keys/laptop-mac-keys-icon.ico" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" />
+
+  <!-- Google Fonts: Inter + Noto Sans Khmer + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6.5.2 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060913',
+            surface: '#0f172a',
+            surfaceLight: '#1e293b',
+            indigoDeep: '#312e81',
+            cyanAccent: '#38bdf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Khmer', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace'],
+          },
+          boxShadow: {
+            glow: '0 0 45px -10px rgba(56, 189, 248, 0.45)',
+            indigoGlow: '0 0 55px -12px rgba(99, 102, 241, 0.5)',
+            card: '0 24px 64px -20px rgba(0, 0, 0, 0.85)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #060913;
+      color: #f8fafc;
+      font-family: 'Inter', 'Noto Sans Khmer', 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.lang-km {
+      font-family: 'Noto Sans Khmer', 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 45%, transparent 100%);
+    }
+
+    .glass-panel {
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.82) 0%, rgba(9, 13, 27, 0.78) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-nav {
+      background: rgba(6, 9, 19, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 48%, #0284c7 100%);
+      background-size: 200% 200%;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-position 0.4s ease;
+    }
+    .btn-primary-glow:hover {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -10px rgba(56, 189, 248, 0.55), 0 10px 26px -10px rgba(79, 70, 229, 0.65);
+    }
+
+    .keycap {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 4px 0 #020617, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .toggle-track {
+      transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .toggle-knob {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-white">
+
+  <!-- Ambient Glows & Grid -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+    <div class="absolute -top-44 -left-36 w-[560px] h-[560px] rounded-full bg-indigo-700/25 blur-[150px]"></div>
+    <div class="absolute top-1/4 -right-36 w-[520px] h-[520px] rounded-full bg-sky-500/18 blur-[150px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-[480px] h-[480px] rounded-full bg-indigo-900/25 blur-[150px]"></div>
+    <div class="absolute inset-0 bg-grid-pattern opacity-75"></div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+
+        <!-- Back + Brand -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <a href="/" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition group" title="Back to Tools">
+            <i class="fa-solid fa-arrow-left text-sky-400 group-hover:-translate-x-0.5 transition-transform"></i>
+            <span class="hidden sm:inline" data-i18n="nav_back">ឧបករណ៍ទាំងអស់</span>
+          </a>
+
+          <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+
+          <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-glow group-hover:scale-105 transition-transform">
+              <img src="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" alt="Laptop Mac Keys Icon" class="w-full h-full rounded-xl object-cover ring-1 ring-white/20" />
+              <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-sky-400 ring-2 ring-obsidian"></span>
+            </div>
+            <div class="leading-tight">
+              <div class="flex items-center gap-1.5">
+                <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">Laptop Mac Keys</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">v1.0.0</span>
+              </div>
+              <p class="text-[11px] text-slate-400 hidden lg:block" data-i18n="nav_sub">ដោយ ភ័ក្ត ភាសា</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Desktop Anchor Links -->
+        <nav class="hidden lg:flex items-center gap-1 bg-surface/80 border border-white/10 rounded-full px-2 py-1.5 backdrop-blur-md">
+          <a href="#hero" class="px-3 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_preview">សាកល្បង</a>
+          <a href="#shortcuts" class="px-3 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_shortcuts">ផ្លូវកាត់</a>
+          <a href="#features" class="px-3 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_features">លក្ខណៈពិសេស</a>
+          <a href="#usage" class="px-3 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_usage">របៀបប្រើ</a>
+          <a href="#download" class="px-3 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_download">ទាញយក</a>
+          <a href="#safety" class="px-3 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_safety">សុវត្ថិភាព</a>
+          <a href="#faq" class="px-3 py-1.5 text-xs xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition" data-i18n="nav_faq">សំណួរ</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2">
+          <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface/90 hover:bg-surfaceLight border border-white/10 text-xs font-semibold text-slate-200 transition cursor-pointer" title="Switch Language">
+            <span id="lang-flag" class="text-sm">🇺🇸</span>
+            <span id="lang-label">English</span>
+          </button>
+
+          <a href="#download" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary-glow text-sm font-semibold text-white shadow-glow">
+            <i class="fa-solid fa-download text-xs"></i>
+            <span data-i18n="nav_cta">ទាញយក</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl bg-surface/80 border border-white/10 text-slate-300 hover:text-white cursor-pointer" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden glass-nav border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+      <a href="/" class="block px-3 py-2 rounded-lg text-sm font-semibold text-sky-300 hover:bg-white/5" data-i18n="nav_back">ឧបករណ៍ទាំងអស់</a>
+      <a href="#hero" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white" data-i18n="nav_preview">សាកល្បង</a>
+      <a href="#shortcuts" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white" data-i18n="nav_shortcuts">ផ្លូវកាត់</a>
+      <a href="#features" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white" data-i18n="nav_features">លក្ខណៈពិសេស</a>
+      <a href="#usage" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white" data-i18n="nav_usage">របៀបប្រើ</a>
+      <a href="#download" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white" data-i18n="nav_download">ទាញយក</a>
+      <a href="#safety" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white" data-i18n="nav_safety">សុវត្ថិភាព</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white" data-i18n="nav_faq">សំណួរ</a>
+    </div>
+  </header>
+
+  <!-- Hero + Interactive Simulator -->
+  <section id="hero" class="relative pt-12 pb-16 lg:pt-20 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-sky-400/30 text-xs font-medium text-sky-100 shadow-glow">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span data-i18n="hero_badge">v1.0.0 • កម្មវិធី Windows x64 ឯករាជ្យ • ឥតគិតថ្លៃ</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <span data-i18n="hero_title_1">ប្រើផ្លូវកាត់បែប Mac</span>
+            <span class="block mt-1 bg-gradient-to-r from-sky-300 via-indigo-300 to-cyan-200 bg-clip-text text-transparent" data-i18n="hero_title_2">សម្រាប់ក្តារចុច Laptop តែប៉ុណ្ណោះ</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed" data-i18n="hero_desc">
+            ប្តូរ Alt + A, Alt + B, Alt + C, Alt + N, Alt + V, Alt + X និង Alt + Z ទៅជា Ctrl + A / B / C / N / V / X / Z នៅលើក្តារចុច Laptop ខាងក្នុងតែមួយគត់ — ចំណែកក្តារចុច USB ឬឥតខ្សែខាងក្រៅនៅតែដំណើរការធម្មតា ១០០%។
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="https://github.com/pheasa/pheasa.github.io/releases/download/Laptop-Mac-Keys-v1.0.0/LaptopMacKeys.exe" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl btn-primary-glow text-white font-bold text-sm sm:text-base shadow-glow">
+              <i class="fa-solid fa-download"></i>
+              <span data-i18n="hero_download_btn">ទាញយក LaptopMacKeys.exe</span>
+              <span class="text-xs font-mono bg-white/15 px-2 py-0.5 rounded-lg">69 KB</span>
+            </a>
+
+            <button id="scroll-demo-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl glass-panel hover:bg-slate-800/80 border border-white/15 text-slate-200 font-semibold text-sm sm:text-base transition cursor-pointer">
+              <i class="fa-solid fa-gamepad text-sky-400"></i>
+              <span data-i18n="hero_demo_btn">សាកល្បងផ្ទាល់</span>
+            </button>
+          </div>
+
+          <!-- Quick trust chips -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-file-shield text-emerald-400"></i>
+              <span data-i18n="chip_single">ឯកសារ .exe តែមួយ</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-power-off text-sky-400"></i>
+              <span data-i18n="chip_startup">ដំណើរការក្រោយ Restart</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-keyboard text-indigo-400"></i>
+              <span data-i18n="chip_raw">Raw Input ACPI#ATK3001</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Simulator Card -->
+        <div id="simulator-card" class="lg:col-span-6">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 shadow-card border border-sky-400/20 relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+
+            <!-- Simulator Header -->
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-300" data-i18n="sim_badge">ការក្លែងធ្វើកម្មវិធីផ្ទាល់</span>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">SwitchForm + RawInput</span>
+            </div>
+
+            <!-- Faithful Minimalist SwitchForm Window Mockup -->
+            <div class="max-w-[320px] mx-auto rounded-2xl bg-[#0f172a] border border-slate-700/80 shadow-2xl overflow-hidden mb-5">
+              <!-- Native Titlebar -->
+              <div class="flex items-center justify-between px-3 py-2 bg-slate-950/90 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <img src="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" alt="Icon" class="w-4 h-4 rounded-sm" />
+                  <span class="text-xs font-medium text-slate-200">Laptop Mac Keys</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-500 text-xs">
+                  <span class="w-5 h-5 inline-flex items-center justify-center rounded hover:bg-slate-800">─</span>
+                  <span class="w-5 h-5 inline-flex items-center justify-center rounded hover:bg-rose-500/20 hover:text-rose-300" title="Closes to system tray">✕</span>
+                </div>
+              </div>
+
+              <!-- Window Body matching SwitchForm -->
+              <div class="px-5 py-5 text-center space-y-4">
+                <div class="inline-flex items-center justify-center gap-2.5">
+                  <img src="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" alt="⌘" class="w-7 h-7 rounded-lg" />
+                  <span class="text-base font-bold text-slate-100">Laptop Mac Keys</span>
+                </div>
+
+                <!-- Pill Switch -->
+                <div class="flex justify-center">
+                  <button
+                    id="sim-toggle-btn"
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    class="toggle-track relative w-[124px] h-[56px] rounded-full bg-sky-500/90 border-2 border-sky-300/60 shadow-glow cursor-pointer focus:outline-none focus:ring-4 focus:ring-sky-400/30"
+                  >
+                    <span id="sim-toggle-label-on" class="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-extrabold tracking-wider text-white">ON</span>
+                    <span id="sim-toggle-label-off" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold tracking-wider text-slate-300">OFF</span>
+                    <span id="sim-toggle-knob" class="toggle-knob absolute top-[5px] left-[5px] w-[42px] h-[42px] rounded-full bg-white shadow-md translate-x-[68px]"></span>
+                  </button>
+                </div>
+
+                <div>
+                  <p id="sim-status-text" class="text-xs font-bold text-sky-400">ON — Laptop Keyboard Only</p>
+                </div>
+
+                <!-- What will change? card matching SwitchForm -->
+                <div class="rounded-xl bg-slate-800/80 border border-slate-700 p-3 text-left">
+                  <p class="text-xs font-bold text-slate-100 mb-2">What will change?</p>
+                  <ul id="sim-changes-list" class="space-y-1 text-[11px] font-mono text-slate-200 transition-colors">
+                    <li>Alt + A → Ctrl + A (Select All)</li>
+                    <li>Alt + B → Ctrl + B (Bold)</li>
+                    <li>Alt + C → Ctrl + C (Copy)</li>
+                    <li>Alt + N → Ctrl + N (New)</li>
+                    <li>Alt + V → Ctrl + V (Paste)</li>
+                    <li>Alt + X → Ctrl + X (Cut)</li>
+                    <li>Alt + Z → Ctrl + Z (Undo)</li>
+                  </ul>
+                </div>
+
+                <p class="text-[11px] text-slate-500">Closes to tray • Starts with Windows</p>
+              </div>
+            </div>
+
+            <!-- Device Selector -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span data-i18n="sim_device_label">ជ្រើសរើសក្តារចុចដែលកំពុងវាយ៖</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="dev-laptop-btn" type="button" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-sky-400/60 bg-sky-500/15 text-left transition cursor-pointer">
+                  <i class="fa-solid fa-laptop text-sky-400"></i>
+                  <div>
+                    <div class="text-xs font-bold text-white" data-i18n="sim_dev_laptop">ក្តារចុច Laptop</div>
+                    <div class="text-[10px] font-mono text-sky-300">ACPI#ATK3001</div>
+                  </div>
+                </button>
+                <button id="dev-usb-btn" type="button" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800/70 text-left transition cursor-pointer">
+                  <i class="fa-solid fa-keyboard text-slate-400"></i>
+                  <div>
+                    <div class="text-xs font-bold text-slate-200" data-i18n="sim_dev_usb">ក្តារចុច USB ខាងក្រៅ</div>
+                    <div class="text-[10px] font-mono text-slate-400">HID#VID_...</div>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Interactive Test Keys -->
+              <div class="pt-2">
+                <p class="text-xs text-slate-400 mb-2" data-i18n="sim_press_label">ចុចសាកល្បងគ្រាប់ចុចខាងក្រោម៖</p>
+                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                  <button type="button" data-key="A" class="sim-key-btn keycap rounded-xl py-2.5 px-2 text-center hover:border-sky-400/70 transition cursor-pointer">
+                    <span class="block text-xs font-mono font-bold text-white">Alt + A</span>
+                  </button>
+                  <button type="button" data-key="B" class="sim-key-btn keycap rounded-xl py-2.5 px-2 text-center hover:border-sky-400/70 transition cursor-pointer">
+                    <span class="block text-xs font-mono font-bold text-white">Alt + B</span>
+                  </button>
+                  <button type="button" data-key="C" class="sim-key-btn keycap rounded-xl py-2.5 px-2 text-center hover:border-sky-400/70 transition cursor-pointer">
+                    <span class="block text-xs font-mono font-bold text-white">Alt + C</span>
+                  </button>
+                  <button type="button" data-key="N" class="sim-key-btn keycap rounded-xl py-2.5 px-2 text-center hover:border-sky-400/70 transition cursor-pointer">
+                    <span class="block text-xs font-mono font-bold text-white">Alt + N</span>
+                  </button>
+                  <button type="button" data-key="V" class="sim-key-btn keycap rounded-xl py-2.5 px-2 text-center hover:border-sky-400/70 transition cursor-pointer">
+                    <span class="block text-xs font-mono font-bold text-white">Alt + V</span>
+                  </button>
+                  <button type="button" data-key="X" class="sim-key-btn keycap rounded-xl py-2.5 px-2 text-center hover:border-sky-400/70 transition cursor-pointer">
+                    <span class="block text-xs font-mono font-bold text-white">Alt + X</span>
+                  </button>
+                  <button type="button" data-key="Z" class="sim-key-btn keycap rounded-xl py-2.5 px-2 text-center hover:border-sky-400/70 transition cursor-pointer">
+                    <span class="block text-xs font-mono font-bold text-white">Alt + Z</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Output Readout -->
+              <div id="sim-output-box" class="mt-2 rounded-2xl bg-slate-950/90 border border-sky-400/30 px-4 py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span id="sim-output-badge" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">REMAPPED</span>
+                  <span id="sim-output-text" class="text-xs sm:text-sm font-mono font-semibold text-white">Alt + C  →  Ctrl + C (Copy)</span>
+                </div>
+                <i id="sim-output-icon" class="fa-solid fa-wand-magic-sparkles text-sky-400"></i>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Shortcut Mapping Cards -->
+  <section id="shortcuts" class="py-14 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-xs font-semibold text-indigo-300 mb-3" data-i18n="sc_pill">តារាងបម្លែងគ្រាប់ចុច</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="sc_title">ផ្លូវកាត់សំខាន់ ៧ បែប Mac</h2>
+        <p class="text-slate-400 mt-2 text-sm sm:text-base" data-i18n="sc_desc">រចនាឡើងសម្រាប់ការប្រើប្រាស់ប្រចាំថ្ងៃលើក្តារចុច Laptop ដោយមិនរំខានដល់ផ្លូវកាត់ប្រព័ន្ធ។</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- A -->
+        <div class="glass-panel rounded-2xl p-5 hover:border-sky-400/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 inline-flex items-center justify-center text-sky-400">
+              <i class="fa-solid fa-object-group"></i>
+            </span>
+            <span class="text-xs font-mono text-slate-400">0x41</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-sm font-bold text-white mb-2">
+            <span class="keycap px-2.5 py-1 rounded-lg">Alt + A</span>
+            <i class="fa-solid fa-arrow-right text-sky-400 text-xs"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">Ctrl + A</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200" data-i18n="sc_a_title">ជ្រើសរើសទាំងអស់ (Select All)</p>
+        </div>
+
+        <!-- B -->
+        <div class="glass-panel rounded-2xl p-5 hover:border-sky-400/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 inline-flex items-center justify-center text-indigo-400">
+              <i class="fa-solid fa-bold"></i>
+            </span>
+            <span class="text-xs font-mono text-slate-400">0x42</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-sm font-bold text-white mb-2">
+            <span class="keycap px-2.5 py-1 rounded-lg">Alt + B</span>
+            <i class="fa-solid fa-arrow-right text-sky-400 text-xs"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">Ctrl + B</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200" data-i18n="sc_b_title">អក្សរដិត / របារ (Bold / Toggle)</p>
+        </div>
+
+        <!-- C -->
+        <div class="glass-panel rounded-2xl p-5 hover:border-sky-400/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 inline-flex items-center justify-center text-emerald-400">
+              <i class="fa-regular fa-copy"></i>
+            </span>
+            <span class="text-xs font-mono text-slate-400">0x43</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-sm font-bold text-white mb-2">
+            <span class="keycap px-2.5 py-1 rounded-lg">Alt + C</span>
+            <i class="fa-solid fa-arrow-right text-sky-400 text-xs"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">Ctrl + C</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200" data-i18n="sc_c_title">ចម្លង (Copy)</p>
+        </div>
+
+        <!-- N -->
+        <div class="glass-panel rounded-2xl p-5 hover:border-sky-400/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/30 inline-flex items-center justify-center text-violet-400">
+              <i class="fa-regular fa-file"></i>
+            </span>
+            <span class="text-xs font-mono text-slate-400">0x4E</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-sm font-bold text-white mb-2">
+            <span class="keycap px-2.5 py-1 rounded-lg">Alt + N</span>
+            <i class="fa-solid fa-arrow-right text-sky-400 text-xs"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">Ctrl + N</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200" data-i18n="sc_n_title">បង្កើតថ្មី (New)</p>
+        </div>
+
+        <!-- V -->
+        <div class="glass-panel rounded-2xl p-5 hover:border-sky-400/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/30 inline-flex items-center justify-center text-cyan-400">
+              <i class="fa-regular fa-paste"></i>
+            </span>
+            <span class="text-xs font-mono text-slate-400">0x56</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-sm font-bold text-white mb-2">
+            <span class="keycap px-2.5 py-1 rounded-lg">Alt + V</span>
+            <i class="fa-solid fa-arrow-right text-sky-400 text-xs"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">Ctrl + V</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200" data-i18n="sc_v_title">បិទភ្ជាប់ (Paste)</p>
+        </div>
+
+        <!-- X -->
+        <div class="glass-panel rounded-2xl p-5 hover:border-sky-400/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/30 inline-flex items-center justify-center text-rose-400">
+              <i class="fa-solid fa-scissors"></i>
+            </span>
+            <span class="text-xs font-mono text-slate-400">0x58</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-sm font-bold text-white mb-2">
+            <span class="keycap px-2.5 py-1 rounded-lg">Alt + X</span>
+            <i class="fa-solid fa-arrow-right text-sky-400 text-xs"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">Ctrl + X</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200" data-i18n="sc_x_title">កាត់ (Cut)</p>
+        </div>
+
+        <!-- Z -->
+        <div class="glass-panel rounded-2xl p-5 hover:border-sky-400/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 inline-flex items-center justify-center text-amber-400">
+              <i class="fa-solid fa-rotate-left"></i>
+            </span>
+            <span class="text-xs font-mono text-slate-400">0x5A</span>
+          </div>
+          <div class="flex items-center gap-2 font-mono text-sm font-bold text-white mb-2">
+            <span class="keycap px-2.5 py-1 rounded-lg">Alt + Z</span>
+            <i class="fa-solid fa-arrow-right text-sky-400 text-xs"></i>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">Ctrl + Z</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200" data-i18n="sc_z_title">ត្រឡប់ក្រោយ (Undo)</p>
+        </div>
+      </div>
+
+      <!-- Untouched Shortcuts Note -->
+      <div class="mt-6 glass-panel rounded-2xl px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-emerald-500/25">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+          <p class="text-sm text-slate-300" data-i18n="sc_untouched">
+            ផ្លូវកាត់ដើមដូចជា Ctrl + A/B/C/N/V/X/Z, Alt + Tab និង Alt + F4 នៅតែដំណើរការធម្មតាជានិច្ច ទាំងលើក្តារចុច Laptop និង USB។
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-xs font-semibold text-sky-300 mb-3" data-i18n="feat_pill">សមត្ថភាពស្នូល</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="feat_title">ហេតុអ្វី Laptop Mac Keys ពិសេស?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 flex items-center justify-center text-white mb-4 shadow-glow">
+            <i class="fa-solid fa-microchip text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f1_title">ក្តារចុច Laptop តែប៉ុណ្ណោះ</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="f1_desc">ប្រើ Windows Raw Input API ដើម្បីញែកក្តារចុច Laptop (ACPI#ATK3001) ចេញពីក្តារចុច USB/Wireless (HID#) យ៉ាងជាក់លាក់ដោយមិនបាច់ដំឡើង Driver។</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-600 flex items-center justify-center text-white mb-4 shadow-glow">
+            <i class="fa-solid fa-toggle-on text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f2_title">កុងតាក់ ON/OFF & "What will change?"</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="f2_desc">ផ្ទាំងបិទ/បើកសាមញ្ញស្អាតជាមួយតារាង "What will change?"។ ចុច X ដើម្បីលាក់ទៅក្នុង System Tray ហើយចុចរូប ⌘ ឬបើក .exe ម្តងទៀតដើម្បីបង្ហាញវិញ។</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white mb-4">
+            <i class="fa-solid fa-rotate text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f3_title">នៅដំណើរការក្រោយ Restart</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="f3_desc">រក្សាទុកស្ថានភាព ON/OFF ក្នុង Registry ហើយចាប់ផ្តើមដោយស្ងៀមស្ងាត់ (--minimized) រាល់ពេល Restart ឬបិទបើកម៉ាស៊ីនវិញ។</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white mb-4">
+            <i class="fa-solid fa-box-open text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f4_title">ឯកសារ .exe តែមួយគត់ (69 KB)</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="f4_desc">កម្មវិធី Native .NET 4.x ទម្ងន់ស្រាលបំផុត គ្មាន Installer គ្មាន DLL ខាងក្រៅ ទុកតែមួយ .exe គឺប្រើបានភ្លាម។</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white mb-4">
+            <i class="fa-solid fa-shield-halved text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f5_title">ការពារការលោត Menu Bar</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="f5_desc">បញ្ចេញ Alt យ៉ាងស្អាតដោយប្រើ Mask Key ពិសេស (0xE8) ដូច្នេះពេលប្រើ Alt+C ឬ Alt+V នឹងមិនធ្វើឱ្យកម្មវិធីលោត Focus ទៅ Menu Bar ឡើយ។</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 hover:-translate-y-1 transition duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white mb-4">
+            <i class="fa-solid fa-language text-xl"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="f6_title">ស្គាល់ទាំងក្តារចុចខ្មែរ និងអង់គ្លេស</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="f6_desc">ដំណើរការរលូនមិនថាអ្នកកំពុងបើកក្តារចុច English ឬ Khmer Unicode ឡើយ។</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use & Important Notes -->
+  <section id="usage" class="py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-xs font-semibold text-indigo-300 mb-3" data-i18n="use_pill">ការណែនាំរហ័ស</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="use_title">របៀបប្រើប្រាស់ ៣ ជំហានងាយៗ</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="glass-panel rounded-3xl p-6 relative">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 font-mono font-bold text-sm mb-4">01</span>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="step1_t">ទាញយក .exe តែមួយ</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step1_d">ទាញយក LaptopMacKeys.exe ដាក់ក្នុង Folder ដែលអ្នកចូលចិត្ត (ឧ. Documents ឬ Tools) ដោយមិនបាច់ដំឡើងអ្វីឡើយ។</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-6 relative">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 font-mono font-bold text-sm mb-4">02</span>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="step2_t">បើក ON ហើយបិទទៅ Tray</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step2_d">ចុចបើកកម្មវិធី ផ្ទៀងផ្ទាត់ថាកុងតាក់ស្ថិតនៅ ON រួចចុច X ដើម្បីឱ្យវាលាក់ធ្វើការនៅក្នុង System Tray។</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-6 relative">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 font-mono font-bold text-sm mb-4">03</span>
+          <h3 class="text-lg font-bold text-white mb-2" data-i18n="step3_t">ស្វ័យប្រវត្តិរាល់ពេល Restart</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="step3_d">កម្មវិធីនឹងចាប់ផ្តើមស្វ័យប្រវត្តិ (--minimized) ភ្លាមៗបន្ទាប់ពី Sign in ចូល Windows រួចទាំង Restart និងបិទបើកម៉ាស៊ីន។</p>
+        </div>
+      </div>
+
+      <!-- Important Notes Box -->
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-amber-400/25">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 inline-flex items-center justify-center text-amber-300">
+            <i class="fa-solid fa-circle-info text-lg"></i>
+          </span>
+          <h3 class="text-lg sm:text-xl font-bold text-white" data-i18n="notes_title">ចំណុចសំខាន់គួរដឹង</h3>
+        </div>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-300">
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+            <span data-i18n="note_1">កំណត់គោលដៅក្តារចុច Laptop ដែលមានលេខសម្គាល់ ACPI#ATK3001 (ASUS/PC AT PS/2 Enhanced Keyboard)។</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+            <span data-i18n="note_2">ក្នុងកម្មវិធីដែលបើកជា Run as Administrator Windows ហាមឃាត់កម្មវិធីធម្មតាមិនឱ្យប្តូរគ្រាប់ចុចទេ (UIPI) — ត្រូវបើក LaptopMacKeys ជា Admin បើចង់ប្រើក្នុង Admin App។</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+            <span data-i18n="note_3">នៅផ្ទាំងវាយពាក្យសម្ងាត់ចូល Windows មុនពេល Sign in កម្មវិធី Startup មិនទាន់ដំណើរការនៅឡើយទេ វាចាប់ផ្តើមភ្លាមក្រោយ Login។</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fa-solid fa-check text-sky-400 mt-1"></i>
+            <span data-i18n="note_4">បើអ្នកផ្លាស់ទី LaptopMacKeys.exe ទៅ Folder ថ្មី សូម Exit ពី Tray ជាមុន រួចផ្លាស់ទីឯកសារ ហើយបើកវាម្តងដើម្បីអាប់ដេតទីតាំង Startup ដោយស្វ័យប្រវត្តិ។</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Card -->
+  <section id="download" class="py-16 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-sky-400/30 shadow-indigoGlow">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <div class="flex items-center gap-4">
+              <img src="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" alt="Laptop Mac Keys" class="w-16 h-16 rounded-2xl shadow-glow ring-1 ring-white/20" />
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Laptop Mac Keys</h2>
+                <p class="text-sm text-sky-300 font-mono">v1.0.0 • Windows 10 / 11 (x64)</p>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="dl_desc">
+              ទាញយកឯកសារ LaptopMacKeys.exe ឯករាជ្យពេញលេញ (69.0 KB) ដែលបង្កប់ Icon ⌘ និងព័ត៌មានអ្នកអភិវឌ្ឍន៍រួចជាស្រេច។
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="https://github.com/pheasa/pheasa.github.io/releases/download/Laptop-Mac-Keys-v1.0.0/LaptopMacKeys.exe" target="_blank" rel="noopener" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl btn-primary-glow text-white font-bold text-sm sm:text-base shadow-glow">
+                <i class="fa-solid fa-download"></i>
+                <span data-i18n="dl_btn">ទាញយក LaptopMacKeys.exe (69.0 KB)</span>
+              </a>
+              <a href="https://github.com/pheasa/pheasa.github.io/releases/tag/Laptop-Mac-Keys-v1.0.0" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-semibold text-sm sm:text-base transition">
+                <i class="fa-brands fa-github text-lg"></i>
+                <span data-i18n="dl_release_btn">មើលលើ GitHub Release</span>
+              </a>
+            </div>
+
+            <!-- SHA-256 -->
+            <div class="rounded-2xl bg-slate-950/90 border border-white/10 p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">SHA-256 Checksum</span>
+                <button id="copy-sha-btn" type="button" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 cursor-pointer inline-flex items-center gap-1">
+                  <i class="fa-regular fa-copy"></i>
+                  <span id="copy-sha-text" data-i18n="copy_btn">ចម្លង</span>
+                </button>
+              </div>
+              <code id="sha256-code" class="block text-[11px] sm:text-xs font-mono text-slate-200 break-all">10C18F393344DC0143514EAC204CC943100442D3338C90DD4211F00E42B933F5</code>
+            </div>
+          </div>
+
+          <!-- Specs & Tray Menu Reference -->
+          <div class="md:col-span-5 rounded-2xl bg-slate-950/80 border border-white/10 p-5 space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-sky-300" data-i18n="tray_title">ម៉ឺនុយ System Tray (ចុចស្តាំ)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm font-mono text-slate-300">
+              <li class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span class="text-white font-semibold">Open Switch</span>
+                <span class="text-slate-400 font-sans" data-i18n="tm_open">បើកផ្ទាំងកុងតាក់</span>
+              </li>
+              <li class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span class="text-white font-semibold">Enabled</span>
+                <span class="text-slate-400 font-sans" data-i18n="tm_enable">បើក / បិទរហ័ស</span>
+              </li>
+              <li class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span class="text-white font-semibold">Start with Windows</span>
+                <span class="text-slate-400 font-sans" data-i18n="tm_start">បើកជាមួយ Windows</span>
+              </li>
+              <li class="flex items-center justify-between py-1.5 border-b border-white/5">
+                <span class="text-white font-semibold">About...</span>
+                <span class="text-slate-400 font-sans" data-i18n="tm_about">ព័ត៌មានអ្នកអភិវឌ្ឍន៍</span>
+              </li>
+              <li class="flex items-center justify-between py-1.5">
+                <span class="text-rose-300 font-semibold">Exit</span>
+                <span class="text-slate-400 font-sans" data-i18n="tm_exit">បិទកម្មវិធីទាំងស្រុង</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety, Official Source & SHA-256 Verification -->
+  <section id="safety" class="py-16 border-t border-white/5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-xs font-semibold text-emerald-300 mb-3" data-i18n="safe_pill">សុវត្ថិភាព និងប្រភពផ្លូវការ</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="safe_title">ទាញយកដោយសុវត្ថិភាព និងផ្ទៀងផ្ទាត់ Checksum</h2>
+      </div>
+
+      <!-- Official Source Clarification Banner -->
+      <div class="glass-panel rounded-3xl p-6 border border-emerald-400/35 bg-emerald-950/20">
+        <div class="flex flex-col sm:flex-row items-start gap-4">
+          <span class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 inline-flex items-center justify-center text-emerald-300">
+            <i class="fa-solid fa-shield-check text-xl"></i>
+          </span>
+          <div class="space-y-2">
+            <h3 class="text-lg font-extrabold text-white" data-i18n="safe_src_title">សូមទាញយកពីគេហទំព័រនេះ ឬ GitHub Release ផ្លូវការតែប៉ុណ្ណោះ</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="safe_src_desc">
+              ដើម្បីសុវត្ថិភាពកុំព្យូទ័ររបស់អ្នក សូមប្រាកដថាអ្នកទាញយក LaptopMacKeys.exe ពីទំព័រផ្លូវការនេះ (pheasa.github.io) ឬពី GitHub Release ផ្លូវការរបស់អ្នកអភិវឌ្ឍន៍ប៉ុណ្ណោះ — កុំទាញយកពីគេហទំព័រផ្សេងដែលមិនស្គាល់ប្រភពឡើយ។
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2 text-xs font-mono">
+              <a href="https://github.com/pheasa/pheasa.github.io/releases/tag/Laptop-Mac-Keys-v1.0.0" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 transition">
+                <i class="fa-brands fa-github"></i>
+                <span>github.com/pheasa/pheasa.github.io/releases/tag/Laptop-Mac-Keys-v1.0.0</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Safety Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 inline-flex items-center justify-center text-sky-400 mb-3">
+            <i class="fa-solid fa-wifi"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1.5" data-i18n="safe_c1_t">Offline ១០០% • គ្មានការតាមដាន</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="safe_c1_d">កម្មវិធីមិនភ្ជាប់អ៊ីនធឺណិត គ្មាន Analytics និងមិនផ្ញើទិន្នន័យណាមួយចេញពីកុំព្យូទ័ររបស់អ្នកឡើយ។</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 inline-flex items-center justify-center text-indigo-400 mb-3">
+            <i class="fa-solid fa-user-lock"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1.5" data-i18n="safe_c2_t">គ្មានការកត់ត្រាពាក្យសម្ងាត់</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="safe_c2_d">កម្មវិធីត្រួតពិនិត្យតែផ្លូវកាត់ Alt + A/B/C/N/V/X/Z លើក្តារចុច Laptop ប៉ុណ្ណោះ — មិនរក្សាទុកអ្វីដែលអ្នកវាយទេ។</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 inline-flex items-center justify-center text-amber-300 mb-3">
+            <i class="fa-brands fa-windows"></i>
+          </div>
+          <h3 class="text-base font-bold text-white mb-1.5" data-i18n="safe_c3_t">អំពី Windows SmartScreen</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="safe_c3_d">ដោយសារឯកសារ .exe ឯករាជ្យមិនទាន់មាន Digital Certificate ពីក្រុមហ៊ុនធំ Windows អាចបង្ហាញការព្រមាន។ បន្ទាប់ពីផ្ទៀងផ្ទាត់ SHA-256 ត្រូវគ្នា អ្នកអាចចុច More info → Run anyway ដោយទុកចិត្ត។</p>
+        </div>
+      </div>
+
+      <!-- SHA-256 Verification Guide -->
+      <div class="glass-panel rounded-3xl p-6 border border-sky-400/25 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 inline-flex items-center justify-center text-sky-300">
+              <i class="fa-solid fa-fingerprint text-lg"></i>
+            </span>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white" data-i18n="safe_hash_t">របៀបផ្ទៀងផ្ទាត់ SHA-256 Checksum ក្រោយទាញយក</h3>
+              <p class="text-xs text-slate-400" data-i18n="safe_hash_d">បញ្ជាក់ថាឯកសារមិនត្រូវបានកែប្រែ ឬបន្ថែមមេរោគឡើយ — លេខ Hash ត្រូវតែដូចគ្នាទាំងស្រុង៖</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/90 border border-white/10 p-4 space-y-3">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1" data-i18n="safe_ps_label">ពាក្យបញ្ជា PowerShell (Windows)</div>
+            <div class="flex items-center justify-between gap-3">
+              <code id="ps-verify-cmd" class="text-xs font-mono text-sky-300 break-all">Get-FileHash "$env:USERPROFILE\Downloads\LaptopMacKeys.exe" -Algorithm SHA256</code>
+              <button id="copy-ps-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-sky-300 cursor-pointer inline-flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i>
+                <span id="copy-ps-text" data-i18n="copy_btn">ចម្លង</span>
+              </button>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-white/5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1" data-i18n="safe_expected_label">តម្លៃ SHA-256 ផ្លូវការ (ត្រូវដូចគ្នា ១០០%)</div>
+            <code class="text-xs font-mono text-emerald-300 break-all">10C18F393344DC0143514EAC204CC943100442D3338C90DD4211F00E42B933F5</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion -->
+  <section id="faq" class="py-16 border-t border-white/5">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-xs font-semibold text-indigo-300 mb-3" data-i18n="faq_pill">សំណួរញឹកញាប់</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="faq_title">សំណួរ និងចម្លើយ</h2>
+      </div>
+
+      <div class="space-y-3" id="faq-list">
+        <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-bold text-sm sm:text-base text-white" data-i18n="q1">តើវានៅតែដំណើរការក្រោយ Restart ឬ បិទហើយបើកម៉ាស៊ីនវិញទេ?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed" data-i18n="a1">
+            បាទ! ដរាបណាកុងតាក់នៅ ON និង Start with Windows ត្រូវបានធីក កម្មវិធីនឹងចាប់ផ្តើមដោយស្វ័យប្រវត្តិ (--minimized) នៅក្នុង System Tray រាល់ពេលអ្នក Sign in ចូល Windows។
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-bold text-sm sm:text-base text-white" data-i18n="q2">តើខ្ញុំអាចទុកតែឯកសារ .exe មួយបានទេ?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed" data-i18n="a2">
+            បាន ១០០%! រូប Icon ⌘ ផ្ទាំងកុងតាក់ ON/OFF ព័ត៌មានអ្នកអភិវឌ្ឍន៍ និងកូដទាំងអស់ត្រូវបានបង្កប់នៅក្នុង LaptopMacKeys.exe តែមួយគត់។
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-bold text-sm sm:text-base text-white" data-i18n="q3">តើក្តារចុច USB ឬឥតខ្សែខាងក្រៅមានផលប៉ះពាល់ទេ?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed" data-i18n="a3">
+            ទេ ក្តារចុច USB ឬ Wireless ណាមួយដែលដោតបន្ថែម (HID#) នឹងដំណើរការធម្មតាទាំងស្រុង ព្រោះកម្មវិធីចាប់សញ្ញាតែពីក្តារចុច Laptop ខាងក្នុង (ACPI#ATK3001) ប៉ុណ្ណោះ។
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-bold text-sm sm:text-base text-white" data-i18n="q4">បើខ្ញុំផ្លាស់ទីឯកសារ .exe ទៅ Folder ផ្សេង តើត្រូវធ្វើអ្វីខ្លះ?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed" data-i18n="a4">
+            សូមចុចស្តាំលើរូប ⌘ ក្នុង System Tray រួចជ្រើស Exit បន្ទាប់មកផ្លាស់ទី LaptopMacKeys.exe ទៅ Folder ថ្មី ហើយចុចបើកវាម្តង — វានឹងអាប់ដេតទីតាំង Windows Startup ដោយស្វ័យប្រវត្តិ។
+          </div>
+        </div>
+
+        <div class="faq-item glass-panel rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+            <span class="font-bold text-sm sm:text-base text-white" data-i18n="q5">ហេតុអ្វីក្នុងកម្មវិធី Run as Administrator វាមិនប្តូរគ្រាប់ចុច?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron text-slate-400 transition-transform"></i>
+          </button>
+          <div class="faq-body hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed" data-i18n="a5">
+            ដោយសារប្រព័ន្ធសុវត្ថិភាព Windows (UIPI) រារាំងកម្មវិធីធម្មតាមិនឱ្យបញ្ជូនគ្រាប់ចុចចូលទៅកម្មវិធី Administrator។ បើត្រូវការប្រើក្នុង Admin Window សូមចុចស្តាំលើ LaptopMacKeys.exe រួចជ្រើស Run as administrator។
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer & Footer -->
+  <footer id="developer" class="border-t border-white/10 bg-slate-950/75 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <img src="./assets/laptop-mac-keys/laptop-mac-keys-icon.png" alt="Laptop Mac Keys" class="w-14 h-14 rounded-2xl ring-1 ring-white/20" />
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400" data-i18n="dev_role">អ្នកអភិវឌ្ឍន៍ • Personal</p>
+            <h3 class="text-xl font-extrabold text-white">ភ័ក្ត ភាសា <span class="text-sm font-medium text-slate-400">(Pheak Pheasa)</span></h3>
+            <p class="text-xs text-slate-400 mt-1">Copyright &copy; 2026 ភ័ក្ត ភាសា</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
+          <a href="https://pheasa.github.io" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+            <i class="fa-solid fa-globe text-sky-400"></i>
+            <span>https://pheasa.github.io</span>
+          </a>
+          <a href="https://t.me/pheakpheasa" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+            <i class="fa-brands fa-telegram text-sky-400"></i>
+            <span>@pheakpheasa</span>
+          </a>
+          <a href="tel:092615577" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+            <i class="fa-solid fa-phone text-emerald-400"></i>
+            <span>092615577</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const translations = {
+        km: {
+          nav_back: "ឧបករណ៍ទាំងអស់",
+          nav_sub: "ដោយ ភ័ក្ត ភាសា",
+          nav_preview: "សាកល្បង",
+          nav_shortcuts: "ផ្លូវកាត់",
+          nav_features: "លក្ខណៈពិសេស",
+          nav_usage: "របៀបប្រើ",
+          nav_download: "ទាញយក",
+          nav_safety: "សុវត្ថិភាព",
+          nav_faq: "សំណួរ",
+          nav_cta: "ទាញយក",
+          hero_badge: "v1.0.0 • កម្មវិធី Windows x64 ឯករាជ្យ • ឥតគិតថ្លៃ",
+          hero_title_1: "ប្រើផ្លូវកាត់បែប Mac",
+          hero_title_2: "សម្រាប់ក្តារចុច Laptop តែប៉ុណ្ណោះ",
+          hero_desc: "ប្តូរ Alt + A, Alt + B, Alt + C, Alt + N, Alt + V, Alt + X និង Alt + Z ទៅជា Ctrl + A / B / C / N / V / X / Z នៅលើក្តារចុច Laptop ខាងក្នុងតែមួយគត់ — ចំណែកក្តារចុច USB ឬឥតខ្សែខាងក្រៅនៅតែដំណើរការធម្មតា ១០០%។",
+          hero_download_btn: "ទាញយក LaptopMacKeys.exe",
+          hero_demo_btn: "សាកល្បងផ្ទាល់",
+          chip_single: "ឯកសារ .exe តែមួយ",
+          chip_startup: "ដំណើរការក្រោយ Restart",
+          chip_raw: "Raw Input ACPI#ATK3001",
+          sim_badge: "ការក្លែងធ្វើកម្មវិធីផ្ទាល់",
+          sim_device_label: "ជ្រើសរើសក្តារចុចដែលកំពុងវាយ៖",
+          sim_dev_laptop: "ក្តារចុច Laptop",
+          sim_dev_usb: "ក្តារចុច USB ខាងក្រៅ",
+          sim_press_label: "ចុចសាកល្បងគ្រាប់ចុចខាងក្រោម៖",
+          sc_pill: "តារាងបម្លែងគ្រាប់ចុច",
+          sc_title: "ផ្លូវកាត់សំខាន់ ៧ បែប Mac",
+          sc_desc: "រចនាឡើងសម្រាប់ការប្រើប្រាស់ប្រចាំថ្ងៃលើក្តារចុច Laptop ដោយមិនរំខានដល់ផ្លូវកាត់ប្រព័ន្ធ។",
+          sc_a_title: "ជ្រើសរើសទាំងអស់ (Select All)",
+          sc_b_title: "អក្សរដិត / របារ (Bold / Toggle)",
+          sc_c_title: "ចម្លង (Copy)",
+          sc_n_title: "បង្កើតថ្មី (New)",
+          sc_v_title: "បិទភ្ជាប់ (Paste)",
+          sc_x_title: "កាត់ (Cut)",
+          sc_z_title: "ត្រឡប់ក្រោយ (Undo)",
+          sc_untouched: "ផ្លូវកាត់ដើមដូចជា Ctrl + A/B/C/N/V/X/Z, Alt + Tab និង Alt + F4 នៅតែដំណើរការធម្មតាជានិច្ច ទាំងលើក្តារចុច Laptop និង USB។",
+          feat_pill: "សមត្ថភាពស្នូល",
+          feat_title: "ហេតុអ្វី Laptop Mac Keys ពិសេស?",
+          f1_title: "ក្តារចុច Laptop តែប៉ុណ្ណោះ",
+          f1_desc: "ប្រើ Windows Raw Input API ដើម្បីញែកក្តារចុច Laptop (ACPI#ATK3001) ចេញពីក្តារចុច USB/Wireless (HID#) យ៉ាងជាក់លាក់ដោយមិនបាច់ដំឡើង Driver។",
+          f2_title: "កុងតាក់ ON/OFF & \"What will change?\"",
+          f2_desc: "ផ្ទាំងបិទ/បើកសាមញ្ញស្អាតជាមួយតារាង \"What will change?\"។ ចុច X ដើម្បីលាក់ទៅក្នុង System Tray ហើយចុចរូប ⌘ ឬបើក .exe ម្តងទៀតដើម្បីបង្ហាញវិញ។",
+          f3_title: "នៅដំណើរការក្រោយ Restart",
+          f3_desc: "រក្សាទុកស្ថានភាព ON/OFF ក្នុង Registry ហើយចាប់ផ្តើមដោយស្ងៀមស្ងាត់ (--minimized) រាល់ពេល Restart ឬបិទបើកម៉ាស៊ីនវិញ។",
+          f4_title: "ឯកសារ .exe តែមួយគត់ (69 KB)",
+          f4_desc: "កម្មវិធី Native .NET 4.x ទម្ងន់ស្រាលបំផុត គ្មាន Installer គ្មាន DLL ខាងក្រៅ ទុកតែមួយ .exe គឺប្រើបានភ្លាម។",
+          f5_title: "ការពារការលោត Menu Bar",
+          f5_desc: "បញ្ចេញ Alt យ៉ាងស្អាតដោយប្រើ Mask Key ពិសេស (0xE8) ដូច្នេះពេលប្រើ Alt+C ឬ Alt+V នឹងមិនធ្វើឱ្យកម្មវិធីលោត Focus ទៅ Menu Bar ឡើយ។",
+          f6_title: "ស្គាល់ទាំងក្តារចុចខ្មែរ និងអង់គ្លេស",
+          f6_desc: "ដំណើរការរលូនមិនថាអ្នកកំពុងបើកក្តារចុច English ឬ Khmer Unicode ឡើយ។",
+          use_pill: "ការណែនាំរហ័ស",
+          use_title: "របៀបប្រើប្រាស់ ៣ ជំហានងាយៗ",
+          step1_t: "ទាញយក .exe តែមួយ",
+          step1_d: "ទាញយក LaptopMacKeys.exe ដាក់ក្នុង Folder ដែលអ្នកចូលចិត្ត (ឧ. Documents ឬ Tools) ដោយមិនបាច់ដំឡើងអ្វីឡើយ។",
+          step2_t: "បើក ON ហើយបិទទៅ Tray",
+          step2_d: "ចុចបើកកម្មវិធី ផ្ទៀងផ្ទាត់ថាកុងតាក់ស្ថិតនៅ ON រួចចុច X ដើម្បីឱ្យវាលាក់ធ្វើការនៅក្នុង System Tray។",
+          step3_t: "ស្វ័យប្រវត្តិរាល់ពេល Restart",
+          step3_d: "កម្មវិធីនឹងចាប់ផ្តើមស្វ័យប្រវត្តិ (--minimized) ភ្លាមៗបន្ទាប់ពី Sign in ចូល Windows រួចទាំង Restart និងបិទបើកម៉ាស៊ីន។",
+          notes_title: "ចំណុចសំខាន់គួរដឹង",
+          note_1: "កំណត់គោលដៅក្តារចុច Laptop ដែលមានលេខសម្គាល់ ACPI#ATK3001 (ASUS/PC AT PS/2 Enhanced Keyboard)។",
+          note_2: "ក្នុងកម្មវិធីដែលបើកជា Run as Administrator Windows ហាមឃាត់កម្មវិធីធម្មតាមិនឱ្យប្តូរគ្រាប់ចុចទេ (UIPI) — ត្រូវបើក LaptopMacKeys ជា Admin បើចង់ប្រើក្នុង Admin App។",
+          note_3: "នៅផ្ទាំងវាយពាក្យសម្ងាត់ចូល Windows មុនពេល Sign in កម្មវិធី Startup មិនទាន់ដំណើរការនៅឡើយទេ វាចាប់ផ្តើមភ្លាមក្រោយ Login។",
+          note_4: "បើអ្នកផ្លាស់ទី LaptopMacKeys.exe ទៅ Folder ថ្មី សូម Exit ពី Tray ជាមុន រួចផ្លាស់ទីឯកសារ ហើយបើកវាម្តងដើម្បីអាប់ដេតទីតាំង Startup ដោយស្វ័យប្រវត្តិ។",
+          dl_desc: "ទាញយកឯកសារ LaptopMacKeys.exe ឯករាជ្យពេញលេញ (69.0 KB) ដែលបង្កប់ Icon ⌘ និងព័ត៌មានអ្នកអភិវឌ្ឍន៍រួចជាស្រេច។",
+          dl_btn: "ទាញយក LaptopMacKeys.exe (69.0 KB)",
+          dl_release_btn: "មើលលើ GitHub Release",
+          safe_pill: "សុវត្ថិភាព និងប្រភពផ្លូវការ",
+          safe_title: "ទាញយកដោយសុវត្ថិភាព និងផ្ទៀងផ្ទាត់ Checksum",
+          safe_src_title: "សូមទាញយកពីគេហទំព័រនេះ ឬ GitHub Release ផ្លូវការតែប៉ុណ្ណោះ",
+          safe_src_desc: "ដើម្បីសុវត្ថិភាពកុំព្យូទ័ររបស់អ្នក សូមប្រាកដថាអ្នកទាញយក LaptopMacKeys.exe ពីទំព័រផ្លូវការនេះ (pheasa.github.io) ឬពី GitHub Release ផ្លូវការរបស់អ្នកអភិវឌ្ឍន៍ប៉ុណ្ណោះ — កុំទាញយកពីគេហទំព័រផ្សេងដែលមិនស្គាល់ប្រភពឡើយ។",
+          safe_c1_t: "Offline ១០០% • គ្មានការតាមដាន",
+          safe_c1_d: "កម្មវិធីមិនភ្ជាប់អ៊ីនធឺណិត គ្មាន Analytics និងមិនផ្ញើទិន្នន័យណាមួយចេញពីកុំព្យូទ័ររបស់អ្នកឡើយ។",
+          safe_c2_t: "គ្មានការកត់ត្រាពាក្យសម្ងាត់",
+          safe_c2_d: "កម្មវិធីត្រួតពិនិត្យតែផ្លូវកាត់ Alt + A/B/C/N/V/X/Z លើក្តារចុច Laptop ប៉ុណ្ណោះ — មិនរក្សាទុកអ្វីដែលអ្នកវាយទេ។",
+          safe_c3_t: "អំពី Windows SmartScreen",
+          safe_c3_d: "ដោយសារឯកសារ .exe ឯករាជ្យមិនទាន់មាន Digital Certificate ពីក្រុមហ៊ុនធំ Windows អាចបង្ហាញការព្រមាន។ បន្ទាប់ពីផ្ទៀងផ្ទាត់ SHA-256 ត្រូវគ្នា អ្នកអាចចុច More info → Run anyway ដោយទុកចិត្ត។",
+          safe_hash_t: "របៀបផ្ទៀងផ្ទាត់ SHA-256 Checksum ក្រោយទាញយក",
+          safe_hash_d: "បញ្ជាក់ថាឯកសារមិនត្រូវបានកែប្រែ ឬបន្ថែមមេរោគឡើយ — លេខ Hash ត្រូវតែដូចគ្នាទាំងស្រុង៖",
+          safe_ps_label: "ពាក្យបញ្ជា PowerShell (Windows)",
+          safe_expected_label: "តម្លៃ SHA-256 ផ្លូវការ (ត្រូវដូចគ្នា ១០០%)",
+          copy_btn: "ចម្លង",
+          copied_btn: "បានចម្លង!",
+          tray_title: "ម៉ឺនុយ System Tray (ចុចស្តាំ)",
+          tm_open: "បើកផ្ទាំងកុងតាក់",
+          tm_enable: "បើក / បិទរហ័ស",
+          tm_start: "បើកជាមួយ Windows",
+          tm_about: "ព័ត៌មានអ្នកអភិវឌ្ឍន៍",
+          tm_exit: "បិទកម្មវិធីទាំងស្រុង",
+          faq_pill: "សំណួរញឹកញាប់",
+          faq_title: "សំណួរ និងចម្លើយ",
+          q1: "តើវានៅតែដំណើរការក្រោយ Restart ឬ បិទហើយបើកម៉ាស៊ីនវិញទេ?",
+          a1: "បាទ! ដរាបណាកុងតាក់នៅ ON និង Start with Windows ត្រូវបានធីក កម្មវិធីនឹងចាប់ផ្តើមដោយស្វ័យប្រវត្តិ (--minimized) នៅក្នុង System Tray រាល់ពេលអ្នក Sign in ចូល Windows។",
+          q2: "តើខ្ញុំអាចទុកតែឯកសារ .exe មួយបានទេ?",
+          a2: "បាន ១០០%! រូប Icon ⌘ ផ្ទាំងកុងតាក់ ON/OFF ព័ត៌មានអ្នកអភិវឌ្ឍន៍ និងកូដទាំងអស់ត្រូវបានបង្កប់នៅក្នុង LaptopMacKeys.exe តែមួយគត់។",
+          q3: "តើក្តារចុច USB ឬឥតខ្សែខាងក្រៅមានផលប៉ះពាល់ទេ?",
+          a3: "ទេ ក្តារចុច USB ឬ Wireless ណាមួយដែលដោតបន្ថែម (HID#) នឹងដំណើរការធម្មតាទាំងស្រុង ព្រោះកម្មវិធីចាប់សញ្ញាតែពីក្តារចុច Laptop ខាងក្នុង (ACPI#ATK3001) ប៉ុណ្ណោះ។",
+          q4: "បើខ្ញុំផ្លាស់ទីឯកសារ .exe ទៅ Folder ផ្សេង តើត្រូវធ្វើអ្វីខ្លះ?",
+          a4: "សូមចុចស្តាំលើរូប ⌘ ក្នុង System Tray រួចជ្រើស Exit បន្ទាប់មកផ្លាស់ទី LaptopMacKeys.exe ទៅ Folder ថ្មី ហើយចុចបើកវាម្តង — វានឹងអាប់ដេតទីតាំង Windows Startup ដោយស្វ័យប្រវត្តិ។",
+          q5: "ហេតុអ្វីក្នុងកម្មវិធី Run as Administrator វាមិនប្តូរគ្រាប់ចុច?",
+          a5: "ដោយសារប្រព័ន្ធសុវត្ថិភាព Windows (UIPI) រារាំងកម្មវិធីធម្មតាមិនឱ្យបញ្ជូនគ្រាប់ចុចចូលទៅកម្មវិធី Administrator។ បើត្រូវការប្រើក្នុង Admin Window សូមចុចស្តាំលើ LaptopMacKeys.exe រួចជ្រើស Run as administrator។",
+          dev_role: "អ្នកអភិវឌ្ឍន៍ • Personal",
+          next_flag: "🇺🇸",
+          next_label: "English"
+        },
+        en: {
+          nav_back: "All Tools",
+          nav_sub: "by Pheak Pheasa",
+          nav_preview: "Preview",
+          nav_shortcuts: "Shortcuts",
+          nav_features: "Features",
+          nav_usage: "Usage",
+          nav_download: "Download",
+          nav_safety: "Safety",
+          nav_faq: "FAQ",
+          nav_cta: "Download",
+          hero_badge: "v1.0.0 • Standalone Windows x64 • Free",
+          hero_title_1: "Mac-Style Shortcuts",
+          hero_title_2: "Built-in Laptop Keyboard Only",
+          hero_desc: "Remap Alt + A, Alt + B, Alt + C, Alt + N, Alt + V, Alt + X, and Alt + Z to Ctrl + A / B / C / N / V / X / Z exclusively on your built-in laptop keyboard — while external USB or wireless keyboards stay 100% normal.",
+          hero_download_btn: "Download LaptopMacKeys.exe",
+          hero_demo_btn: "Try Interactive Demo",
+          chip_single: "Single .exe File",
+          chip_startup: "Survives Restart",
+          chip_raw: "Raw Input ACPI#ATK3001",
+          sim_badge: "Interactive Simulator",
+          sim_device_label: "Select active keyboard:",
+          sim_dev_laptop: "Built-in Laptop Keyboard",
+          sim_dev_usb: "External USB Keyboard",
+          sim_press_label: "Click a shortcut below to test:",
+          sc_pill: "Key Mapping",
+          sc_title: "7 Essential Mac-Style Shortcuts",
+          sc_desc: "Designed for everyday laptop workflow without interfering with standard Windows system shortcuts.",
+          sc_a_title: "Select All",
+          sc_b_title: "Bold / Toggle",
+          sc_c_title: "Copy",
+          sc_n_title: "New",
+          sc_v_title: "Paste",
+          sc_x_title: "Cut",
+          sc_z_title: "Undo",
+          sc_untouched: "Native shortcuts like Ctrl + A/B/C/N/V/X/Z, Alt + Tab, and Alt + F4 always continue working normally on both laptop and USB keyboards.",
+          feat_pill: "Core Capabilities",
+          feat_title: "Why Laptop Mac Keys?",
+          f1_title: "Built-in Laptop Keyboard Only",
+          f1_desc: "Uses the Windows Raw Input API to distinguish your internal keyboard (ACPI#ATK3001) from any external USB/wireless keyboard (HID#) with zero drivers required.",
+          f2_title: "ON/OFF Switch & \"What will change?\"",
+          f2_desc: "Clean toggle switch window with a live \"What will change?\" shortcut list. Clicking X minimizes to the system tray; click the ⌘ tray icon or re-open the .exe anytime to bring it back.",
+          f3_title: "Survives Restart & Shut Down",
+          f3_desc: "Persists your ON/OFF state in the Windows Registry and launches silently (--minimized) on Windows startup after every restart or power cycle.",
+          f4_title: "Single Standalone .exe (69 KB)",
+          f4_desc: "Ultra-light native .NET 4.x executable with embedded icon and metadata — no installer, no extra DLLs, just one file.",
+          f5_title: "Clean Menu-Bar Prevention",
+          f5_desc: "Releases logical Alt cleanly using an unassigned mask key (0xE8) so pressing Alt+C or Alt+V never steals focus to the application menu bar.",
+          f6_title: "English & Khmer Layout Ready",
+          f6_desc: "Works seamlessly whether your active Windows input language is English or Khmer Unicode.",
+          use_pill: "Quick Guide",
+          use_title: "3 Simple Steps to Get Started",
+          step1_t: "Download Single .exe",
+          step1_d: "Save LaptopMacKeys.exe in any folder you prefer (e.g., Documents or Tools) — no installation needed.",
+          step2_t: "Toggle ON & Close to Tray",
+          step2_d: "Open the app, ensure the switch is ON, and click X to let it run quietly in your Windows system tray.",
+          step3_t: "Auto-Starts After Every Boot",
+          step3_d: "Starts silently (--minimized) right after you sign in to Windows across restarts and shutdowns.",
+          notes_title: "Important Notes",
+          note_1: "Targets the built-in laptop keyboard device ID ACPI#ATK3001 (PC/AT Enhanced PS/2 Keyboard).",
+          note_2: "Due to Windows UIPI security, non-admin hooks cannot remap keys inside Run as Administrator windows unless LaptopMacKeys.exe is also run elevated.",
+          note_3: "User startup apps launch immediately after signing in, so the Windows password/sign-in screen uses standard keys.",
+          note_4: "If you ever move LaptopMacKeys.exe to a new folder, Exit from the tray icon first, move the file, and open it once so Startup updates automatically.",
+          dl_desc: "Download the standalone LaptopMacKeys.exe (69.0 KB) with the custom ⌘ keycap icon and developer metadata embedded inside.",
+          dl_btn: "Download LaptopMacKeys.exe (69.0 KB)",
+          dl_release_btn: "View GitHub Release",
+          safe_pill: "Safety & Official Source",
+          safe_title: "Safe Download & Checksum Verification",
+          safe_src_title: "Download only from this page or the official GitHub Release",
+          safe_src_desc: "To keep your PC safe, make sure you download LaptopMacKeys.exe only from this official page (pheasa.github.io) or the developer's official GitHub Release — never from unknown third-party mirror sites.",
+          safe_c1_t: "100% Offline & Zero Tracking",
+          safe_c1_d: "The app makes zero network requests, collects no analytics, and never sends any data off your computer.",
+          safe_c2_t: "No Keylogging",
+          safe_c2_d: "It only watches for Alt + A/B/C/N/V/X/Z on your built-in laptop keyboard — nothing you type is ever logged or saved.",
+          safe_c3_t: "Windows SmartScreen Note",
+          safe_c3_d: "Because standalone indie .exe tools do not carry a paid commercial certificate, Windows SmartScreen may show a prompt. After verifying the SHA-256 checksum matches, click More info → Run anyway.",
+          safe_hash_t: "How to verify the SHA-256 Checksum after downloading",
+          safe_hash_d: "Confirm your downloaded file is 100% authentic and untouched — the output must match this exact hash:",
+          safe_ps_label: "PowerShell Command (Windows)",
+          safe_expected_label: "Expected Official SHA-256 (Must Match 100%)",
+          copy_btn: "Copy",
+          copied_btn: "Copied!",
+          tray_title: "System Tray Menu (Right-Click)",
+          tm_open: "Show switch window",
+          tm_enable: "Quick toggle ON/OFF",
+          tm_start: "Auto-start on login",
+          tm_about: "Developer info dialog",
+          tm_exit: "Quit app completely",
+          faq_pill: "FAQ",
+          faq_title: "Frequently Asked Questions",
+          q1: "Does it keep working after restarting or shutting down my PC?",
+          a1: "Yes! As long as the switch is ON and Start with Windows is checked, it automatically launches silently (--minimized) in the system tray every time you sign in to Windows.",
+          q2: "Can I keep only the single .exe file?",
+          a2: "Yes, 100%! The ⌘ icon, ON/OFF switch UI, developer info, and all remapping logic are compiled inside the single LaptopMacKeys.exe file.",
+          q3: "Will external USB or wireless keyboards be affected?",
+          a3: "No. Any plugged-in USB or wireless keyboard (HID#) remains 100% normal because the hook only remaps when Alt is held on the internal ACPI#ATK3001 laptop keyboard.",
+          q4: "What should I do if I move LaptopMacKeys.exe to another folder?",
+          a4: "Right-click the ⌘ tray icon and click Exit, move LaptopMacKeys.exe to the new folder, and double-click it once — it automatically updates Windows Startup to the new path.",
+          q5: "Why doesn't it remap inside an Administrator window?",
+          a5: "Windows UIPI blocks standard processes from injecting keystrokes into elevated (Run as Administrator) apps. Run LaptopMacKeys.exe as Administrator if you need remapping there.",
+          dev_role: "Developer • Personal",
+          next_flag: "🇰🇭",
+          next_label: "ខ្មែរ"
+        }
+      };
+
+      const actionNames = {
+        A: "Select All",
+        B: "Bold",
+        C: "Copy",
+        N: "New",
+        V: "Paste",
+        X: "Cut",
+        Z: "Undo"
+      };
+
+      let currentLang = localStorage.getItem("app_language") || "km";
+      if (!translations[currentLang]) currentLang = "km";
+
+      let simEnabled = true;
+      let simDevice = "laptop";
+      let lastKey = "C";
+
+      function applyLanguage() {
+        const t = translations[currentLang];
+        document.documentElement.lang = currentLang;
+        document.body.classList.toggle("lang-km", currentLang === "km");
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) {
+            el.textContent = t[key];
+          }
+        });
+
+        document.getElementById("lang-flag").textContent = t.next_flag;
+        document.getElementById("lang-label").textContent = t.next_label;
+        localStorage.setItem("app_language", currentLang);
+        updateSimulatorOutput();
+      }
+
+      function updateSimulatorUI() {
+        const toggleBtn = document.getElementById("sim-toggle-btn");
+        const knob = document.getElementById("sim-toggle-knob");
+        const labelOn = document.getElementById("sim-toggle-label-on");
+        const labelOff = document.getElementById("sim-toggle-label-off");
+        const statusText = document.getElementById("sim-status-text");
+        const changesList = document.getElementById("sim-changes-list");
+
+        toggleBtn.setAttribute("aria-checked", String(simEnabled));
+
+        if (simEnabled) {
+          toggleBtn.classList.remove("bg-slate-700", "border-slate-500/60");
+          toggleBtn.classList.add("bg-sky-500/90", "border-sky-300/60", "shadow-glow");
+          knob.classList.add("translate-x-[68px]");
+          knob.classList.remove("translate-x-0");
+          labelOn.classList.remove("hidden");
+          labelOff.classList.add("hidden");
+          statusText.textContent = "ON — Laptop Keyboard Only";
+          statusText.className = "text-xs font-bold text-sky-400";
+          if (changesList) changesList.className = "space-y-1 text-[11px] font-mono text-slate-200 transition-colors";
+        } else {
+          toggleBtn.classList.add("bg-slate-700", "border-slate-500/60");
+          toggleBtn.classList.remove("bg-sky-500/90", "border-sky-300/60", "shadow-glow");
+          knob.classList.remove("translate-x-[68px]");
+          knob.classList.add("translate-x-0");
+          labelOn.classList.add("hidden");
+          labelOff.classList.remove("hidden");
+          statusText.textContent = "OFF — Normal Keyboard";
+          statusText.className = "text-xs font-bold text-slate-400";
+          if (changesList) changesList.className = "space-y-1 text-[11px] font-mono text-slate-500 transition-colors";
+        }
+
+        const laptopBtn = document.getElementById("dev-laptop-btn");
+        const usbBtn = document.getElementById("dev-usb-btn");
+
+        if (simDevice === "laptop") {
+          laptopBtn.className = "flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-sky-400/60 bg-sky-500/15 text-left transition cursor-pointer";
+          usbBtn.className = "flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800/70 text-left transition cursor-pointer";
+        } else {
+          laptopBtn.className = "flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-white/10 bg-slate-900/70 hover:bg-slate-800/70 text-left transition cursor-pointer";
+          usbBtn.className = "flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-amber-400/60 bg-amber-500/15 text-left transition cursor-pointer";
+        }
+
+        updateSimulatorOutput();
+      }
+
+      function updateSimulatorOutput() {
+        const badge = document.getElementById("sim-output-badge");
+        const text = document.getElementById("sim-output-text");
+        const box = document.getElementById("sim-output-box");
+        const icon = document.getElementById("sim-output-icon");
+
+        const remapped = simEnabled && simDevice === "laptop";
+        if (remapped) {
+          badge.textContent = currentLang === "km" ? "បានប្តូរទៅ CTRL" : "REMAPPED";
+          badge.className = "px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30";
+          text.textContent = `Alt + ${lastKey}  →  Ctrl + ${lastKey} (${actionNames[lastKey]})`;
+          box.className = "mt-2 rounded-2xl bg-slate-950/90 border border-sky-400/30 px-4 py-3 flex items-center justify-between gap-3";
+          icon.className = "fa-solid fa-wand-magic-sparkles text-sky-400";
+        } else {
+          badge.textContent = currentLang === "km" ? "ធម្មតា (ALT)" : "NORMAL";
+          badge.className = "px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-slate-700/60 text-slate-300 border border-slate-500/40";
+          text.textContent = `Alt + ${lastKey}  →  Alt + ${lastKey} (Normal Windows Alt)`;
+          box.className = "mt-2 rounded-2xl bg-slate-950/90 border border-white/10 px-4 py-3 flex items-center justify-between gap-3";
+          icon.className = "fa-solid fa-keyboard text-slate-400";
+        }
+      }
+
+      document.getElementById("lang-toggle-btn").addEventListener("click", function () {
+        currentLang = currentLang === "km" ? "en" : "km";
+        applyLanguage();
+      });
+
+      document.getElementById("mobile-menu-btn").addEventListener("click", function () {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", function () {
+          document.getElementById("mobile-menu").classList.add("hidden");
+        });
+      });
+
+      document.getElementById("scroll-demo-btn").addEventListener("click", function () {
+        document.getElementById("simulator-card").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      document.getElementById("sim-toggle-btn").addEventListener("click", function () {
+        simEnabled = !simEnabled;
+        updateSimulatorUI();
+      });
+
+      document.getElementById("dev-laptop-btn").addEventListener("click", function () {
+        simDevice = "laptop";
+        updateSimulatorUI();
+      });
+
+      document.getElementById("dev-usb-btn").addEventListener("click", function () {
+        simDevice = "usb";
+        updateSimulatorUI();
+      });
+
+      document.querySelectorAll(".sim-key-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          lastKey = this.getAttribute("data-key");
+          document.querySelectorAll(".sim-key-btn").forEach((b) => b.classList.remove("ring-2", "ring-sky-400"));
+          this.classList.add("ring-2", "ring-sky-400");
+          updateSimulatorOutput();
+        });
+      });
+
+      document.getElementById("copy-sha-btn").addEventListener("click", function () {
+        const hash = document.getElementById("sha256-code").textContent.trim();
+        const label = document.getElementById("copy-sha-text");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hash).then(() => {
+            label.textContent = translations[currentLang].copied_btn;
+            setTimeout(() => {
+              label.textContent = translations[currentLang].copy_btn;
+            }, 1800);
+          });
+        }
+      });
+
+      document.getElementById("copy-ps-btn").addEventListener("click", function () {
+        const cmd = document.getElementById("ps-verify-cmd").textContent.trim();
+        const label = document.getElementById("copy-ps-text");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cmd).then(() => {
+            label.textContent = translations[currentLang].copied_btn;
+            setTimeout(() => {
+              label.textContent = translations[currentLang].copy_btn;
+            }, 1800);
+          });
+        }
+      });
+
+      document.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const item = this.closest(".faq-item");
+          const body = item.querySelector(".faq-body");
+          const isOpen = item.classList.contains("open");
+          item.classList.toggle("open", !isOpen);
+          body.classList.toggle("hidden", isOpen);
+        });
+      });
+
+      applyLanguage();
+      updateSimulatorUI();
+    })();
+  </script>
+</body>
+</html>
