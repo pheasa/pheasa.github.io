@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Generator &amp; Editor — A4 Live Preview</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            app: ["Inter", "Noto Sans Khmer", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Google Fonts (English + Display + Khmer) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tom Select (Searchable Dropdowns for Cambodia Geo 2025) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+
+  <!-- html2pdf.js (Direct A4 PDF Export) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- A4 CV Template Styles -->
+  <link rel="stylesheet" href="./css/cv-templates.css" />
+
+  <style>
+    body {
+      font-family: "Inter", "Noto Sans Khmer", sans-serif;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 0.25rem;
+    }
+    .dark .form-label {
+      color: #94a3b8;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      border-radius: 0.65rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 0.48rem 0.68rem;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .dark .form-input,
+    .dark .form-select,
+    .dark .form-textarea {
+      border-color: #334155;
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+    }
+
+    /* Tom Select light & dark styling */
+    .ts-wrapper.single .ts-control {
+      border-radius: 0.65rem !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      padding: 0.42rem 2rem 0.42rem 0.68rem !important;
+      font-size: 0.83rem !important;
+      box-shadow: none !important;
+      min-height: 36px;
+    }
+    .dark .ts-wrapper.single .ts-control {
+      border-color: #334155 !important;
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+    }
+    .dark .ts-wrapper.single .ts-control input {
+      color: #f1f5f9 !important;
+    }
+    .ts-wrapper.disabled .ts-control {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .ts-dropdown {
+      z-index: 9999 !important;
+      border-radius: 0.75rem !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18) !important;
+      font-family: "Inter", "Noto Sans Khmer", sans-serif !important;
+      font-size: 0.82rem !important;
+    }
+    .dark .ts-dropdown {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    .dark .ts-dropdown .option {
+      color: #e2e8f0 !important;
+    }
+    .dark .ts-dropdown .option.active,
+    .dark .ts-dropdown .option:hover {
+      background: #312e81 !important;
+      color: #ffffff !important;
+    }
+    .ts-wrapper .clear-button {
+      right: 1.5rem !important;
+      font-size: 1rem !important;
+    }
+
+    /* Accordion card */
+    .editor-section {
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .dark .editor-section {
+      border-color: #1e293b;
+      background: #0f172a;
+    }
+    .editor-section-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.05rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .editor-section-head:hover {
+      background: rgba(148, 163, 184, 0.08);
+    }
+    .editor-section-body {
+      padding: 0 1.05rem 1.05rem;
+      border-top: 1px solid #f1f5f9;
+    }
+    .dark .editor-section-body {
+      border-top-color: #1e293b;
+    }
+
+    /* Table inputs */
+    .editor-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .editor-table th {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      text-align: left;
+      padding: 0.5rem 0.35rem;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    .dark .editor-table th {
+      color: #94a3b8;
+      border-bottom-color: #1e293b;
+    }
+    .editor-table td {
+      padding: 0.45rem 0.3rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+    .dark .editor-table td {
+      border-bottom-color: #1e293b;
+    }
+    .editor-table .form-input,
+    .editor-table .form-select,
+    .editor-table .form-textarea {
+      font-size: 0.78rem;
+      padding: 0.38rem 0.5rem;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Sticky Top Toolbar (hidden on print) -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+    <div class="px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left Nav -->
+      <div class="flex items-center gap-2 min-w-0">
+        <a
+          href="./index.html"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold transition"
+          data-i18n-title="backToTemplates"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span class="hidden sm:inline" data-i18n="backToTemplates">CV Templates</span>
+        </a>
+        <a
+          href="../../"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 transition"
+          data-i18n-title="backToTools"
+          title="Back to Tools"
+        >
+          <i class="fa-solid fa-house text-sm"></i>
+        </a>
+
+        <div class="hidden xl:flex items-center gap-2 ml-2 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="saveStatus" data-i18n="savedLocally">Saved locally</span>
+        </div>
+      </div>
+
+      <!-- Center Controls: Template, Color, Doc Lang -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center gap-1.5">
+          <label for="toolbarTemplateSelect" class="hidden md:inline text-[11px] font-bold text-slate-500 dark:text-slate-400" data-i18n="templateLabel">Template</label>
+          <select id="toolbarTemplateSelect" class="form-select !w-auto !py-1.5 !text-xs font-semibold"></select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="toolbarDocLang" class="hidden md:inline text-[11px] font-bold text-slate-500 dark:text-slate-400" data-i18n="docLangLabel">CV Language</label>
+          <select id="toolbarDocLang" class="form-select !w-auto !py-1.5 !text-xs font-semibold">
+            <option value="en">English</option>
+            <option value="km">ខ្មែរ (Khmer)</option>
+            <option value="bi">Bilingual (EN/KM)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1 pl-1">
+          <div id="accentSwatches" class="hidden sm:flex items-center gap-1"></div>
+          <input
+            id="accentCustomInput"
+            type="color"
+            class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300 dark:border-slate-700 bg-transparent p-0"
+            title="Custom accent color"
+          />
+        </div>
+      </div>
+
+      <!-- Right Actions: Export/Import, Data Menu, PDF, Lang, Theme -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button
+          id="btnExportJson"
+          class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition"
+          data-i18n-title="exportJson"
+        >
+          <i class="fa-solid fa-download text-emerald-600"></i>
+          <span class="hidden 2xl:inline" data-i18n="exportJson">Export JSON</span>
+        </button>
+
+        <button
+          id="btnImportJson"
+          class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition"
+          data-i18n-title="importJson"
+        >
+          <i class="fa-solid fa-upload text-blue-600"></i>
+          <span class="hidden 2xl:inline" data-i18n="importJson">Import JSON</span>
+        </button>
+        <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+
+        <!-- Data Menu Dropdown -->
+        <div class="relative">
+          <button
+            id="btnDataMenu"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition"
+          >
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+            <span class="hidden sm:inline" data-i18n="actionsMenu">Data</span>
+          </button>
+          <div id="dataMenuPopup" class="hidden absolute right-0 mt-1.5 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-1.5 z-50">
+            <button id="btnResetSample" type="button" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <i class="fa-solid fa-wand-magic-sparkles text-violet-500"></i>
+              <span data-i18n="resetSample">Reset to Sample (Nob Sin Hong)</span>
+            </button>
+            <button id="btnClearBlank" type="button" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+              <i class="fa-solid fa-trash-can"></i>
+              <span data-i18n="clearBlank">Clear to Blank CV</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          id="btnDownloadPdf"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-xs font-bold transition"
+        >
+          <i class="fa-solid fa-file-arrow-down"></i>
+          <span class="hidden sm:inline" data-i18n="downloadPdf">Download PDF</span>
+        </button>
+
+        <button
+          id="btnPrintPdf"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition shadow-sm"
+        >
+          <i class="fa-solid fa-print"></i>
+          <span data-i18n="printPdf">Print / A4 PDF</span>
+        </button>
+
+        <button
+          id="language-btn"
+          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-bold transition"
+          title="Switch UI language"
+        >
+          <span id="language-flag">🇺🇸</span>
+          <span id="language-label" class="hidden md:inline">English</span>
+        </button>
+
+        <button
+          id="theme-btn"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 transition"
+          title="Switch theme"
+        >
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile View Switcher -->
+    <div class="lg:hidden grid grid-cols-2 gap-1.5 px-3 pb-2.5">
+      <button id="mobileTabEdit" type="button" class="py-2 rounded-xl text-xs font-bold bg-violet-600 text-white" data-i18n="tabEdit">Edit Form</button>
+      <button id="mobileTabPreview" type="button" class="py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" data-i18n="tabPreview">Live A4 Preview</button>
+    </div>
+  </header>
+
+  <!-- Main Split-Screen Workspace -->
+  <main class="grid grid-cols-1 lg:grid-cols-[minmax(440px,49%)_1fr] min-h-[calc(100vh-64px)]">
+
+    <!-- LEFT: Editor Form Panel (hidden on print) -->
+    <section id="editorPanel" class="no-print p-3 sm:p-5 space-y-3.5 overflow-y-auto lg:max-h-[calc(100vh-var(--hdr-h,64px))] border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950">
+
+      <!-- 1. Personal Info & Contact -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodyPersonal">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-violet-100 dark:bg-violet-950 text-violet-600 dark:text-violet-300 inline-flex items-center justify-center"><i class="fa-solid fa-user text-xs"></i></span>
+            <span data-i18n="secPersonal">Personal Info &amp; Contact</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodyPersonal" class="editor-section-body pt-3 space-y-4">
+          <!-- Photo Upload + Display Toggles -->
+          <div class="flex flex-wrap items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70">
+            <div id="editorPhotoThumb" class="w-16 h-16 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white font-extrabold text-xl flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+              NS
+            </div>
+            <div class="flex-1 min-w-[180px] space-y-2">
+              <div class="flex flex-wrap gap-2">
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition">
+                  <i class="fa-solid fa-camera"></i>
+                  <span data-i18n="uploadPhoto">Upload Photo</span>
+                  <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="btnRemovePhoto" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                  <i class="fa-solid fa-xmark"></i>
+                  <span data-i18n="removePhoto">Remove</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
+                  <input id="toggleShowPhoto" type="checkbox" class="accent-violet-600 rounded" />
+                  <span data-i18n="showPhoto">Show Photo / Monogram</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
+                  <input id="toggleShowMetrics" type="checkbox" class="accent-violet-600 rounded" />
+                  <span data-i18n="showBodyMetrics">Show Height / Weight</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
+                  <input id="toggleShowRefs" type="checkbox" class="accent-violet-600 rounded" />
+                  <span data-i18n="showReferences">Show References</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="form-label" for="inpFullName" data-i18n="fullName">Full Name</label>
+              <input id="inpFullName" type="text" class="form-input" data-field="fullName" />
+            </div>
+            <div>
+              <label class="form-label" for="inpPosition" data-i18n="position">Position Applied For</label>
+              <input id="inpPosition" type="text" class="form-input" data-field="position" />
+            </div>
+            <div>
+              <label class="form-label" for="inpPhone" data-i18n="phone">Phone Number</label>
+              <input id="inpPhone" type="text" class="form-input" data-field="phone" placeholder="097-235-7117" />
+            </div>
+            <div>
+              <label class="form-label" for="inpEmail" data-i18n="email">Email Address</label>
+              <input id="inpEmail" type="email" class="form-input" data-field="email" placeholder="name@example.com" />
+            </div>
+            <div>
+              <label class="form-label" for="inpTelegram" data-i18n="telegram">Telegram / LinkedIn</label>
+              <input id="inpTelegram" type="text" class="form-input" data-field="telegram" placeholder="@username" />
+            </div>
+            <div>
+              <label class="form-label" for="inpWebsite" data-i18n="website">Website / Portfolio</label>
+              <input id="inpWebsite" type="text" class="form-input" data-field="website" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+            <div>
+              <label class="form-label" for="inpDob" data-i18n="dob">Date of Birth</label>
+              <input id="inpDob" type="date" class="form-input" data-field="dateOfBirth" />
+            </div>
+            <div>
+              <label class="form-label" for="selGender" data-i18n="gender">Gender</label>
+              <select id="selGender" class="form-select" data-field="gender"></select>
+            </div>
+            <div>
+              <label class="form-label" for="selMarital" data-i18n="maritalStatus">Marital Status</label>
+              <select id="selMarital" class="form-select" data-field="maritalStatus"></select>
+            </div>
+            <div>
+              <label class="form-label" for="selNationality" data-i18n="nationality">Nationality</label>
+              <select id="selNationality" class="form-select" data-field="nationality"></select>
+            </div>
+            <div>
+              <label class="form-label" for="inpHeight" data-i18n="heightCm">Height (cm)</label>
+              <input id="inpHeight" type="number" class="form-input" data-field="height" placeholder="168" />
+            </div>
+            <div>
+              <label class="form-label" for="inpWeight" data-i18n="weightKg">Weight (kg)</label>
+              <input id="inpWeight" type="number" class="form-input" data-field="weight" placeholder="59" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Address & Place of Birth (Cambodia Geo 2025) -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodyAddress">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-300 inline-flex items-center justify-center"><i class="fa-solid fa-location-dot text-xs"></i></span>
+            <span data-i18n="secAddress">Address &amp; Place of Birth (Cambodia 2025)</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodyAddress" class="editor-section-body pt-3 space-y-4">
+          <!-- Current Address -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/70 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-house-user"></i>
+              <span data-i18n="currentAddress">Current Address</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="form-label" for="addrProvince" data-i18n="province">Province / Capital</label>
+                <select id="addrProvince"></select>
+              </div>
+              <div>
+                <label class="form-label" for="addrDistrict" data-i18n="district">District / Khan</label>
+                <select id="addrDistrict"></select>
+              </div>
+              <div>
+                <label class="form-label" for="addrCommune" data-i18n="commune">Commune / Sangkat</label>
+                <select id="addrCommune"></select>
+              </div>
+              <div>
+                <label class="form-label" for="addrVillage" data-i18n="village">Village</label>
+                <select id="addrVillage"></select>
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="addrStreet" data-i18n="streetDetail">House No. / Street (Optional)</label>
+              <input id="addrStreet" type="text" class="form-input" placeholder="House #12, Street 2004..." />
+            </div>
+            <div class="text-xs bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/70 rounded-lg px-3 py-2 text-slate-700 dark:text-slate-300">
+              <span class="font-bold text-emerald-700 dark:text-emerald-400" data-i18n="formattedPreview">Formatted address:</span>
+              <span id="addrFormattedPreview" class="ml-1">—</span>
+            </div>
+          </div>
+
+          <!-- Place of Birth -->
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/70 space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wide text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-map-pin"></i>
+              <span data-i18n="placeOfBirth">Place of Birth</span>
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="form-label" for="pobProvince" data-i18n="province">Province / Capital</label>
+                <select id="pobProvince"></select>
+              </div>
+              <div>
+                <label class="form-label" for="pobDistrict" data-i18n="district">District / Khan</label>
+                <select id="pobDistrict"></select>
+              </div>
+              <div>
+                <label class="form-label" for="pobCommune" data-i18n="commune">Commune / Sangkat</label>
+                <select id="pobCommune"></select>
+              </div>
+              <div>
+                <label class="form-label" for="pobVillage" data-i18n="village">Village</label>
+                <select id="pobVillage"></select>
+              </div>
+            </div>
+            <div class="text-xs bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/70 rounded-lg px-3 py-2 text-slate-700 dark:text-slate-300">
+              <span class="font-bold text-blue-700 dark:text-blue-400" data-i18n="formattedPreview">Formatted address:</span>
+              <span id="pobFormattedPreview" class="ml-1">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Professional Summary -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodySummary">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 inline-flex items-center justify-center"><i class="fa-solid fa-align-left text-xs"></i></span>
+            <span data-i18n="secSummary">Professional Summary</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodySummary" class="editor-section-body pt-3">
+          <textarea id="inpSummary" rows="4" class="form-textarea leading-relaxed" data-field="summary"></textarea>
+          <div class="mt-1 text-right text-[11px] text-slate-400"><span id="summaryCharCount">0</span> chars</div>
+        </div>
+      </div>
+
+      <!-- 4. Work Experience Table -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodyExperience">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-300 inline-flex items-center justify-center"><i class="fa-solid fa-briefcase text-xs"></i></span>
+            <span data-i18n="secExperience">Work Experience Table</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodyExperience" class="editor-section-body pt-3 space-y-2.5">
+          <div class="flex justify-end">
+            <button id="btnAddExperience" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span data-i18n="addRow">Add Row</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto -mx-1 px-1">
+            <table class="editor-table min-w-[680px]">
+              <thead>
+                <tr>
+                  <th style="width:17%;" data-i18n="colRole">Position / Role</th>
+                  <th style="width:17%;" data-i18n="colCompany">Company</th>
+                  <th style="width:12%;" data-i18n="colPeriod">Duration / Period</th>
+                  <th style="width:14%;" data-i18n="colLocation">Location</th>
+                  <th data-i18n="colHighlights">Responsibilities / Highlights</th>
+                  <th style="width:78px;" data-i18n="colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="experienceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Education Table -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodyEducation">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-300 inline-flex items-center justify-center"><i class="fa-solid fa-graduation-cap text-xs"></i></span>
+            <span data-i18n="secEducation">Education</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodyEducation" class="editor-section-body pt-3 space-y-2.5">
+          <div class="flex justify-end">
+            <button id="btnAddEducation" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span data-i18n="addRow">Add Row</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto -mx-1 px-1">
+            <table class="editor-table min-w-[660px]">
+              <thead>
+                <tr>
+                  <th style="width:22%;" data-i18n="colDegree">Degree / Level</th>
+                  <th style="width:22%;" data-i18n="colSchool">School / University</th>
+                  <th style="width:12%;" data-i18n="colPeriod">Period</th>
+                  <th style="width:16%;" data-i18n="colLocation">Location</th>
+                  <th data-i18n="colDetails">Details</th>
+                  <th style="width:46px;" data-i18n="colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="educationTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Languages Table (100% Dropdown Selects) -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodyLanguages">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-teal-100 dark:bg-teal-950 text-teal-600 dark:text-teal-300 inline-flex items-center justify-center"><i class="fa-solid fa-language text-xs"></i></span>
+            <span data-i18n="secLanguages">Languages (Dropdown Select)</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodyLanguages" class="editor-section-body pt-3 space-y-2.5">
+          <div class="flex justify-end">
+            <button id="btnAddLanguage" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span data-i18n="addLanguage">Add Language</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto -mx-1 px-1">
+            <table class="editor-table min-w-[590px]">
+              <thead>
+                <tr>
+                  <th style="width:24%;" data-i18n="colLanguage">Language</th>
+                  <th data-i18n="colSpeaking">Speaking</th>
+                  <th data-i18n="colWriting">Writing</th>
+                  <th data-i18n="colReading">Reading</th>
+                  <th data-i18n="colUnderstanding">Understanding</th>
+                  <th style="width:44px;" data-i18n="colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="languagesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Skills -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodySkills">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-fuchsia-100 dark:bg-fuchsia-950 text-fuchsia-600 dark:text-fuchsia-300 inline-flex items-center justify-center"><i class="fa-solid fa-bolt text-xs"></i></span>
+            <span data-i18n="secSkills">Skills</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodySkills" class="editor-section-body pt-3 space-y-2.5">
+          <div class="flex justify-end">
+            <button id="btnAddSkill" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-plus"></i>
+              <span data-i18n="addSkill">Add Skill</span>
+            </button>
+          </div>
+          <div id="skillsList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- 8. Interests -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodyInterests">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-300 inline-flex items-center justify-center"><i class="fa-solid fa-heart text-xs"></i></span>
+            <span data-i18n="secInterests">Interests &amp; Hobbies</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodyInterests" class="editor-section-body pt-3 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
+            <select id="selPresetInterest" class="form-select"></select>
+            <input id="inpCustomInterest" type="text" class="form-input" data-i18n-placeholder="customInterestPlaceholder" placeholder="Or type a custom interest..." />
+            <button id="btnAddInterest" type="button" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition whitespace-nowrap">
+              <i class="fa-solid fa-plus mr-1"></i>
+              <span data-i18n="addInterest">Add</span>
+            </button>
+          </div>
+          <div id="interestsChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- 9. References (Optional) -->
+      <div class="editor-section">
+        <button type="button" class="editor-section-head" data-toggle-section="secBodyReferences">
+          <span class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 inline-flex items-center justify-center"><i class="fa-solid fa-address-book text-xs"></i></span>
+            <span data-i18n="secReferences">References</span>
+          </span>
+          <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
+        </button>
+        <div id="secBodyReferences" class="editor-section-body pt-3 space-y-2.5 hidden">
+          <div class="flex justify-end">
+            <button id="btnAddReference" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
+              <i class="fa-solid fa-plus"></i>
+              <span data-i18n="addReference">Add Reference</span>
+            </button>
+          </div>
+          <div id="referencesList" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Sticky Live A4 Preview Panel -->
+    <section id="previewPanel" class="hidden lg:flex flex-col bg-slate-200/80 dark:bg-slate-900/90 lg:sticky lg:top-[var(--hdr-h,64px)] lg:h-[calc(100vh-var(--hdr-h,64px))] overflow-hidden">
+      <!-- Preview Toolbar (hidden on print) -->
+      <div class="no-print px-4 py-2.5 border-b border-slate-300/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-bold">
+            <i class="fa-regular fa-file-lines"></i>
+            A4 • 210 × 297 mm
+          </span>
+          <div id="quickTemplatePills" class="hidden xl:flex items-center gap-1"></div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button data-zoom="fit" class="zoom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white" data-i18n="zoomFit">Fit</button>
+          <button data-zoom="0.75" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">75%</button>
+          <button data-zoom="1" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">100%</button>
+          <button data-zoom="1.25" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">125%</button>
+        </div>
+      </div>
+
+      <!-- Scrollable A4 Stage -->
+      <div id="previewStage" class="flex-1 overflow-auto p-4 sm:p-6 flex justify-center items-start">
+        <div class="print-root w-full flex justify-center">
+          <div id="liveScalerFrame" class="a4-scaler-frame"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden rounded-xl px-4 py-2.5 text-sm font-semibold shadow-2xl"></div>
+
+  <!-- Data & Application Scripts -->
+  <script src="./data/cambodia-geo-2025.js"></script>
+  <script src="./js/cambodia-geo.js"></script>
+  <script src="./js/i18n.js"></script>
+  <script src="./js/cv-model.js"></script>
+  <script src="./js/cv-templates.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      let cvData = CVModel.loadData();
+      let settings = CVModel.loadSettings();
+      let zoomMode = "fit"; // "fit" or numeric scale
+      let saveTimer = null;
+      let toastTimer = null;
+      let addrCtrl = null;
+      let pobCtrl = null;
+
+      // Apply template from URL query param if provided
+      const params = new URLSearchParams(window.location.search);
+      const urlTpl = params.get("template");
+      if (urlTpl && CVTemplates.LIST.some((t) => t.id === urlTpl)) {
+        settings.templateId = urlTpl;
+        settings = CVModel.saveSettings(settings);
+      }
+
+      function showToast(msg, isError) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.className =
+          "no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-2xl " +
+          (isError ? "bg-rose-600 text-white" : "bg-slate-900 dark:bg-white text-white dark:text-slate-900");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+      }
+
+      function scheduleSave() {
+        const status = document.getElementById("saveStatus");
+        if (status) status.textContent = CVI18n.t("saving");
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          cvData = CVModel.saveData(cvData);
+          if (status) status.textContent = CVI18n.t("savedLocally");
+        }, 160);
+      }
+
+      function escapeAttr(val) {
+        return CVTemplates.escapeHtml(val);
+      }
+
+      function buildOptionsHtml(list, selectedValue) {
+        const uiLang = CVI18n.getLang();
+        return list
+          .map((item) => {
+            const label = uiLang === "km" && item.km ? `${item.km} (${item.en})` : item.en;
+            const sel = item.value === selectedValue ? " selected" : "";
+            return `<option value="${escapeAttr(item.value)}"${sel}>${escapeAttr(label)}</option>`;
+          })
+          .join("");
+      }
+
+      function updateAddressPreviews() {
+        const docLang = settings.docLang || "en";
+        const addrText = CambodiaGeo.formatAddress(cvData.address, docLang);
+        const pobText = CambodiaGeo.formatAddress(cvData.placeOfBirth, docLang);
+        document.getElementById("addrFormattedPreview").textContent = addrText || "—";
+        document.getElementById("pobFormattedPreview").textContent = pobText || "—";
+      }
+
+      function updatePhotoThumb() {
+        const thumb = document.getElementById("editorPhotoThumb");
+        if (cvData.photoDataUrl) {
+          thumb.innerHTML = `<img src="${cvData.photoDataUrl}" alt="Profile" class="w-full h-full object-cover" />`;
+        } else {
+          const parts = (cvData.fullName || "").trim().split(/\s+/).filter(Boolean);
+          const initials =
+            parts.length === 0 ? "CV" : parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+          thumb.textContent = initials;
+        }
+      }
+
+      function scaleLivePreview() {
+        const frame = document.getElementById("liveScalerFrame");
+        const stage = document.getElementById("previewStage");
+        if (!frame || !stage) return;
+
+        if (zoomMode === "fit") {
+          const pad = window.innerWidth >= 640 ? 48 : 32;
+          const availW = Math.max(240, stage.clientWidth - pad);
+          const scale = Math.min(1.05, Math.max(0.22, availW / 793.7));
+          CVTemplates.scaleA4Frame(frame, scale);
+        } else {
+          CVTemplates.scaleA4Frame(frame, Number(zoomMode));
+        }
+      }
+
+      function renderPreview() {
+        const frame = document.getElementById("liveScalerFrame");
+        frame.innerHTML = CVTemplates.render(settings.templateId, cvData, settings, { showPageFold: true });
+        updateAddressPreviews();
+        updatePhotoThumb();
+        requestAnimationFrame(scaleLivePreview);
+      }
+
+      function populateToolbar() {
+        const tplSelect = document.getElementById("toolbarTemplateSelect");
+        const uiLang = CVI18n.getLang();
+        tplSelect.innerHTML = CVTemplates.LIST.map((t) => {
+          const sel = t.id === settings.templateId ? " selected" : "";
+          return `<option value="${escapeAttr(t.id)}"${sel}>${escapeAttr(t.name[uiLang] || t.name.en)}</option>`;
+        }).join("");
+
+        document.getElementById("toolbarDocLang").value = settings.docLang || "en";
+        document.getElementById("accentCustomInput").value = settings.accentColor || "#2563eb";
+
+        const swatches = document.getElementById("accentSwatches");
+        swatches.innerHTML = CVModel.ACCENT_PRESETS.map((p) => {
+          const active = p.hex.toLowerCase() === (settings.accentColor || "").toLowerCase();
+          return `<button type="button" data-accent="${p.hex}" title="${escapeAttr(p.name)}" class="w-5 h-5 rounded-full border-2 transition ${active ? "border-slate-900 dark:border-white scale-110" : "border-white dark:border-slate-700"}" style="background:${p.hex};"></button>`;
+        }).join("");
+        swatches.querySelectorAll("[data-accent]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            settings.accentColor = btn.getAttribute("data-accent");
+            CVModel.saveSettings(settings);
+            populateToolbar();
+            renderPreview();
+          });
+        });
+
+        const pills = document.getElementById("quickTemplatePills");
+        pills.innerHTML = CVTemplates.LIST.map((t, i) => {
+          const active = t.id === settings.templateId;
+          return `<button type="button" data-quick-tpl="${t.id}" title="${escapeAttr(t.name.en)}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition ${active ? "bg-violet-600 text-white" : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700"}">${i + 1}</button>`;
+        }).join("");
+        pills.querySelectorAll("[data-quick-tpl]").forEach((btn) => {
+          btn.addEventListener("click", () => switchTemplate(btn.getAttribute("data-quick-tpl")));
+        });
+      }
+
+      function switchTemplate(templateId) {
+        if (!CVTemplates.LIST.some((t) => t.id === templateId)) return;
+        settings.templateId = templateId;
+        CVModel.saveSettings(settings);
+        const url = new URL(window.location.href);
+        url.searchParams.set("template", templateId);
+        window.history.replaceState({}, "", url.toString());
+        populateToolbar();
+        renderPreview();
+      }
+
+      function populateStaticDropdowns() {
+        document.getElementById("selGender").innerHTML = buildOptionsHtml(CVModel.GENDERS, cvData.gender);
+        document.getElementById("selMarital").innerHTML = buildOptionsHtml(CVModel.MARITAL_STATUSES, cvData.maritalStatus);
+        document.getElementById("selNationality").innerHTML = buildOptionsHtml(CVModel.NATIONALITIES, cvData.nationality);
+
+        const interestSel = document.getElementById("selPresetInterest");
+        interestSel.innerHTML =
+          `<option value="">${escapeAttr(CVI18n.t("selectInterest"))}</option>` +
+          CVModel.INTEREST_PRESETS.map((it) => `<option value="${escapeAttr(it)}">${escapeAttr(it)}</option>`).join("");
+      }
+
+      function hydratePersonalForm() {
+        document.getElementById("inpFullName").value = cvData.fullName || "";
+        document.getElementById("inpPosition").value = cvData.position || "";
+        document.getElementById("inpPhone").value = cvData.phone || "";
+        document.getElementById("inpEmail").value = cvData.email || "";
+        document.getElementById("inpTelegram").value = cvData.telegram || "";
+        document.getElementById("inpWebsite").value = cvData.website || "";
+        document.getElementById("inpDob").value = cvData.dateOfBirth || "";
+        document.getElementById("inpHeight").value = cvData.height || "";
+        document.getElementById("inpWeight").value = cvData.weight || "";
+        document.getElementById("inpSummary").value = cvData.summary || "";
+        document.getElementById("summaryCharCount").textContent = String((cvData.summary || "").length);
+        document.getElementById("addrStreet").value = (cvData.address && cvData.address.streetDetail) || "";
+
+        document.getElementById("toggleShowPhoto").checked = settings.showPhoto !== false;
+        document.getElementById("toggleShowMetrics").checked = settings.showBodyMetrics !== false;
+        document.getElementById("toggleShowRefs").checked = Boolean(settings.showReferences);
+
+        populateStaticDropdowns();
+      }
+
+      function renderExperienceTable() {
+        const tbody = document.getElementById("experienceTableBody");
+        if (!cvData.experience.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center text-xs text-slate-400 py-5">${escapeAttr(CVI18n.t("emptyRows"))}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = cvData.experience
+          .map(
+            (exp, idx) => `
+          <tr data-exp-idx="${idx}">
+            <td><input type="text" class="form-input" data-exp-field="role" value="${escapeAttr(exp.role)}" placeholder="Operations Supervisor" /></td>
+            <td><input type="text" class="form-input" data-exp-field="company" value="${escapeAttr(exp.company)}" placeholder="Company Name" /></td>
+            <td><input type="text" class="form-input" data-exp-field="period" value="${escapeAttr(exp.period)}" placeholder="2022–2025" /></td>
+            <td><input type="text" class="form-input" data-exp-field="location" value="${escapeAttr(exp.location)}" placeholder="Pailin" /></td>
+            <td><textarea rows="2" class="form-textarea" data-exp-field="highlights" placeholder="One achievement per line...">${escapeAttr(exp.highlights)}</textarea></td>
+            <td>
+              <div class="flex items-center gap-1 pt-0.5">
+                <button type="button" data-exp-move="-1" title="Move up" class="w-6 h-6 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[10px] ${idx === 0 ? "opacity-30 pointer-events-none" : ""}"><i class="fa-solid fa-arrow-up"></i></button>
+                <button type="button" data-exp-move="1" title="Move down" class="w-6 h-6 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[10px] ${idx === cvData.experience.length - 1 ? "opacity-30 pointer-events-none" : ""}"><i class="fa-solid fa-arrow-down"></i></button>
+                <button type="button" data-exp-del title="Delete" class="w-6 h-6 rounded bg-rose-50 dark:bg-rose-950/50 text-rose-600 hover:bg-rose-100 text-[10px]"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>`
+          )
+          .join("");
+
+        tbody.querySelectorAll("tr[data-exp-idx]").forEach((tr) => {
+          const idx = Number(tr.getAttribute("data-exp-idx"));
+          tr.querySelectorAll("[data-exp-field]").forEach((inp) => {
+            inp.addEventListener("input", () => {
+              const field = inp.getAttribute("data-exp-field");
+              cvData.experience[idx][field] = inp.value;
+              scheduleSave();
+              renderPreview();
+            });
+          });
+          tr.querySelectorAll("[data-exp-move]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const dir = Number(btn.getAttribute("data-exp-move"));
+              const target = idx + dir;
+              if (target < 0 || target >= cvData.experience.length) return;
+              const tmp = cvData.experience[idx];
+              cvData.experience[idx] = cvData.experience[target];
+              cvData.experience[target] = tmp;
+              scheduleSave();
+              renderExperienceTable();
+              renderPreview();
+            });
+          });
+          const del = tr.querySelector("[data-exp-del]");
+          if (del) {
+            del.addEventListener("click", () => {
+              cvData.experience.splice(idx, 1);
+              scheduleSave();
+              renderExperienceTable();
+              renderPreview();
+            });
+          }
+        });
+      }
+
+      function renderEducationTable() {
+        const tbody = document.getElementById("educationTableBody");
+        if (!cvData.education.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center text-xs text-slate-400 py-5">${escapeAttr(CVI18n.t("emptyRows"))}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = cvData.education
+          .map(
+            (edu, idx) => `
+          <tr data-edu-idx="${idx}">
+            <td><select class="form-select" data-edu-field="degree">${buildOptionsHtml(CVModel.EDUCATION_DEGREES, edu.degree)}</select></td>
+            <td><input type="text" class="form-input" data-edu-field="school" value="${escapeAttr(edu.school)}" placeholder="School / University" /></td>
+            <td><input type="text" class="form-input" data-edu-field="period" value="${escapeAttr(edu.period)}" placeholder="Graduated" /></td>
+            <td><input type="text" class="form-input" data-edu-field="location" value="${escapeAttr(edu.location)}" placeholder="Province" /></td>
+            <td><input type="text" class="form-input" data-edu-field="details" value="${escapeAttr(edu.details)}" placeholder="Details..." /></td>
+            <td>
+              <button type="button" data-edu-del title="Delete" class="w-7 h-7 rounded bg-rose-50 dark:bg-rose-950/50 text-rose-600 hover:bg-rose-100 text-xs mt-0.5"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`
+          )
+          .join("");
+
+        tbody.querySelectorAll("tr[data-edu-idx]").forEach((tr) => {
+          const idx = Number(tr.getAttribute("data-edu-idx"));
+          tr.querySelectorAll("[data-edu-field]").forEach((el) => {
+            const evt = el.tagName === "SELECT" ? "change" : "input";
+            el.addEventListener(evt, () => {
+              cvData.education[idx][el.getAttribute("data-edu-field")] = el.value;
+              scheduleSave();
+              renderPreview();
+            });
+          });
+          tr.querySelector("[data-edu-del]").addEventListener("click", () => {
+            cvData.education.splice(idx, 1);
+            scheduleSave();
+            renderEducationTable();
+            renderPreview();
+          });
+        });
+      }
+
+      function renderLanguagesTable() {
+        const tbody = document.getElementById("languagesTableBody");
+        if (!cvData.languages.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center text-xs text-slate-400 py-5">${escapeAttr(CVI18n.t("emptyRows"))}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = cvData.languages
+          .map(
+            (row, idx) => `
+          <tr data-lng-idx="${idx}">
+            <td><select class="form-select" data-lng-field="language">${buildOptionsHtml(CVModel.LANGUAGES, row.language)}</select></td>
+            <td><select class="form-select" data-lng-field="speaking">${buildOptionsHtml(CVModel.PROFICIENCY_LEVELS, row.speaking)}</select></td>
+            <td><select class="form-select" data-lng-field="writing">${buildOptionsHtml(CVModel.PROFICIENCY_LEVELS, row.writing)}</select></td>
+            <td><select class="form-select" data-lng-field="reading">${buildOptionsHtml(CVModel.PROFICIENCY_LEVELS, row.reading)}</select></td>
+            <td><select class="form-select" data-lng-field="understanding">${buildOptionsHtml(CVModel.PROFICIENCY_LEVELS, row.understanding)}</select></td>
+            <td>
+              <button type="button" data-lng-del title="Delete" class="w-7 h-7 rounded bg-rose-50 dark:bg-rose-950/50 text-rose-600 hover:bg-rose-100 text-xs mt-0.5"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>`
+          )
+          .join("");
+
+        tbody.querySelectorAll("tr[data-lng-idx]").forEach((tr) => {
+          const idx = Number(tr.getAttribute("data-lng-idx"));
+          tr.querySelectorAll("select[data-lng-field]").forEach((sel) => {
+            sel.addEventListener("change", () => {
+              cvData.languages[idx][sel.getAttribute("data-lng-field")] = sel.value;
+              scheduleSave();
+              renderPreview();
+            });
+          });
+          tr.querySelector("[data-lng-del]").addEventListener("click", () => {
+            cvData.languages.splice(idx, 1);
+            scheduleSave();
+            renderLanguagesTable();
+            renderPreview();
+          });
+        });
+      }
+
+      function renderSkillsList() {
+        const container = document.getElementById("skillsList");
+        if (!cvData.skills.length) {
+          container.innerHTML = `<div class="text-center text-xs text-slate-400 py-3">${escapeAttr(CVI18n.t("emptyRows"))}</div>`;
+          return;
+        }
+        container.innerHTML = cvData.skills
+          .map(
+            (sk, idx) => `
+          <div class="grid grid-cols-[1fr_140px_auto] gap-2 items-center" data-sk-idx="${idx}">
+            <input type="text" class="form-input" data-sk-field="name" value="${escapeAttr(sk.name)}" placeholder="Skill name..." />
+            <select class="form-select" data-sk-field="level">${buildOptionsHtml(CVModel.SKILL_LEVELS, sk.level)}</select>
+            <button type="button" data-sk-del title="Delete" class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 hover:bg-rose-100 text-xs"><i class="fa-solid fa-trash"></i></button>
+          </div>`
+          )
+          .join("");
+
+        container.querySelectorAll("[data-sk-idx]").forEach((row) => {
+          const idx = Number(row.getAttribute("data-sk-idx"));
+          row.querySelectorAll("[data-sk-field]").forEach((el) => {
+            const evt = el.tagName === "SELECT" ? "change" : "input";
+            el.addEventListener(evt, () => {
+              cvData.skills[idx][el.getAttribute("data-sk-field")] = el.value;
+              scheduleSave();
+              renderPreview();
+            });
+          });
+          row.querySelector("[data-sk-del]").addEventListener("click", () => {
+            cvData.skills.splice(idx, 1);
+            scheduleSave();
+            renderSkillsList();
+            renderPreview();
+          });
+        });
+      }
+
+      function renderInterestsChips() {
+        const wrap = document.getElementById("interestsChips");
+        if (!cvData.interests.length) {
+          wrap.innerHTML = `<span class="text-xs text-slate-400">${escapeAttr(CVI18n.t("emptyRows"))}</span>`;
+          return;
+        }
+        wrap.innerHTML = cvData.interests
+          .map(
+            (it, idx) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+            ${escapeAttr(it)}
+            <button type="button" data-int-del="${idx}" class="hover:text-rose-950 dark:hover:text-white"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+          </span>`
+          )
+          .join("");
+        wrap.querySelectorAll("[data-int-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            cvData.interests.splice(Number(btn.getAttribute("data-int-del")), 1);
+            scheduleSave();
+            renderInterestsChips();
+            renderPreview();
+          });
+        });
+      }
+
+      function renderReferencesList() {
+        const wrap = document.getElementById("referencesList");
+        if (!cvData.references.length) {
+          wrap.innerHTML = `<div class="text-center text-xs text-slate-400 py-3">${escapeAttr(CVI18n.t("emptyRows"))}</div>`;
+          return;
+        }
+        wrap.innerHTML = cvData.references
+          .map(
+            (ref, idx) => `
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700" data-ref-idx="${idx}">
+            <input type="text" class="form-input" data-ref-field="name" value="${escapeAttr(ref.name)}" placeholder="Name / Available upon request" />
+            <input type="text" class="form-input" data-ref-field="position" value="${escapeAttr(ref.position)}" placeholder="Position" />
+            <button type="button" data-ref-del class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-600 hover:bg-rose-100 text-xs"><i class="fa-solid fa-trash"></i></button>
+            <input type="text" class="form-input" data-ref-field="company" value="${escapeAttr(ref.company)}" placeholder="Company" />
+            <input type="text" class="form-input sm:col-span-2" data-ref-field="contact" value="${escapeAttr(ref.contact)}" placeholder="Phone / Email" />
+          </div>`
+          )
+          .join("");
+        wrap.querySelectorAll("[data-ref-idx]").forEach((row) => {
+          const idx = Number(row.getAttribute("data-ref-idx"));
+          row.querySelectorAll("[data-ref-field]").forEach((el) => {
+            el.addEventListener("input", () => {
+              cvData.references[idx][el.getAttribute("data-ref-field")] = el.value;
+              scheduleSave();
+              renderPreview();
+            });
+          });
+          row.querySelector("[data-ref-del]").addEventListener("click", () => {
+            cvData.references.splice(idx, 1);
+            scheduleSave();
+            renderReferencesList();
+            renderPreview();
+          });
+        });
+      }
+
+      function initGeoSelects() {
+        const uiLang = CVI18n.getLang();
+        addrCtrl = CambodiaGeo.createCascadingSelects({
+          provinceEl: document.getElementById("addrProvince"),
+          districtEl: document.getElementById("addrDistrict"),
+          communeEl: document.getElementById("addrCommune"),
+          villageEl: document.getElementById("addrVillage"),
+          uiLang,
+          onChange: (val) => {
+            cvData.address = {
+              ...val,
+              streetDetail: cvData.address ? cvData.address.streetDetail || "" : ""
+            };
+            scheduleSave();
+            renderPreview();
+          }
+        });
+        pobCtrl = CambodiaGeo.createCascadingSelects({
+          provinceEl: document.getElementById("pobProvince"),
+          districtEl: document.getElementById("pobDistrict"),
+          communeEl: document.getElementById("pobCommune"),
+          villageEl: document.getElementById("pobVillage"),
+          uiLang,
+          onChange: (val) => {
+            cvData.placeOfBirth = { ...val };
+            scheduleSave();
+            renderPreview();
+          }
+        });
+        addrCtrl.setValue(cvData.address);
+        pobCtrl.setValue(cvData.placeOfBirth);
+      }
+
+      function hydrateAll() {
+        populateToolbar();
+        hydratePersonalForm();
+        if (addrCtrl) addrCtrl.setValue(cvData.address);
+        if (pobCtrl) pobCtrl.setValue(cvData.placeOfBirth);
+        renderExperienceTable();
+        renderEducationTable();
+        renderLanguagesTable();
+        renderSkillsList();
+        renderInterestsChips();
+        renderReferencesList();
+        renderPreview();
+      }
+
+      // Wire accordion toggles
+      document.querySelectorAll("[data-toggle-section]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.getAttribute("data-toggle-section"));
+          const chev = btn.querySelector(".fa-chevron-down");
+          if (!target) return;
+          target.classList.toggle("hidden");
+          if (chev) chev.classList.toggle("-rotate-90");
+        });
+      });
+
+      // Wire scalar fields
+      document.querySelectorAll("[data-field]").forEach((el) => {
+        const evt = el.tagName === "SELECT" || el.type === "date" ? "change" : "input";
+        el.addEventListener(evt, () => {
+          cvData[el.getAttribute("data-field")] = el.value;
+          if (el.id === "inpSummary") {
+            document.getElementById("summaryCharCount").textContent = String(el.value.length);
+          }
+          scheduleSave();
+          renderPreview();
+        });
+      });
+
+      document.getElementById("addrStreet").addEventListener("input", (e) => {
+        cvData.address = cvData.address || {};
+        cvData.address.streetDetail = e.target.value;
+        scheduleSave();
+        renderPreview();
+      });
+
+      // Photo upload & toggles
+      document.getElementById("photoFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          cvData.photoDataUrl = await CVModel.compressPhotoFile(file, 360);
+          scheduleSave();
+          renderPreview();
+        } catch (_) {
+          showToast(CVI18n.t("toastPhotoTooBig"), true);
+        }
+        e.target.value = "";
+      });
+      document.getElementById("btnRemovePhoto").addEventListener("click", () => {
+        cvData.photoDataUrl = "";
+        scheduleSave();
+        renderPreview();
+      });
+      document.getElementById("toggleShowPhoto").addEventListener("change", (e) => {
+        settings.showPhoto = e.target.checked;
+        CVModel.saveSettings(settings);
+        renderPreview();
+      });
+      document.getElementById("toggleShowMetrics").addEventListener("change", (e) => {
+        settings.showBodyMetrics = e.target.checked;
+        CVModel.saveSettings(settings);
+        renderPreview();
+      });
+      document.getElementById("toggleShowRefs").addEventListener("change", (e) => {
+        settings.showReferences = e.target.checked;
+        CVModel.saveSettings(settings);
+        renderPreview();
+      });
+
+      // Add Row buttons
+      document.getElementById("btnAddExperience").addEventListener("click", () => {
+        cvData.experience.push({ id: CVModel.uid("exp"), role: "", company: "", period: "", location: "", highlights: "" });
+        scheduleSave();
+        renderExperienceTable();
+        renderPreview();
+      });
+      document.getElementById("btnAddEducation").addEventListener("click", () => {
+        cvData.education.push({ id: CVModel.uid("edu"), degree: "Bachelor's Degree", school: "", period: "", location: "", details: "" });
+        scheduleSave();
+        renderEducationTable();
+        renderPreview();
+      });
+      document.getElementById("btnAddLanguage").addEventListener("click", () => {
+        cvData.languages.push({ id: CVModel.uid("lng"), language: "English", speaking: "Good", writing: "Good", reading: "Good", understanding: "Good" });
+        scheduleSave();
+        renderLanguagesTable();
+        renderPreview();
+      });
+      document.getElementById("btnAddSkill").addEventListener("click", () => {
+        cvData.skills.push({ id: CVModel.uid("sk"), name: "", level: "Good" });
+        scheduleSave();
+        renderSkillsList();
+        renderPreview();
+      });
+      document.getElementById("btnAddInterest").addEventListener("click", () => {
+        const customEl = document.getElementById("inpCustomInterest");
+        const selEl = document.getElementById("selPresetInterest");
+        const val = (customEl.value.trim() || selEl.value.trim());
+        if (!val) return;
+        if (!cvData.interests.includes(val)) {
+          cvData.interests.push(val);
+          scheduleSave();
+          renderInterestsChips();
+          renderPreview();
+        }
+        customEl.value = "";
+        selEl.value = "";
+      });
+      document.getElementById("selPresetInterest").addEventListener("change", (e) => {
+        const val = e.target.value.trim();
+        if (!val) return;
+        if (!cvData.interests.includes(val)) {
+          cvData.interests.push(val);
+          scheduleSave();
+          renderInterestsChips();
+          renderPreview();
+        }
+        e.target.value = "";
+      });
+      document.getElementById("btnAddReference").addEventListener("click", () => {
+        cvData.references.push({ id: CVModel.uid("ref"), name: "", position: "", company: "", contact: "" });
+        settings.showReferences = true;
+        document.getElementById("toggleShowRefs").checked = true;
+        CVModel.saveSettings(settings);
+        scheduleSave();
+        renderReferencesList();
+        renderPreview();
+      });
+
+      // Toolbar Controls
+      document.getElementById("toolbarTemplateSelect").addEventListener("change", (e) => switchTemplate(e.target.value));
+      document.getElementById("toolbarDocLang").addEventListener("change", (e) => {
+        settings.docLang = e.target.value;
+        CVModel.saveSettings(settings);
+        renderPreview();
+      });
+      document.getElementById("accentCustomInput").addEventListener("input", (e) => {
+        settings.accentColor = e.target.value;
+        CVModel.saveSettings(settings);
+        populateToolbar();
+        renderPreview();
+      });
+
+      // Export / Import / Data Menu
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        CVModel.saveData(cvData);
+        CVModel.exportBackup();
+        showToast(CVI18n.t("toastExported"));
+      });
+      document.getElementById("btnImportJson").addEventListener("click", () => {
+        document.getElementById("importJsonInput").click();
+      });
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const res = CVModel.importBackup(String(reader.result || ""));
+            cvData = res.data;
+            settings = res.settings;
+            hydrateAll();
+            showToast(CVI18n.t("toastImported"));
+          } catch (err) {
+            showToast(CVI18n.t("toastImportError") + err.message, true);
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      const dataMenuPopup = document.getElementById("dataMenuPopup");
+      document.getElementById("btnDataMenu").addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isHidden = dataMenuPopup.classList.toggle("hidden");
+        if (!isHidden) {
+          const btnRect = e.currentTarget.getBoundingClientRect();
+          if (btnRect.right < 256) {
+            dataMenuPopup.classList.remove("right-0");
+            dataMenuPopup.classList.add("left-0");
+          } else {
+            dataMenuPopup.classList.remove("left-0");
+            dataMenuPopup.classList.add("right-0");
+          }
+        }
+      });
+      document.addEventListener("click", () => dataMenuPopup.classList.add("hidden"));
+
+      document.getElementById("btnResetSample").addEventListener("click", () => {
+        if (!window.confirm(CVI18n.t("confirmResetSample"))) return;
+        cvData = CVModel.resetToSample();
+        hydrateAll();
+        showToast(CVI18n.t("toastSampleLoaded"));
+      });
+      document.getElementById("btnClearBlank").addEventListener("click", () => {
+        if (!window.confirm(CVI18n.t("confirmClearBlank"))) return;
+        cvData = CVModel.resetToBlank();
+        hydrateAll();
+        showToast(CVI18n.t("toastCleared"));
+      });
+
+      // Print & Direct PDF Download
+      document.getElementById("btnPrintPdf").addEventListener("click", () => {
+        CVModel.saveData(cvData);
+        window.print();
+      });
+
+      document.getElementById("btnDownloadPdf").addEventListener("click", async () => {
+        CVModel.saveData(cvData);
+        if (typeof window.html2pdf !== "function") {
+          window.print();
+          return;
+        }
+        const btn = document.getElementById("btnDownloadPdf");
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span class="hidden sm:inline">${CVI18n.t("generatingPdf")}</span>`;
+
+        // Render an unscaled off-screen A4 clone for clean PDF capture
+        const holder = document.createElement("div");
+        holder.style.position = "fixed";
+        holder.style.left = "-99999px";
+        holder.style.top = "0";
+        holder.style.width = "210mm";
+        holder.style.background = "#ffffff";
+        holder.innerHTML = CVTemplates.render(settings.templateId, cvData, settings, { showPageFold: false });
+        document.body.appendChild(holder);
+        const sheet = holder.querySelector(".a4-sheet");
+        sheet.style.boxShadow = "none";
+        sheet.style.transform = "none";
+
+        const slug = (cvData.fullName || "cv").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "cv";
+        try {
+          await window
+            .html2pdf()
+            .set({
+              margin: 0,
+              filename: `${slug}-A4-CV.pdf`,
+              image: { type: "jpeg", quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+            })
+            .from(sheet)
+            .save();
+        } catch (_) {
+          window.print();
+        } finally {
+          holder.remove();
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      });
+
+      // Zoom controls
+      document.querySelectorAll(".zoom-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          zoomMode = btn.getAttribute("data-zoom");
+          document.querySelectorAll(".zoom-btn").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "zoom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white"
+              : "zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700";
+          });
+          scaleLivePreview();
+        });
+      });
+
+      // Mobile Edit / Preview Tabs
+      const mobileEdit = document.getElementById("mobileTabEdit");
+      const mobilePrev = document.getElementById("mobileTabPreview");
+      const editorPanel = document.getElementById("editorPanel");
+      const previewPanel = document.getElementById("previewPanel");
+
+      mobileEdit.addEventListener("click", () => {
+        editorPanel.classList.remove("hidden");
+        previewPanel.classList.add("hidden");
+        previewPanel.classList.remove("flex");
+        mobileEdit.className = "py-2 rounded-xl text-xs font-bold bg-violet-600 text-white";
+        mobilePrev.className = "py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+      });
+      mobilePrev.addEventListener("click", () => {
+        editorPanel.classList.add("hidden");
+        previewPanel.classList.remove("hidden");
+        previewPanel.classList.add("flex");
+        mobilePrev.className = "py-2 rounded-xl text-xs font-bold bg-violet-600 text-white";
+        mobileEdit.className = "py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300";
+        requestAnimationFrame(scaleLivePreview);
+      });
+
+      // Language & Theme toggles
+      document.getElementById("language-btn").addEventListener("click", () => {
+        const next = CVI18n.getLang() === "km" ? "en" : "km";
+        CVI18n.applyUiText(next);
+        if (addrCtrl) addrCtrl.setUiLang(next);
+        if (pobCtrl) pobCtrl.setUiLang(next);
+        hydrateAll();
+      });
+      document.getElementById("theme-btn").addEventListener("click", () => {
+        const next = CVI18n.getTheme() === "dark" ? "light" : "dark";
+        CVI18n.setTheme(next);
+        CVI18n.applyUiText(CVI18n.getLang());
+      });
+
+      function syncHeaderHeight() {
+        const hdr = document.querySelector("header");
+        if (hdr) {
+          document.documentElement.style.setProperty("--hdr-h", `${hdr.offsetHeight}px`);
+        }
+      }
+
+      // Observe preview container resizes for crisp A4 scaling
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(() => {
+          syncHeaderHeight();
+          if (zoomMode === "fit") scaleLivePreview();
+        });
+        ro.observe(document.getElementById("previewStage"));
+        const hdr = document.querySelector("header");
+        if (hdr) ro.observe(hdr);
+      }
+      window.addEventListener("resize", () => {
+        syncHeaderHeight();
+        if (zoomMode === "fit") scaleLivePreview();
+      });
+
+      // Initialize
+      syncHeaderHeight();
+      CVI18n.applyTheme();
+      CVI18n.applyUiText(CVI18n.getLang());
+      initGeoSelects();
+      hydrateAll();
+    })();
+  </script>
+</body>
+</html>
