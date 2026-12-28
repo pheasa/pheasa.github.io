@@ -1,68 +1,15 @@
 /**
- * 5 Modern A4 CV Templates sharing the exact same CVModel schema.
+ * Composable 12-Engine A4 CV Template Renderer
+ * Renders all 100 world-inspired templates from window.CV_TEMPLATE_CATALOG.
  */
 (function (global) {
   "use strict";
 
   const A4_PX_WIDTH = 793.7; // 210mm @ 96dpi
-
-  const LIST = [
-    {
-      id: "modern-sidebar",
-      name: { en: "Nordic Executive Sidebar", km: "ទំនើបមានរបារចំហៀង" },
-      description: {
-        en: "Dark slate sidebar with bold accent line, contact badges, skill bars, and a clean timeline layout.",
-        km: "របារចំហៀងពណ៌ងងឹតបែបទំនើប មានក្រាហ្វជំនាញ និងបទពិសោធន៍ជា Timeline។"
-      },
-      category: "Modern",
-      badges: ["2-Column", "Photo / Monogram", "A4"],
-      defaultAccent: "#2563eb"
-    },
-    {
-      id: "executive-header",
-      name: { en: "Metropolitan Banner", km: "បដាប្រតិបត្តិទំនើប" },
-      description: {
-        en: "Full-width gradient hero banner, crisp contact bar, and balanced 2-column executive summary.",
-        km: "ក្បាល CV ពេញទទឹងបែបអ្នកគ្រប់គ្រង ជាមួយប្លង់ពីរជួរឈរស្អាតភ្នែក។"
-      },
-      category: "Executive",
-      badges: ["Banner", "2-Column", "A4"],
-      defaultAccent: "#0f766e"
-    },
-    {
-      id: "minimal-editorial",
-      name: { en: "Swiss Editorial Minimal", km: "សាមញ្ញបែបវិចារណកថា" },
-      description: {
-        en: "High-whitespace single-column typography with serif masthead and crisp horizontal section rules.",
-        km: "រចនាសាមញ្ញថ្លៃថ្នូរ ផ្តោតលើអក្សរ និងភាពងាយអានបំផុត។"
-      },
-      category: "Minimal",
-      badges: ["1-Column", "Editorial", "A4"],
-      defaultAccent: "#4f46e5"
-    },
-    {
-      id: "creative-accent",
-      name: { en: "Modern Split Cards", km: "កាតទំនើបបែងចែក" },
-      description: {
-        en: "Top accent ribbon with clean rounded cards, contact pills, skill meters, and structured language badges.",
-        km: "រចនាជាទម្រង់កាតស្អាតទាន់សម័យ មានពណ៌រំលេច និងតារាងភាសាជាស្លាក។"
-      },
-      category: "Modern",
-      badges: ["Card Grid", "Creative", "A4"],
-      defaultAccent: "#be123c"
-    },
-    {
-      id: "corporate-grid",
-      name: { en: "Corporate Structured A4", km: "ក្រុមហ៊ុនមានតារាងច្បាស់" },
-      description: {
-        en: "ATS-friendly structured tables for personal details, work experience, education, and languages.",
-        km: "ទម្រង់តារាងច្បាស់លាស់ សមស្របសម្រាប់ក្រុមហ៊ុនធំៗ និងងាយស្រួលអាន។"
-      },
-      category: "Corporate",
-      badges: ["ATS-Ready", "Tables", "A4"],
-      defaultAccent: "#1e293b"
-    }
-  ];
+  const A4_PX_HEIGHT = 1122.5; // 297mm @ 96dpi
+  const LIST = Array.isArray(global.CV_TEMPLATE_CATALOG) ? global.CV_TEMPLATE_CATALOG : [];
+  const REGIONS = Array.isArray(global.CV_TEMPLATE_REGIONS) ? global.CV_TEMPLATE_REGIONS : [];
+  const ENGINE_LABELS = Array.isArray(global.CV_ENGINE_LABELS) ? global.CV_ENGINE_LABELS : [];
 
   function getById(id) {
     return LIST.find((t) => t.id === id) || LIST[0];
@@ -119,13 +66,84 @@
     return /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(dataUrl) ? dataUrl : "";
   }
 
-  function renderAvatar(data, settings, extraClass) {
-    if (!settings.showPhoto) return "";
-    const photo = safePhotoUrl(data.photoDataUrl);
+  function renderAvatar(ctx, spec, onDark) {
+    if (!ctx.settings.showPhoto) return "";
+    const shapeCls = `av-${spec.avatarShape || "rounded"}`;
+    const darkCls = onDark ? " on-dark" : "";
+    const photo = safePhotoUrl(ctx.data.photoDataUrl);
     if (photo) {
-      return `<div class="cv-avatar ${extraClass}"><img src="${photo}" alt="${escapeHtml(data.fullName || "Profile")}" /></div>`;
+      return `<div class="cv-avatar ${shapeCls}${darkCls}"><img src="${photo}" alt="${escapeHtml(ctx.data.fullName || "Profile")}" /></div>`;
     }
-    return `<div class="cv-avatar ${extraClass}"><span class="cv-monogram">${escapeHtml(getInitials(data.fullName))}</span></div>`;
+    return `<div class="cv-avatar ${shapeCls}${darkCls}"><span>${escapeHtml(getInitials(ctx.data.fullName))}</span></div>`;
+  }
+
+  function renderNameHtml(name, headerStyle) {
+    const safeName = name || "Your Name";
+    if (headerStyle === "awesome-split") {
+      const parts = safeName.trim().split(/\s+/);
+      if (parts.length > 1) {
+        const last = parts.pop();
+        return `<span class="name-light">${escapeHtml(parts.join(" "))}</span> <span class="name-bold">${escapeHtml(last)}</span>`;
+      }
+    }
+    return escapeHtml(safeName);
+  }
+
+  function renderHeader(ctx, spec, opts) {
+    const onDark = Boolean(opts && opts.onDark);
+    const hideAvatar = Boolean(opts && opts.hideAvatar);
+    const hideContacts = Boolean(opts && opts.hideContacts);
+    const style = spec.headerStyle || "left";
+    const cls = `hdr-${style === "awesome-split" || style === "monogram-crest" || style === "diagonal" ? (style === "monogram-crest" ? "centered" : "split") : style}`;
+    const darkCls = onDark ? " on-dark" : "";
+
+    const crestHtml =
+      style === "monogram-crest"
+        ? `<div class="cv-monogram-crest${darkCls}">${escapeHtml(getInitials(ctx.data.fullName))}</div>`
+        : "";
+
+    const avatarHtml = hideAvatar ? "" : renderAvatar(ctx, spec, onDark);
+
+    const contactsHtml =
+      !hideContacts && ctx.contacts.length
+        ? `<div class="cv-contact-row${darkCls}">
+            ${ctx.contacts.map((c) => `<span><i class="${c.icon}"></i>${escapeHtml(c.value)}</span>`).join("")}
+          </div>`
+        : "";
+
+    const textBlock = `
+      <div style="flex:1;min-width:0;">
+        ${crestHtml}
+        <h1 class="cv-name${darkCls}">${renderNameHtml(ctx.data.fullName, style)}</h1>
+        ${ctx.data.position ? `<div class="cv-role${darkCls}">${escapeHtml(ctx.data.position)}</div>` : ""}
+        ${contactsHtml}
+      </div>
+    `;
+
+    if (style === "centered" || style === "monogram-crest") {
+      return `<header class="${cls}">${style === "monogram-crest" ? "" : avatarHtml ? `<div style="margin-bottom:7px;">${avatarHtml}</div>` : ""}${textBlock}</header>`;
+    }
+    if (style === "left") {
+      return `<header class="${cls}">${avatarHtml}${textBlock}</header>`;
+    }
+    return `<header class="${cls}">${textBlock}${avatarHtml}</header>`;
+  }
+
+  function renderSectionTitle(title, icon, spec, counterRef) {
+    const style = spec.sectionStyle || "underline";
+    const safeTitle = escapeHtml(title);
+    if (style === "numbered") {
+      counterRef.n += 1;
+      const numStr = String(counterRef.n).padStart(2, "0");
+      return `<div class="sec-h sh-numbered"><span class="sh-num">${numStr}.</span><span class="sh-lbl">${safeTitle}</span></div>`;
+    }
+    if (style === "bracket") {
+      return `<div class="sec-h sh-bracket"><span class="sh-lbl">// ${safeTitle}</span></div>`;
+    }
+    if (style === "icon-badge") {
+      return `<div class="sec-h sh-icon-badge"><i class="${icon}"></i><span class="sh-lbl">${safeTitle}</span></div>`;
+    }
+    return `<div class="sec-h sh-${style}"><span class="sh-lbl">${safeTitle}</span></div>`;
   }
 
   function renderHighlights(text) {
@@ -134,16 +152,14 @@
       .split(/\r?\n/)
       .map((l) => l.replace(/^[\s•\-\*]+/, "").trim())
       .filter(Boolean);
-    if (lines.length === 0) return "";
+    if (!lines.length) return "";
     return `<ul class="cv-highlights">${lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>`;
   }
 
   function pillClass(level) {
-    const high = ["Native", "Fluent", "Very Good"];
-    const low = ["Basic", "None", "Fair"];
-    if (high.includes(level)) return "cv-level-pill is-high";
-    if (low.includes(level)) return "cv-level-pill is-low";
-    return "cv-level-pill is-mid";
+    if (["Native", "Fluent", "Very Good"].includes(level)) return "cv-level-pill is-high";
+    if (["Basic", "None", "Fair"].includes(level)) return "cv-level-pill is-low";
+    return "cv-level-pill";
   }
 
   function buildContext(rawData, rawSettings) {
@@ -173,12 +189,6 @@
     if (settings.showBodyMetrics && data.height) personalMeta.push({ k: labels.height, v: `${data.height} cm` });
     if (settings.showBodyMetrics && data.weight) personalMeta.push({ k: labels.weight, v: `${data.weight} kg` });
 
-    const langLabel = (v) => fmt(global.CVModel.LANGUAGES, v);
-    const profLabel = (v) => fmt(global.CVModel.PROFICIENCY_LEVELS, v);
-    const skillLevelLabel = (v) => fmt(global.CVModel.SKILL_LEVELS, v);
-    const skillScore = (v) => score(global.CVModel.SKILL_LEVELS, v);
-    const degreeLabel = (v) => fmt(global.CVModel.EDUCATION_DEGREES, v);
-
     return {
       data,
       settings,
@@ -187,59 +197,360 @@
       pobText,
       contacts,
       personalMeta,
-      langLabel,
-      profLabel,
-      skillLevelLabel,
-      skillScore,
-      degreeLabel
+      langLabel: (v) => fmt(global.CVModel.LANGUAGES, v),
+      profLabel: (v) => fmt(global.CVModel.PROFICIENCY_LEVELS, v),
+      skillLevelLabel: (v) => fmt(global.CVModel.SKILL_LEVELS, v),
+      skillScore: (v) => score(global.CVModel.SKILL_LEVELS, v),
+      degreeLabel: (v) => fmt(global.CVModel.EDUCATION_DEGREES, v)
     };
   }
 
-  function renderLanguageMatrix(ctx, usePills) {
-    const { data, labels, langLabel, profLabel } = ctx;
-    if (!data.languages || data.languages.length === 0) return "";
-    const cell = (val) =>
-      usePills
-        ? `<span class="${pillClass(val)}">${escapeHtml(profLabel(val))}</span>`
-        : escapeHtml(profLabel(val));
-
+  function renderSummary(ctx, spec, counterRef) {
+    if (!ctx.data.summary) return "";
     return `
-      <table class="cv-lang-table">
-        <thead>
-          <tr>
-            <th>${escapeHtml(labels.language)}</th>
-            <th>${escapeHtml(labels.speaking)}</th>
-            <th>${escapeHtml(labels.writing)}</th>
-            <th>${escapeHtml(labels.reading)}</th>
-            <th>${escapeHtml(labels.understanding)}</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${data.languages
-            .map(
-              (row) => `
-            <tr>
-              <td style="font-weight:700;color:#0f172a;">${escapeHtml(langLabel(row.language))}</td>
-              <td>${cell(row.speaking)}</td>
-              <td>${cell(row.writing)}</td>
-              <td>${cell(row.reading)}</td>
-              <td>${cell(row.understanding)}</td>
-            </tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>
+      <section class="cv-avoid-break">
+        ${renderSectionTitle(ctx.labels.summary, "fa-solid fa-user", spec, counterRef)}
+        <p style="margin:0;color:#334155;font-size:8.6pt;line-height:1.48;">${escapeHtml(ctx.data.summary)}</p>
+      </section>
     `;
   }
 
-  function renderReferencesBlock(ctx, headingHtml) {
-    const { data, settings } = ctx;
-    if (!settings.showReferences || !data.references || data.references.length === 0) return "";
-    const items = data.references
+  function renderExperience(ctx, spec, counterRef) {
+    const list = ctx.data.experience;
+    if (!list || !list.length) return "";
+    const style = spec.expStyle || "timeline";
+    const heading = renderSectionTitle(ctx.labels.experience, "fa-solid fa-briefcase", spec, counterRef);
+
+    if (style === "table") {
+      return `
+        <section>
+          ${heading}
+          <table class="cv-data-table is-bordered">
+            <thead>
+              <tr>
+                <th style="width:16%;">${escapeHtml(ctx.labels.period)}</th>
+                <th style="width:29%;">${escapeHtml(ctx.labels.roleCompany)}</th>
+                <th>${escapeHtml(ctx.labels.highlights)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list
+                .map(
+                  (exp) => `
+                <tr class="cv-avoid-break">
+                  <td style="font-weight:700;color:var(--cv-accent-dark);">${escapeHtml(exp.period || "—")}</td>
+                  <td>
+                    <div style="font-weight:700;color:#0f172a;">${escapeHtml(exp.role)}</div>
+                    <div style="color:#475569;font-size:7.6pt;">${escapeHtml(exp.company)}</div>
+                    ${exp.location ? `<div style="color:#64748b;font-size:7.1pt;">${escapeHtml(exp.location)}</div>` : ""}
+                  </td>
+                  <td>${renderHighlights(exp.highlights)}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    if (style === "date-rail") {
+      return `
+        <section>
+          ${heading}
+          <div class="exp-date-rail">
+            ${list
+              .map(
+                (exp) => `
+              <div class="exp-item cv-avoid-break">
+                <div>
+                  <div class="exp-date-col">${escapeHtml(exp.period || "—")}</div>
+                  ${exp.location ? `<div class="exp-loc">${escapeHtml(exp.location)}</div>` : ""}
+                </div>
+                <div>
+                  <div class="cv-item-title">${escapeHtml(exp.role || "Position")} <span style="font-weight:500;color:#64748b;">— ${escapeHtml(exp.company)}</span></div>
+                  ${renderHighlights(exp.highlights)}
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    const wrapClass =
+      style === "cards" ? "exp-cards" : style === "accent-border" ? "exp-accent-border" : style === "clean-list" ? "exp-clean-list" : "exp-timeline";
+
+    return `
+      <section>
+        ${heading}
+        <div class="${wrapClass}">
+          ${list
+            .map(
+              (exp) => `
+            <div class="exp-item cv-avoid-break">
+              <div class="cv-item-head">
+                <span class="cv-item-title">${escapeHtml(exp.role || "Position")}</span>
+                ${exp.period ? `<span class="cv-period-badge">${escapeHtml(exp.period)}</span>` : ""}
+              </div>
+              <div class="cv-item-sub">${escapeHtml([exp.company, exp.location].filter(Boolean).join(" • "))}</div>
+              ${renderHighlights(exp.highlights)}
+            </div>`
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderEducation(ctx, spec, counterRef) {
+    const list = ctx.data.education;
+    if (!list || !list.length) return "";
+    const style = spec.expStyle || "clean-list";
+    const heading = renderSectionTitle(ctx.labels.education, "fa-solid fa-graduation-cap", spec, counterRef);
+
+    if (style === "table") {
+      return `
+        <section class="cv-avoid-break">
+          ${heading}
+          <table class="cv-data-table is-bordered">
+            <thead>
+              <tr>
+                <th style="width:16%;">${escapeHtml(ctx.labels.period)}</th>
+                <th style="width:44%;">${escapeHtml(ctx.labels.degreeSchool)}</th>
+                <th>${escapeHtml(ctx.labels.highlights)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list
+                .map(
+                  (edu) => `
+                <tr>
+                  <td style="font-weight:700;color:#334155;">${escapeHtml(edu.period || "—")}</td>
+                  <td>
+                    <div style="font-weight:700;color:#0f172a;">${escapeHtml(ctx.degreeLabel(edu.degree))}</div>
+                    <div style="color:#475569;font-size:7.6pt;">${escapeHtml([edu.school, edu.location].filter(Boolean).join(" • "))}</div>
+                  </td>
+                  <td style="color:#475569;">${escapeHtml(edu.details || "—")}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </section>
+      `;
+    }
+
+    if (style === "date-rail") {
+      return `
+        <section class="cv-avoid-break">
+          ${heading}
+          <div class="exp-date-rail">
+            ${list
+              .map(
+                (edu) => `
+              <div class="exp-item">
+                <div>
+                  <div class="exp-date-col">${escapeHtml(edu.period || "—")}</div>
+                  ${edu.location ? `<div class="exp-loc">${escapeHtml(edu.location)}</div>` : ""}
+                </div>
+                <div>
+                  <div class="cv-item-title">${escapeHtml(ctx.degreeLabel(edu.degree))}</div>
+                  <div class="cv-item-sub">${escapeHtml(edu.school)}</div>
+                  ${edu.details ? `<div style="font-size:7.9pt;color:#64748b;margin-top:1px;">${escapeHtml(edu.details)}</div>` : ""}
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    return `
+      <section class="cv-avoid-break">
+        ${heading}
+        ${list
+          .map(
+            (edu) => `
+          <div style="margin-bottom:6px;">
+            <div class="cv-item-head">
+              <span class="cv-item-title">${escapeHtml(ctx.degreeLabel(edu.degree))}</span>
+              ${edu.period ? `<span class="cv-period-badge">${escapeHtml(edu.period)}</span>` : ""}
+            </div>
+            <div class="cv-item-sub">${escapeHtml([edu.school, edu.location].filter(Boolean).join(" • "))}</div>
+            ${edu.details ? `<div style="font-size:7.9pt;color:#475569;margin-top:1.5px;">${escapeHtml(edu.details)}</div>` : ""}
+          </div>`
+          )
+          .join("")}
+      </section>
+    `;
+  }
+
+  function renderSkillsContent(ctx, spec, inSidebar) {
+    const items = (ctx.data.skills || []).filter((s) => s.name);
+    if (!items.length) return "";
+    const style = spec.skillStyle || "bars";
+    const wrapCls = inSidebar ? "sk-in-sb" : "";
+
+    if (style === "pills") {
+      return `<div class="${wrapCls}"><div class="sk-pills">${items
+        .map((s) => `<span class="sk-pill">${escapeHtml(s.name)}</span>`)
+        .join("")}</div></div>`;
+    }
+    if (style === "compact-inline") {
+      return `<div class="${wrapCls}"><p class="sk-inline" style="margin:0;">${items
+        .map((s) => `<strong>${escapeHtml(s.name)}</strong> <span style="opacity:0.7;">(${escapeHtml(ctx.skillLevelLabel(s.level))})</span>`)
+        .join(" &nbsp;•&nbsp; ")}</p></div>`;
+    }
+    if (style === "grid-cards") {
+      return `<div class="${wrapCls}"><div class="sk-grid-cards">${items
+        .map(
+          (s) =>
+            `<div class="sk-grid-card"><span style="font-weight:600;">${escapeHtml(s.name)}</span><span style="opacity:0.72;font-size:6.9pt;">${escapeHtml(ctx.skillLevelLabel(s.level))}</span></div>`
+        )
+        .join("")}</div></div>`;
+    }
+    if (style === "dots") {
+      return `<div class="${wrapCls}">${items
+        .map((s) => {
+          const filled = Math.max(1, Math.min(5, Math.round(ctx.skillScore(s.level) / 20)));
+          const dots = [1, 2, 3, 4, 5].map((n) => `<span class="sk-dot${n <= filled ? " on" : ""}"></span>`).join("");
+          return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5.5px;font-size:7.7pt;"><span style="${inSidebar ? "color:var(--sb-fg);" : "color:#0f172a;font-weight:600;"}">${escapeHtml(s.name)}</span><span class="sk-dots">${dots}</span></div>`;
+        })
+        .join("")}</div>`;
+    }
+
+    const thinCls = style === "progress-thin" ? " sk-thin" : "";
+    return `<div class="${wrapCls}${thinCls}">${items
+      .map(
+        (s) => `
+      <div style="margin-bottom:6px;">
+        <div class="sk-top">
+          <span>${escapeHtml(s.name)}</span>
+          <span>${escapeHtml(ctx.skillLevelLabel(s.level))}</span>
+        </div>
+        <div class="sk-bar-track"><div class="sk-bar-fill" style="width:${ctx.skillScore(s.level)}%;"></div></div>
+      </div>`
+      )
+      .join("")}</div>`;
+  }
+
+  function renderSkillsSection(ctx, spec, counterRef) {
+    if (!ctx.data.skills || !ctx.data.skills.length) return "";
+    return `<section class="cv-avoid-break">${renderSectionTitle(ctx.labels.skills, "fa-solid fa-bolt", spec, counterRef)}${renderSkillsContent(ctx, spec, false)}</section>`;
+  }
+
+  function renderLanguagesSection(ctx, spec, counterRef) {
+    const list = ctx.data.languages;
+    if (!list || !list.length) return "";
+    const style = spec.langStyle || "matrix-pills";
+    const heading = renderSectionTitle(ctx.labels.languages, "fa-solid fa-language", spec, counterRef);
+
+    if (style === "compact-cards") {
+      return `
+        <section class="cv-avoid-break">
+          ${heading}
+          <div class="cv-lang-cards">
+            ${list
+              .map(
+                (r) => `
+              <div class="cv-lang-card">
+                <div class="cv-lang-card-name">${escapeHtml(ctx.langLabel(r.language))}</div>
+                <div class="cv-lang-card-grid">
+                  <span>${escapeHtml(ctx.labels.speaking)}:</span><strong>${escapeHtml(ctx.profLabel(r.speaking))}</strong>
+                  <span>${escapeHtml(ctx.labels.writing)}:</span><strong>${escapeHtml(ctx.profLabel(r.writing))}</strong>
+                  <span>${escapeHtml(ctx.labels.reading)}:</span><strong>${escapeHtml(ctx.profLabel(r.reading))}</strong>
+                  <span>${escapeHtml(ctx.labels.understanding)}:</span><strong>${escapeHtml(ctx.profLabel(r.understanding))}</strong>
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    const usePills = style === "matrix-pills";
+    const tableCls = `cv-data-table is-lang${style === "matrix-bordered" ? " is-bordered" : ""}${style === "matrix-shaded" ? " is-shaded" : ""}`;
+    const cell = (val) => (usePills ? `<span class="${pillClass(val)}">${escapeHtml(ctx.profLabel(val))}</span>` : escapeHtml(ctx.profLabel(val)));
+
+    return `
+      <section class="cv-avoid-break">
+        ${heading}
+        <table class="${tableCls}">
+          <thead>
+            <tr>
+              <th>${escapeHtml(ctx.labels.language)}</th>
+              <th>${escapeHtml(ctx.labels.speaking)}</th>
+              <th>${escapeHtml(ctx.labels.writing)}</th>
+              <th>${escapeHtml(ctx.labels.reading)}</th>
+              <th>${escapeHtml(ctx.labels.understanding)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list
+              .map(
+                (r) => `
+              <tr>
+                <td style="font-weight:700;color:#0f172a;">${escapeHtml(ctx.langLabel(r.language))}</td>
+                <td>${cell(r.speaking)}</td>
+                <td>${cell(r.writing)}</td>
+                <td>${cell(r.reading)}</td>
+                <td>${cell(r.understanding)}</td>
+              </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </section>
+    `;
+  }
+
+  function renderPersonalSection(ctx, spec, counterRef, useTable) {
+    if (!ctx.personalMeta.length && !ctx.addrText) return "";
+    const heading = renderSectionTitle(ctx.labels.personal, "fa-solid fa-id-card", spec, counterRef);
+
+    if (useTable) {
+      const cells = ctx.personalMeta.map(
+        (m) => `<div class="cv-info-pair"><div class="cv-info-k">${escapeHtml(m.k)}</div><div class="cv-info-v">${escapeHtml(m.v)}</div></div>`
+      );
+      if (ctx.addrText) {
+        cells.push(`<div class="cv-info-pair span-2"><div class="cv-info-k">${escapeHtml(ctx.labels.address)}</div><div class="cv-info-v">${escapeHtml(ctx.addrText)}</div></div>`);
+      }
+      return `<section class="cv-avoid-break">${heading}<div class="cv-info-table">${cells.join("")}</div></section>`;
+    }
+
+    return `
+      <section class="cv-avoid-break">
+        ${heading}
+        <div class="cv-meta-grid">
+          ${ctx.personalMeta
+            .map((m) => `<div><span class="cv-meta-cell-k">${escapeHtml(m.k)}</span><span class="cv-meta-cell-v">${escapeHtml(m.v)}</span></div>`)
+            .join("")}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderInterestsSection(ctx, spec, counterRef) {
+    if (!ctx.data.interests || !ctx.data.interests.length) return "";
+    return `
+      <section class="cv-avoid-break">
+        ${renderSectionTitle(ctx.labels.interests, "fa-solid fa-heart", spec, counterRef)}
+        <div>${ctx.data.interests.map((it) => `<span class="cv-chip">${escapeHtml(it)}</span>`).join("")}</div>
+      </section>
+    `;
+  }
+
+  function renderReferencesSection(ctx, spec, counterRef) {
+    if (!ctx.settings.showReferences || !ctx.data.references || !ctx.data.references.length) return "";
+    const items = ctx.data.references
       .filter((r) => r.name || r.company || r.contact)
       .map(
         (r) => `
-        <div style="font-size:8.2pt;margin-bottom:5px;">
+        <div style="font-size:8pt;margin-bottom:4px;">
           <div style="font-weight:700;color:#0f172a;">${escapeHtml(r.name)}</div>
           ${r.position || r.company ? `<div style="color:#475569;">${escapeHtml([r.position, r.company].filter(Boolean).join(" • "))}</div>` : ""}
           ${r.contact ? `<div style="color:#64748b;">${escapeHtml(r.contact)}</div>` : ""}
@@ -247,770 +558,355 @@
       )
       .join("");
     if (!items) return "";
-    return `<section class="cv-avoid-break">${headingHtml}${items}</section>`;
+    return `<section class="cv-avoid-break">${renderSectionTitle(ctx.labels.references, "fa-solid fa-address-book", spec, counterRef)}${items}</section>`;
   }
 
-  /* ---------------------------------------------------------
-     1. Nordic Executive Sidebar (modern-sidebar)
-     --------------------------------------------------------- */
-  function renderModernSidebar(ctx) {
-    const { data, settings, labels, contacts, personalMeta, skillLevelLabel, skillScore, degreeLabel } = ctx;
-    const avatar = renderAvatar(data, settings, "ms-avatar");
-
+  function renderSignatureFooter(spec) {
+    if (!spec.signatureFooter) return "";
+    const placeLbl = global.CVI18n ? global.CVI18n.t("signatureFooterPlace") : "Place & Date";
+    const signLbl = global.CVI18n ? global.CVI18n.t("signatureFooterSign") : "Signature";
     return `
-      <div class="tpl-modern-sidebar">
-        <aside class="ms-aside">
-          ${avatar}
-
-          ${
-            contacts.length
-              ? `<div>
-                  <div class="ms-aside-title">${escapeHtml(labels.contact)}</div>
-                  ${contacts
-                    .map(
-                      (c) => `<div class="ms-contact-item"><i class="${c.icon}"></i><span>${escapeHtml(c.value)}</span></div>`
-                    )
-                    .join("")}
-                </div>`
-              : ""
-          }
-
-          ${
-            personalMeta.length
-              ? `<div>
-                  <div class="ms-aside-title">${escapeHtml(labels.personal)}</div>
-                  ${personalMeta
-                    .map(
-                      (m) => `<div class="ms-meta-row"><span class="ms-meta-k">${escapeHtml(m.k)}</span><span class="ms-meta-v">${escapeHtml(m.v)}</span></div>`
-                    )
-                    .join("")}
-                </div>`
-              : ""
-          }
-
-          ${
-            data.skills.length
-              ? `<div>
-                  <div class="ms-aside-title">${escapeHtml(labels.skills)}</div>
-                  ${data.skills
-                    .filter((s) => s.name)
-                    .map(
-                      (s) => `
-                    <div class="ms-skill-item">
-                      <div class="ms-skill-top">
-                        <span>${escapeHtml(s.name)}</span>
-                        <span>${escapeHtml(skillLevelLabel(s.level))}</span>
-                      </div>
-                      <div class="cv-skill-bar-track">
-                        <div class="cv-skill-bar-fill" style="width:${skillScore(s.level)}%;"></div>
-                      </div>
-                    </div>`
-                    )
-                    .join("")}
-                </div>`
-              : ""
-          }
-
-          ${
-            data.interests.length
-              ? `<div>
-                  <div class="ms-aside-title">${escapeHtml(labels.interests)}</div>
-                  <div class="ms-chip-wrap">
-                    ${data.interests.map((it) => `<span class="ms-chip">${escapeHtml(it)}</span>`).join("")}
-                  </div>
-                </div>`
-              : ""
-          }
-        </aside>
-
-        <main class="ms-main">
-          <header class="ms-header">
-            <h1 class="ms-name cv-heading-sans">${escapeHtml(data.fullName || "Your Name")}</h1>
-            ${data.position ? `<div class="ms-role">${escapeHtml(data.position)}</div>` : ""}
-          </header>
-
-          ${
-            data.summary
-              ? `<section class="cv-avoid-break">
-                  <div class="ms-sec-title"><i class="fa-solid fa-user"></i><span>${escapeHtml(labels.summary)}</span></div>
-                  <p style="margin:0;color:#334155;font-size:8.9pt;line-height:1.52;">${escapeHtml(data.summary)}</p>
-                </section>`
-              : ""
-          }
-
-          ${
-            data.experience.length
-              ? `<section>
-                  <div class="ms-sec-title"><i class="fa-solid fa-briefcase"></i><span>${escapeHtml(labels.experience)}</span></div>
-                  <div class="ms-timeline">
-                    ${data.experience
-                      .map(
-                        (exp) => `
-                      <div class="ms-tl-item cv-avoid-break">
-                        <div class="ms-item-head">
-                          <span class="ms-item-title">${escapeHtml(exp.role || "Position")}</span>
-                          ${exp.period ? `<span class="ms-item-period">${escapeHtml(exp.period)}</span>` : ""}
-                        </div>
-                        <div class="ms-item-sub">${escapeHtml([exp.company, exp.location].filter(Boolean).join(" • "))}</div>
-                        ${renderHighlights(exp.highlights)}
-                      </div>`
-                      )
-                      .join("")}
-                  </div>
-                </section>`
-              : ""
-          }
-
-          ${
-            data.education.length
-              ? `<section>
-                  <div class="ms-sec-title"><i class="fa-solid fa-graduation-cap"></i><span>${escapeHtml(labels.education)}</span></div>
-                  ${data.education
-                    .map(
-                      (edu) => `
-                    <div class="cv-avoid-break" style="margin-bottom:9px;">
-                      <div class="ms-item-head">
-                        <span class="ms-item-title">${escapeHtml(degreeLabel(edu.degree))}</span>
-                        ${edu.period ? `<span class="ms-item-period">${escapeHtml(edu.period)}</span>` : ""}
-                      </div>
-                      <div class="ms-item-sub">${escapeHtml([edu.school, edu.location].filter(Boolean).join(" • "))}</div>
-                      ${edu.details ? `<p style="margin:3px 0 0;color:#475569;font-size:8.3pt;">${escapeHtml(edu.details)}</p>` : ""}
-                    </div>`
-                    )
-                    .join("")}
-                </section>`
-              : ""
-          }
-
-          ${
-            data.languages.length
-              ? `<section class="cv-avoid-break">
-                  <div class="ms-sec-title"><i class="fa-solid fa-language"></i><span>${escapeHtml(labels.languages)}</span></div>
-                  ${renderLanguageMatrix(ctx, true)}
-                </section>`
-              : ""
-          }
-
-          ${renderReferencesBlock(
-            ctx,
-            `<div class="ms-sec-title"><i class="fa-solid fa-address-book"></i><span>${escapeHtml(labels.references)}</span></div>`
-          )}
-        </main>
+      <div class="cv-signature-footer cv-avoid-break">
+        <div class="cv-sig-line">${escapeHtml(placeLbl)}</div>
+        <div class="cv-sig-line">${escapeHtml(signLbl)}</div>
       </div>
     `;
   }
 
-  /* ---------------------------------------------------------
-     2. Metropolitan Banner (executive-header)
-     --------------------------------------------------------- */
-  function renderExecutiveHeader(ctx) {
-    const { data, settings, labels, contacts, personalMeta, skillLevelLabel, skillScore, degreeLabel } = ctx;
-    const avatar = renderAvatar(data, settings, "eh-avatar");
-
+  function renderSidebarRail(ctx, spec) {
+    const darkSidebars = ["dark-slate", "charcoal", "obsidian", "navy", "forest", "burgundy", "accent-solid", "accent-deep"];
+    const isDark = darkSidebars.includes(spec.sidebarTheme || "dark-slate");
     return `
-      <div class="tpl-executive-header">
-        <header class="eh-banner">
-          ${avatar}
-          <div style="flex:1;min-width:0;">
-            <h1 class="eh-name cv-heading-sans">${escapeHtml(data.fullName || "Your Name")}</h1>
-            ${data.position ? `<div class="eh-role-pill">${escapeHtml(data.position)}</div>` : ""}
-          </div>
-        </header>
+      <aside class="cv-aside">
+        ${renderAvatar(ctx, spec, isDark).replace('class="cv-avatar', 'style="margin:2px auto 0;" class="cv-avatar')}
 
         ${
-          contacts.length
-            ? `<div class="eh-contact-strip">
-                ${contacts.map((c) => `<span><i class="${c.icon}"></i>${escapeHtml(c.value)}</span>`).join("")}
+          ctx.contacts.length
+            ? `<div>
+                <div class="sb-sec-title">${escapeHtml(ctx.labels.contact)}</div>
+                ${ctx.contacts
+                  .map((c) => `<div class="sb-contact-item"><i class="${c.icon}"></i><span>${escapeHtml(c.value)}</span></div>`)
+                  .join("")}
               </div>`
             : ""
         }
 
-        <div class="eh-body">
-          <div class="eh-col">
-            ${
-              data.summary
-                ? `<section class="cv-avoid-break">
-                    <div class="eh-sec-title">${escapeHtml(labels.summary)}</div>
-                    <p style="margin:0;color:#334155;font-size:8.9pt;line-height:1.52;">${escapeHtml(data.summary)}</p>
-                  </section>`
-                : ""
-            }
+        ${
+          ctx.personalMeta.length
+            ? `<div>
+                <div class="sb-sec-title">${escapeHtml(ctx.labels.personal)}</div>
+                ${ctx.personalMeta
+                  .map((m) => `<div class="sb-meta-row"><span class="sb-meta-k">${escapeHtml(m.k)}</span><span class="sb-meta-v">${escapeHtml(m.v)}</span></div>`)
+                  .join("")}
+              </div>`
+            : ""
+        }
 
-            ${
-              data.experience.length
-                ? `<section>
-                    <div class="eh-sec-title">${escapeHtml(labels.experience)}</div>
-                    ${data.experience
-                      .map(
-                        (exp) => `
-                      <div class="eh-exp-card cv-avoid-break">
-                        <div class="eh-exp-top">
-                          <span style="font-weight:700;font-size:9.5pt;color:#0f172a;">${escapeHtml(exp.role || "Position")}</span>
-                          ${exp.period ? `<span class="cv-level-pill is-mid">${escapeHtml(exp.period)}</span>` : ""}
-                        </div>
-                        <div style="font-size:8.3pt;font-weight:600;color:#475569;margin-top:1px;">${escapeHtml([exp.company, exp.location].filter(Boolean).join(" • "))}</div>
-                        ${renderHighlights(exp.highlights)}
-                      </div>`
-                      )
-                      .join("")}
-                  </section>`
-                : ""
-            }
+        ${
+          ctx.data.skills.length
+            ? `<div>
+                <div class="sb-sec-title">${escapeHtml(ctx.labels.skills)}</div>
+                ${renderSkillsContent(ctx, spec, true)}
+              </div>`
+            : ""
+        }
 
-            ${
-              data.languages.length
-                ? `<section class="cv-avoid-break">
-                    <div class="eh-sec-title">${escapeHtml(labels.languages)}</div>
-                    ${renderLanguageMatrix(ctx, true)}
-                  </section>`
-                : ""
-            }
-
-            ${renderReferencesBlock(ctx, `<div class="eh-sec-title">${escapeHtml(labels.references)}</div>`)}
-          </div>
-
-          <div class="eh-col">
-            ${
-              data.education.length
-                ? `<section class="eh-panel cv-avoid-break">
-                    <div class="eh-sec-title">${escapeHtml(labels.education)}</div>
-                    ${data.education
-                      .map(
-                        (edu) => `
-                      <div style="margin-bottom:8px;">
-                        <div style="font-weight:700;font-size:8.7pt;color:#0f172a;">${escapeHtml(degreeLabel(edu.degree))}</div>
-                        <div style="font-size:8.1pt;color:var(--cv-accent-dark);font-weight:600;">${escapeHtml(edu.school)}</div>
-                        <div style="font-size:7.6pt;color:#64748b;">${escapeHtml([edu.period, edu.location].filter(Boolean).join(" • "))}</div>
-                        ${edu.details ? `<div style="font-size:7.8pt;color:#475569;margin-top:2px;">${escapeHtml(edu.details)}</div>` : ""}
-                      </div>`
-                      )
-                      .join("")}
-                  </section>`
-                : ""
-            }
-
-            ${
-              personalMeta.length
-                ? `<section class="eh-panel cv-avoid-break">
-                    <div class="eh-sec-title">${escapeHtml(labels.personal)}</div>
-                    <div class="eh-meta-list">
-                      ${personalMeta
-                        .map(
-                          (m) => `<div class="eh-meta-row"><span class="eh-meta-k">${escapeHtml(m.k)}</span><span class="eh-meta-v">${escapeHtml(m.v)}</span></div>`
-                        )
-                        .join("")}
-                    </div>
-                  </section>`
-                : ""
-            }
-
-            ${
-              data.skills.length
-                ? `<section class="eh-panel cv-avoid-break">
-                    <div class="eh-sec-title">${escapeHtml(labels.skills)}</div>
-                    ${data.skills
-                      .filter((s) => s.name)
-                      .map(
-                        (s) => `
-                      <div style="margin-bottom:7px;">
-                        <div style="display:flex;justify-content:space-between;font-size:7.9pt;color:#0f172a;font-weight:600;">
-                          <span>${escapeHtml(s.name)}</span>
-                          <span style="color:#64748b;font-weight:500;font-size:7.2pt;">${escapeHtml(skillLevelLabel(s.level))}</span>
-                        </div>
-                        <div class="cv-skill-bar-track"><div class="cv-skill-bar-fill" style="width:${skillScore(s.level)}%;"></div></div>
-                      </div>`
-                      )
-                      .join("")}
-                  </section>`
-                : ""
-            }
-
-            ${
-              data.interests.length
-                ? `<section class="eh-panel cv-avoid-break">
-                    <div class="eh-sec-title">${escapeHtml(labels.interests)}</div>
-                    <div>${data.interests.map((it) => `<span class="eh-chip">${escapeHtml(it)}</span>`).join("")}</div>
-                  </section>`
-                : ""
-            }
-          </div>
-        </div>
-      </div>
+        ${
+          ctx.data.interests.length
+            ? `<div>
+                <div class="sb-sec-title">${escapeHtml(ctx.labels.interests)}</div>
+                <div>${ctx.data.interests.map((it) => `<span class="sb-chip">${escapeHtml(it)}</span>`).join("")}</div>
+              </div>`
+            : ""
+        }
+      </aside>
     `;
   }
 
   /* ---------------------------------------------------------
-     3. Swiss Editorial Minimal (minimal-editorial)
+     12 Layout Engine Composers
      --------------------------------------------------------- */
-  function renderMinimalEditorial(ctx) {
-    const { data, settings, labels, contacts, personalMeta, skillLevelLabel, degreeLabel } = ctx;
-    const avatar = renderAvatar(data, settings, "me-avatar");
+  function renderEngine(ctx, spec) {
+    const c = { n: 0 };
+    const engine = spec.engine || "sidebar-left-dark";
 
-    return `
-      <div class="tpl-minimal-editorial">
-        <header class="me-masthead">
-          <div style="flex:1;min-width:0;">
-            <h1 class="me-name cv-display-serif">${escapeHtml(data.fullName || "Your Name")}</h1>
-            ${data.position ? `<div class="me-role">${escapeHtml(data.position)}</div>` : ""}
+    if (engine === "sidebar-left-dark" || engine === "sidebar-left-light") {
+      return `
+        <div class="eng-sidebar-left">
+          ${renderSidebarRail(ctx, spec)}
+          <main class="cv-main">
+            <div style="border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;">
+              ${renderHeader(ctx, spec, { hideAvatar: true, hideContacts: true })}
+            </div>
+            ${renderSummary(ctx, spec, c)}
+            ${renderExperience(ctx, spec, c)}
+            ${renderEducation(ctx, spec, c)}
+            ${renderLanguagesSection(ctx, spec, c)}
+            ${renderReferencesSection(ctx, spec, c)}
+            ${renderSignatureFooter(spec)}
+          </main>
+        </div>
+      `;
+    }
+
+    if (engine === "sidebar-right") {
+      return `
+        <div class="eng-sidebar-right">
+          <main class="cv-main">
+            <div style="border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;">
+              ${renderHeader(ctx, spec, { hideAvatar: true, hideContacts: true })}
+            </div>
+            ${renderSummary(ctx, spec, c)}
+            ${renderExperience(ctx, spec, c)}
+            ${renderEducation(ctx, spec, c)}
+            ${renderLanguagesSection(ctx, spec, c)}
+            ${renderReferencesSection(ctx, spec, c)}
+            ${renderSignatureFooter(spec)}
+          </main>
+          ${renderSidebarRail(ctx, spec)}
+        </div>
+      `;
+    }
+
+    if (engine === "banner-two-col" || engine === "banner-single-col") {
+      const darkBanners = ["dark-slate", "charcoal", "obsidian", "navy", "forest", "burgundy", "accent-solid", "accent-deep"];
+      const onDark = darkBanners.includes(spec.sidebarTheme || "dark-slate");
+      const diag = spec.headerStyle === "diagonal" ? " is-diagonal" : "";
+
+      if (engine === "banner-two-col") {
+        return `
+          <div class="eng-banner-two-col">
+            <div class="eng-banner-hero${diag}">
+              ${renderHeader(ctx, spec, { onDark, hideContacts: true })}
+            </div>
             ${
-              contacts.length
-                ? `<div class="me-contacts">
-                    ${contacts.map((c) => `<span><i class="${c.icon}" style="color:var(--cv-accent);margin-right:4px;"></i>${escapeHtml(c.value)}</span>`).join("")}
-                  </div>`
+              ctx.contacts.length
+                ? `<div class="eng-banner-strip">${ctx.contacts.map((ct) => `<span><i class="${ct.icon}"></i>${escapeHtml(ct.value)}</span>`).join("")}</div>`
                 : ""
             }
+            <div class="eng-banner-body">
+              <div class="eng-col-stack">
+                ${renderSummary(ctx, spec, c)}
+                ${renderExperience(ctx, spec, c)}
+                ${renderLanguagesSection(ctx, spec, c)}
+                ${renderReferencesSection(ctx, spec, c)}
+              </div>
+              <div class="eng-col-stack">
+                ${ctx.data.education.length ? `<div class="eng-soft-panel">${renderEducation(ctx, { ...spec, expStyle: "clean-list" }, c)}</div>` : ""}
+                ${ctx.personalMeta.length ? `<div class="eng-soft-panel">${renderSectionTitle(ctx.labels.personal, "fa-solid fa-id-card", spec, c)}${ctx.personalMeta.map((m) => `<div style="display:flex;justify-content:space-between;gap:6px;font-size:7.6pt;padding:2.5px 0;border-bottom:1px dashed #cbd5e1;"><span style="color:#64748b;">${escapeHtml(m.k)}</span><span style="font-weight:600;color:#0f172a;text-align:right;">${escapeHtml(m.v)}</span></div>`).join("")}</div>` : ""}
+                ${ctx.data.skills.length ? `<div class="eng-soft-panel">${renderSkillsSection(ctx, spec, c)}</div>` : ""}
+                ${ctx.data.interests.length ? `<div class="eng-soft-panel">${renderInterestsSection(ctx, spec, c)}</div>` : ""}
+              </div>
+            </div>
+            ${spec.signatureFooter ? `<div style="padding:0 24px 18px;">${renderSignatureFooter(spec)}</div>` : ""}
           </div>
-          ${avatar}
-        </header>
+        `;
+      }
 
-        ${
-          data.summary
-            ? `<section class="cv-avoid-break">
-                <div class="me-section-title">${escapeHtml(labels.summary)}</div>
-                <p style="margin:0;color:#334155;font-size:9pt;line-height:1.55;">${escapeHtml(data.summary)}</p>
-              </section>`
-            : ""
-        }
-
-        ${
-          data.experience.length
-            ? `<section>
-                <div class="me-section-title">${escapeHtml(labels.experience)}</div>
-                ${data.experience
-                  .map(
-                    (exp) => `
-                  <div class="me-split-row cv-avoid-break">
-                    <div>
-                      <div class="me-period">${escapeHtml(exp.period || "—")}</div>
-                      ${exp.location ? `<div class="me-loc">${escapeHtml(exp.location)}</div>` : ""}
-                    </div>
-                    <div>
-                      <div style="font-weight:700;font-size:9.6pt;color:#0f172a;">${escapeHtml(exp.role || "Position")} <span style="font-weight:500;color:#64748b;">— ${escapeHtml(exp.company)}</span></div>
-                      ${renderHighlights(exp.highlights)}
-                    </div>
-                  </div>`
-                  )
-                  .join("")}
-              </section>`
-            : ""
-        }
-
-        ${
-          data.education.length
-            ? `<section>
-                <div class="me-section-title">${escapeHtml(labels.education)}</div>
-                ${data.education
-                  .map(
-                    (edu) => `
-                  <div class="me-split-row cv-avoid-break">
-                    <div>
-                      <div class="me-period">${escapeHtml(edu.period || "—")}</div>
-                      ${edu.location ? `<div class="me-loc">${escapeHtml(edu.location)}</div>` : ""}
-                    </div>
-                    <div>
-                      <div style="font-weight:700;font-size:9.4pt;color:#0f172a;">${escapeHtml(degreeLabel(edu.degree))}</div>
-                      <div style="font-size:8.5pt;color:#475569;font-weight:500;">${escapeHtml(edu.school)}</div>
-                      ${edu.details ? `<div style="font-size:8.2pt;color:#64748b;margin-top:2px;">${escapeHtml(edu.details)}</div>` : ""}
-                    </div>
-                  </div>`
-                  )
-                  .join("")}
-              </section>`
-            : ""
-        }
-
-        ${
-          data.languages.length
-            ? `<section class="cv-avoid-break">
-                <div class="me-section-title">${escapeHtml(labels.languages)}</div>
-                ${renderLanguageMatrix(ctx, false)}
-              </section>`
-            : ""
-        }
-
-        <div class="me-bottom-grid cv-avoid-break">
+      return `
+        <div class="eng-banner-single-col">
+          <div class="eng-banner-hero">
+            ${renderHeader(ctx, spec, { onDark, hideContacts: true })}
+          </div>
           ${
-            data.skills.length
-              ? `<section>
-                  <div class="me-section-title">${escapeHtml(labels.skills)}</div>
-                  <div style="display:flex;flex-wrap:wrap;gap:5px;">
-                    ${data.skills
-                      .filter((s) => s.name)
-                      .map(
-                        (s) => `<span style="font-size:7.9pt;color:#1e293b;border:1px solid #cbd5e1;padding:2.5px 8px;border-radius:4px;"><strong>${escapeHtml(s.name)}</strong> <span style="color:#64748b;">· ${escapeHtml(skillLevelLabel(s.level))}</span></span>`
-                      )
-                      .join("")}
-                  </div>
-                </section>`
+            ctx.contacts.length
+              ? `<div class="eng-banner-strip">${ctx.contacts.map((ct) => `<span><i class="${ct.icon}"></i>${escapeHtml(ct.value)}</span>`).join("")}</div>`
               : ""
           }
-          ${
-            data.interests.length
-              ? `<section>
-                  <div class="me-section-title">${escapeHtml(labels.interests)}</div>
-                  <p style="margin:0;color:#334155;font-size:8.4pt;line-height:1.55;">${escapeHtml(data.interests.join(" • "))}</p>
-                </section>`
-              : ""
-          }
+          <div class="eng-banner-single-body">
+            ${renderSummary(ctx, spec, c)}
+            ${renderExperience(ctx, spec, c)}
+            ${renderEducation(ctx, spec, c)}
+            ${renderLanguagesSection(ctx, spec, c)}
+            <div class="eng-two-col-even">
+              ${renderSkillsSection(ctx, spec, c)}
+              ${renderInterestsSection(ctx, spec, c)}
+            </div>
+            ${renderPersonalSection(ctx, spec, c, false)}
+            ${renderReferencesSection(ctx, spec, c)}
+            ${renderSignatureFooter(spec)}
+          </div>
         </div>
+      `;
+    }
 
-        ${
-          personalMeta.length
-            ? `<section class="cv-avoid-break">
-                <div class="me-section-title">${escapeHtml(labels.personal)}</div>
-                <div class="me-detail-grid">
-                  ${personalMeta
-                    .map(
-                      (m) => `<div><span class="me-detail-label">${escapeHtml(m.k)}</span><span class="me-detail-val">${escapeHtml(m.v)}</span></div>`
-                    )
-                    .join("")}
-                </div>
-              </section>`
-            : ""
-        }
-
-        ${renderReferencesBlock(ctx, `<div class="me-section-title">${escapeHtml(labels.references)}</div>`)}
-      </div>
-    `;
-  }
-
-  /* ---------------------------------------------------------
-     4. Modern Split Cards (creative-accent)
-     --------------------------------------------------------- */
-  function renderCreativeAccent(ctx) {
-    const { data, settings, labels, contacts, personalMeta, skillLevelLabel, skillScore, degreeLabel } = ctx;
-    const avatar = renderAvatar(data, settings, "ca-avatar");
-
-    return `
-      <div class="tpl-creative-accent">
-        <div class="ca-ribbon"></div>
-        <div class="ca-wrap">
-          <header class="ca-hero-card">
-            ${avatar}
-            <div style="flex:1;min-width:0;">
-              <h1 class="ca-name cv-heading-sans">${escapeHtml(data.fullName || "Your Name")}</h1>
-              ${data.position ? `<div class="ca-role">${escapeHtml(data.position)}</div>` : ""}
-              ${
-                contacts.length
-                  ? `<div class="ca-pills">
-                      ${contacts.map((c) => `<span class="ca-pill"><i class="${c.icon}"></i>${escapeHtml(c.value)}</span>`).join("")}
-                    </div>`
-                  : ""
-              }
+    if (engine === "bento-cards") {
+      return `
+        <div class="eng-bento-cards">
+          <div class="eng-bento-ribbon"></div>
+          <div class="eng-bento-wrap">
+            <div class="eng-bento-hero">${renderHeader(ctx, spec, {})}</div>
+            <div class="eng-bento-grid">
+              <div class="eng-col-stack">
+                ${ctx.data.summary ? `<div class="eng-bento-card">${renderSummary(ctx, spec, c)}</div>` : ""}
+                ${ctx.data.experience.length ? `<div class="eng-bento-card">${renderExperience(ctx, spec, c)}</div>` : ""}
+                ${ctx.data.education.length ? `<div class="eng-bento-card">${renderEducation(ctx, { ...spec, expStyle: "clean-list" }, c)}</div>` : ""}
+                ${ctx.data.languages.length ? `<div class="eng-bento-card">${renderLanguagesSection(ctx, spec, c)}</div>` : ""}
+              </div>
+              <div class="eng-col-stack">
+                ${ctx.personalMeta.length ? `<div class="eng-bento-card">${renderSectionTitle(ctx.labels.personal, "fa-solid fa-id-card", spec, c)}${ctx.personalMeta.map((m) => `<div style="font-size:7.6pt;padding:3px 0;border-bottom:1px solid #f1f5f9;"><div style="font-size:6.6pt;text-transform:uppercase;color:#64748b;font-weight:700;">${escapeHtml(m.k)}</div><div style="font-weight:600;color:#0f172a;">${escapeHtml(m.v)}</div></div>`).join("")}</div>` : ""}
+                ${ctx.data.skills.length ? `<div class="eng-bento-card">${renderSkillsSection(ctx, spec, c)}</div>` : ""}
+                ${ctx.data.interests.length ? `<div class="eng-bento-card">${renderInterestsSection(ctx, spec, c)}</div>` : ""}
+                ${ctx.settings.showReferences && ctx.data.references.length ? `<div class="eng-bento-card">${renderReferencesSection(ctx, spec, c)}</div>` : ""}
+              </div>
             </div>
-          </header>
+            ${renderSignatureFooter(spec)}
+          </div>
+        </div>
+      `;
+    }
 
-          <div class="ca-grid">
-            <div class="ca-col">
-              ${
-                data.summary
-                  ? `<section class="ca-card cv-avoid-break">
-                      <div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.summary)}</div>
-                      <p style="margin:0;color:#334155;font-size:8.6pt;line-height:1.5;">${escapeHtml(data.summary)}</p>
-                    </section>`
-                  : ""
-              }
+    if (engine === "structured-tables") {
+      return `
+        <div class="eng-structured-tables">
+          <div class="eng-top-stripe"></div>
+          <div style="padding-top:10px;padding-bottom:8px;border-bottom:1.5px solid #cbd5e1;">
+            ${renderHeader(ctx, spec, {})}
+          </div>
+          ${renderPersonalSection(ctx, spec, c, true)}
+          ${renderSummary(ctx, spec, c)}
+          ${renderExperience(ctx, spec, c)}
+          ${renderEducation(ctx, spec, c)}
+          ${renderSkillsSection(ctx, spec, c)}
+          ${renderLanguagesSection(ctx, spec, c)}
+          ${renderInterestsSection(ctx, spec, c)}
+          ${renderReferencesSection(ctx, spec, c)}
+          ${renderSignatureFooter(spec)}
+        </div>
+      `;
+    }
 
-              ${
-                data.experience.length
-                  ? `<section class="ca-card">
-                      <div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.experience)}</div>
-                      ${data.experience
-                        .map(
-                          (exp) => `
-                        <div class="ca-exp-box cv-avoid-break">
-                          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
-                            <span style="font-weight:700;font-size:9.2pt;color:#0f172a;">${escapeHtml(exp.role || "Position")}</span>
-                            ${exp.period ? `<span class="cv-level-pill is-high">${escapeHtml(exp.period)}</span>` : ""}
-                          </div>
-                          <div style="font-size:8.1pt;font-weight:600;color:#475569;margin-top:1px;">${escapeHtml([exp.company, exp.location].filter(Boolean).join(" • "))}</div>
-                          ${renderHighlights(exp.highlights)}
-                        </div>`
-                        )
-                        .join("")}
-                    </section>`
-                  : ""
-              }
+    if (engine === "editorial-magazine") {
+      return `
+        <div class="eng-editorial-magazine">
+          ${renderHeader(ctx, spec, {})}
+          ${renderSummary(ctx, spec, c)}
+          ${renderExperience(ctx, spec, c)}
+          ${renderEducation(ctx, spec, c)}
+          ${renderLanguagesSection(ctx, spec, c)}
+          <div class="eng-two-col-even">
+            ${renderSkillsSection(ctx, spec, c)}
+            ${renderInterestsSection(ctx, spec, c)}
+          </div>
+          ${renderPersonalSection(ctx, spec, c, false)}
+          ${renderReferencesSection(ctx, spec, c)}
+          ${renderSignatureFooter(spec)}
+        </div>
+      `;
+    }
 
-              ${
-                data.education.length
-                  ? `<section class="ca-card cv-avoid-break">
-                      <div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.education)}</div>
-                      ${data.education
-                        .map(
-                          (edu) => `
-                        <div style="margin-bottom:6px;">
-                          <div style="display:flex;justify-content:space-between;gap:8px;">
-                            <span style="font-weight:700;font-size:8.8pt;color:#0f172a;">${escapeHtml(degreeLabel(edu.degree))}</span>
-                            ${edu.period ? `<span class="cv-level-pill is-mid">${escapeHtml(edu.period)}</span>` : ""}
-                          </div>
-                          <div style="font-size:8.1pt;color:#475569;">${escapeHtml([edu.school, edu.location].filter(Boolean).join(" • "))}</div>
-                          ${edu.details ? `<div style="font-size:7.9pt;color:#64748b;margin-top:1px;">${escapeHtml(edu.details)}</div>` : ""}
-                        </div>`
-                        )
-                        .join("")}
-                    </section>`
-                  : ""
-              }
+    if (engine === "tech-terminal") {
+      return `
+        <div class="eng-tech-terminal">
+          <div class="eng-tech-bar">
+            <span class="eng-tech-dots"><i></i><i></i><i></i></span>
+            <span>cv://${escapeHtml((ctx.data.fullName || "profile").toLowerCase().replace(/\s+/g, "-"))} — A4</span>
+          </div>
+          ${renderHeader(ctx, spec, {})}
+          ${renderSummary(ctx, spec, c)}
+          ${renderSkillsSection(ctx, spec, c)}
+          ${renderExperience(ctx, spec, c)}
+          ${renderEducation(ctx, spec, c)}
+          ${renderLanguagesSection(ctx, spec, c)}
+          <div class="eng-two-col-even">
+            ${renderPersonalSection(ctx, spec, c, false)}
+            ${renderInterestsSection(ctx, spec, c)}
+          </div>
+          ${renderReferencesSection(ctx, spec, c)}
+          ${renderSignatureFooter(spec)}
+        </div>
+      `;
+    }
 
-              ${
-                data.languages.length
-                  ? `<section class="ca-card cv-avoid-break">
-                      <div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.languages)}</div>
-                      ${renderLanguageMatrix(ctx, true)}
-                    </section>`
-                  : ""
-              }
-            </div>
-
-            <div class="ca-col">
-              ${
-                personalMeta.length
-                  ? `<section class="ca-card cv-avoid-break">
-                      <div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.personal)}</div>
-                      ${personalMeta
-                        .map(
-                          (m) => `<div class="ca-meta-item"><span class="ca-meta-k">${escapeHtml(m.k)}</span><span class="ca-meta-v">${escapeHtml(m.v)}</span></div>`
-                        )
-                        .join("")}
-                    </section>`
-                  : ""
-              }
-
-              ${
-                data.skills.length
-                  ? `<section class="ca-card cv-avoid-break">
-                      <div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.skills)}</div>
-                      ${data.skills
-                        .filter((s) => s.name)
-                        .map(
-                          (s) => `
-                        <div style="margin-bottom:7px;">
-                          <div style="display:flex;justify-content:space-between;font-size:7.8pt;font-weight:600;color:#0f172a;">
-                            <span>${escapeHtml(s.name)}</span>
-                            <span style="color:var(--cv-accent);font-size:7.1pt;">${escapeHtml(skillLevelLabel(s.level))}</span>
-                          </div>
-                          <div class="cv-skill-bar-track"><div class="cv-skill-bar-fill" style="width:${skillScore(s.level)}%;"></div></div>
-                        </div>`
-                        )
-                        .join("")}
-                    </section>`
-                  : ""
-              }
-
-              ${
-                data.interests.length
-                  ? `<section class="ca-card cv-avoid-break">
-                      <div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.interests)}</div>
-                      <div>${data.interests.map((it) => `<span class="ca-chip">${escapeHtml(it)}</span>`).join("")}</div>
-                    </section>`
-                  : ""
-              }
-
-              ${
-                settings.showReferences && data.references.length
-                  ? `<div class="ca-card">${renderReferencesBlock(
-                      ctx,
-                      `<div class="ca-card-title"><span class="ca-dot"></span>${escapeHtml(labels.references)}</div>`
-                    )}</div>`
-                  : ""
-              }
+    if (engine === "framed-border") {
+      return `
+        <div class="eng-framed-border">
+          <div class="eng-frame-outer">
+            <div class="eng-frame-inner">
+              ${renderHeader(ctx, spec, {})}
+              ${renderSummary(ctx, spec, c)}
+              ${renderExperience(ctx, spec, c)}
+              ${renderEducation(ctx, spec, c)}
+              ${renderLanguagesSection(ctx, spec, c)}
+              <div class="eng-two-col-even">
+                ${renderSkillsSection(ctx, spec, c)}
+                ${renderInterestsSection(ctx, spec, c)}
+              </div>
+              ${renderPersonalSection(ctx, spec, c, false)}
+              ${renderReferencesSection(ctx, spec, c)}
+              ${renderSignatureFooter(spec)}
             </div>
           </div>
         </div>
-      </div>
-    `;
-  }
+      `;
+    }
 
-  /* ---------------------------------------------------------
-     5. Corporate Structured A4 (corporate-grid)
-     --------------------------------------------------------- */
-  function renderCorporateGrid(ctx) {
-    const { data, settings, labels, contacts, personalMeta, addrText, skillLevelLabel, degreeLabel } = ctx;
-    const avatar = renderAvatar(data, settings, "cg-avatar");
-    const nonAddrContacts = contacts.filter((c) => c.label !== labels.address);
-
-    const gridCells = personalMeta.map(
-      (m) => `<div class="cg-info-cell"><div class="cg-info-k">${escapeHtml(m.k)}</div><div class="cg-info-v">${escapeHtml(m.v)}</div></div>`
-    );
-    if (addrText) {
-      gridCells.push(
-        `<div class="cg-info-cell span-2"><div class="cg-info-k">${escapeHtml(labels.address)}</div><div class="cg-info-v">${escapeHtml(addrText)}</div></div>`
-      );
+    if (engine === "swiss-split-dates") {
+      return `
+        <div class="eng-swiss-split-dates">
+          ${renderHeader(ctx, spec, {})}
+          ${renderSummary(ctx, spec, c)}
+          ${renderExperience(ctx, { ...spec, expStyle: "date-rail" }, c)}
+          ${renderEducation(ctx, { ...spec, expStyle: "date-rail" }, c)}
+          ${renderLanguagesSection(ctx, spec, c)}
+          <div class="eng-two-col-even">
+            ${renderSkillsSection(ctx, spec, c)}
+            ${renderInterestsSection(ctx, spec, c)}
+          </div>
+          ${renderPersonalSection(ctx, spec, c, false)}
+          ${renderReferencesSection(ctx, spec, c)}
+          ${renderSignatureFooter(spec)}
+        </div>
+      `;
     }
 
     return `
-      <div class="tpl-corporate-grid">
-        <div class="cg-top-bar"></div>
-        <header class="cg-header">
-          <div style="flex:1;min-width:0;">
-            <h1 class="cg-name cv-heading-sans">${escapeHtml(data.fullName || "Your Name")}</h1>
-            ${data.position ? `<div class="cg-role">${escapeHtml(labels.applyingFor)}: ${escapeHtml(data.position)}</div>` : ""}
-            ${
-              nonAddrContacts.length
-                ? `<div class="cg-contact-line">
-                    ${nonAddrContacts.map((c) => `<span><i class="${c.icon}" style="color:var(--cv-accent);margin-right:4px;"></i>${escapeHtml(c.value)}</span>`).join("")}
-                  </div>`
-                : ""
-            }
-          </div>
-          ${avatar}
-        </header>
-
-        ${
-          gridCells.length
-            ? `<section class="cv-avoid-break">
-                <div class="cg-sec-title">${escapeHtml(labels.personal)}</div>
-                <div class="cg-info-grid">${gridCells.join("")}</div>
-              </section>`
-            : ""
-        }
-
-        ${
-          data.summary
-            ? `<section class="cv-avoid-break">
-                <div class="cg-sec-title">${escapeHtml(labels.summary)}</div>
-                <p style="margin:0;color:#334155;font-size:8.7pt;line-height:1.5;">${escapeHtml(data.summary)}</p>
-              </section>`
-            : ""
-        }
-
-        ${
-          data.experience.length
-            ? `<section>
-                <div class="cg-sec-title">${escapeHtml(labels.experience)}</div>
-                <table class="cg-table">
-                  <thead>
-                    <tr>
-                      <th style="width:16%;">${escapeHtml(labels.period)}</th>
-                      <th style="width:30%;">${escapeHtml(labels.roleCompany)}</th>
-                      <th>${escapeHtml(labels.highlights)}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${data.experience
-                      .map(
-                        (exp) => `
-                      <tr class="cv-avoid-break">
-                        <td style="font-weight:700;color:var(--cv-accent-dark);">${escapeHtml(exp.period || "—")}</td>
-                        <td>
-                          <div style="font-weight:700;color:#0f172a;">${escapeHtml(exp.role)}</div>
-                          <div style="color:#475569;font-size:7.9pt;">${escapeHtml(exp.company)}</div>
-                          ${exp.location ? `<div style="color:#64748b;font-size:7.4pt;">${escapeHtml(exp.location)}</div>` : ""}
-                        </td>
-                        <td>${renderHighlights(exp.highlights)}</td>
-                      </tr>`
-                      )
-                      .join("")}
-                  </tbody>
-                </table>
-              </section>`
-            : ""
-        }
-
-        ${
-          data.education.length
-            ? `<section class="cv-avoid-break">
-                <div class="cg-sec-title">${escapeHtml(labels.education)}</div>
-                <table class="cg-table">
-                  <thead>
-                    <tr>
-                      <th style="width:16%;">${escapeHtml(labels.period)}</th>
-                      <th style="width:44%;">${escapeHtml(labels.degreeSchool)}</th>
-                      <th>${escapeHtml(labels.highlights)}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${data.education
-                      .map(
-                        (edu) => `
-                      <tr>
-                        <td style="font-weight:700;color:#334155;">${escapeHtml(edu.period || "—")}</td>
-                        <td>
-                          <div style="font-weight:700;color:#0f172a;">${escapeHtml(degreeLabel(edu.degree))}</div>
-                          <div style="color:#475569;font-size:7.9pt;">${escapeHtml([edu.school, edu.location].filter(Boolean).join(" • "))}</div>
-                        </td>
-                        <td style="color:#475569;">${escapeHtml(edu.details || "—")}</td>
-                      </tr>`
-                      )
-                      .join("")}
-                  </tbody>
-                </table>
-              </section>`
-            : ""
-        }
-
-        ${
-          data.skills.length
-            ? `<section class="cv-avoid-break">
-                <div class="cg-sec-title">${escapeHtml(labels.skills)}</div>
-                <div>
-                  ${data.skills
-                    .filter((s) => s.name)
-                    .map(
-                      (s) => `<span class="cg-tag">${escapeHtml(s.name)} <span style="color:var(--cv-accent);font-weight:700;">(${escapeHtml(skillLevelLabel(s.level))})</span></span>`
-                    )
-                    .join("")}
-                </div>
-              </section>`
-            : ""
-        }
-
-        ${
-          data.languages.length
-            ? `<section class="cv-avoid-break">
-                <div class="cg-sec-title">${escapeHtml(labels.languages)}</div>
-                ${renderLanguageMatrix(ctx, false)}
-              </section>`
-            : ""
-        }
-
-        ${
-          data.interests.length
-            ? `<section class="cv-avoid-break">
-                <div class="cg-sec-title">${escapeHtml(labels.interests)}</div>
-                <p style="margin:0;color:#334155;font-size:8.4pt;">${escapeHtml(data.interests.join(" • "))}</p>
-              </section>`
-            : ""
-        }
-
-        ${renderReferencesBlock(ctx, `<div class="cg-sec-title">${escapeHtml(labels.references)}</div>`)}
+      <div class="eng-single-classic">
+        ${renderHeader(ctx, spec, {})}
+        ${renderSummary(ctx, spec, c)}
+        ${renderExperience(ctx, spec, c)}
+        ${renderEducation(ctx, spec, c)}
+        ${renderSkillsSection(ctx, spec, c)}
+        ${renderLanguagesSection(ctx, spec, c)}
+        ${renderInterestsSection(ctx, spec, c)}
+        ${renderPersonalSection(ctx, spec, c, false)}
+        ${renderReferencesSection(ctx, spec, c)}
+        ${renderSignatureFooter(spec)}
       </div>
     `;
   }
-
-  const RENDERERS = {
-    "modern-sidebar": renderModernSidebar,
-    "executive-header": renderExecutiveHeader,
-    "minimal-editorial": renderMinimalEditorial,
-    "creative-accent": renderCreativeAccent,
-    "corporate-grid": renderCorporateGrid
-  };
 
   function render(templateId, rawData, rawSettings, options) {
     const tpl = getById(templateId);
+    const spec = tpl.spec || {};
     const ctx = buildContext(rawData, rawSettings);
-    const renderer = RENDERERS[tpl.id] || renderModernSidebar;
-    const accentVars = buildAccentVars(ctx.settings.accentColor || tpl.defaultAccent);
-    const showFold = options && options.showPageFold;
-    const foldLabel = global.CVI18n ? global.CVI18n.t("pageFoldLabel") : "End of A4 Page 1 (297mm)";
+    const accentToUse =
+      options && options.useTemplateAccent
+        ? tpl.defaultAccent
+        : ctx.settings.accentColor || tpl.defaultAccent;
+    const accentVars = buildAccentVars(accentToUse);
+
+    const classes = [
+      "a4-sheet",
+      `fp-${spec.fontPair || "inter-jakarta"}`,
+      `surf-${spec.surface || "pure-white"}`,
+      `sb-${spec.sidebarTheme || "dark-slate"}`,
+      ctx.settings.density === "compact" ? "is-compact" : ""
+    ]
+      .filter(Boolean)
+      .join(" ");
 
     return `
-      <div class="a4-sheet" data-template-id="${escapeHtml(tpl.id)}" style="${accentVars}">
-        ${renderer(ctx)}
-        ${showFold ? `<div class="cv-page-fold"><span>${escapeHtml(foldLabel)}</span></div>` : ""}
+      <div class="${classes}" data-template-id="${escapeHtml(tpl.id)}" style="${accentVars}">
+        ${renderEngine(ctx, spec)}
       </div>
     `;
   }
 
-  /**
-   * Scales an .a4-scaler-frame containing an .a4-sheet to fit parent width (or fixed zoom)
-   * without leaving dead vertical whitespace.
-   */
-  function scaleA4Frame(frameEl, modeOrScale) {
-    if (!frameEl) return 1;
+  function scaleA4Frame(frameEl, modeOrScale, options) {
+    if (!frameEl) return { scale: 1, pageCount: 1, sheetHeight: A4_PX_HEIGHT };
     const sheet = frameEl.querySelector(".a4-sheet");
-    if (!sheet) return 1;
+    if (!sheet) return { scale: 1, pageCount: 1, sheetHeight: A4_PX_HEIGHT };
 
     const parent = frameEl.parentElement;
     const availableW = parent ? parent.clientWidth : A4_PX_WIDTH;
@@ -1023,14 +919,46 @@
     }
 
     sheet.style.transform = `scale(${scale})`;
-    const sheetHeight = Math.max(sheet.scrollHeight, 1122.5); // 297mm @ 96dpi
+    const sheetHeight = Math.max(sheet.scrollHeight, A4_PX_HEIGHT);
+    const pageCount = Math.max(1, Math.ceil((sheetHeight - 6) / A4_PX_HEIGHT));
+    frameEl.dataset.pageCount = String(pageCount);
+
+    // Clear old dynamic fold lines and page badges
+    sheet.querySelectorAll(".cv-page-fold").forEach((el) => el.remove());
+    frameEl.querySelectorAll(".cv-thumb-pages-badge").forEach((el) => el.remove());
+
     frameEl.style.width = `${Math.round(A4_PX_WIDTH * scale)}px`;
-    frameEl.style.height = `${Math.round(sheetHeight * scale)}px`;
-    return scale;
+
+    if (options && options.clipToFirstPage) {
+      frameEl.style.height = `${Math.round(A4_PX_HEIGHT * scale)}px`;
+      if (pageCount > 1) {
+        const badge = document.createElement("span");
+        badge.className = "cv-thumb-pages-badge";
+        const unit = global.CVI18n ? global.CVI18n.t("pagesUnit") : "Pages";
+        badge.textContent = `${pageCount} ${unit}`;
+        frameEl.appendChild(badge);
+      }
+    } else {
+      frameEl.style.height = `${Math.round(sheetHeight * scale)}px`;
+      if (options && options.showDynamicFolds && pageCount > 1) {
+        const lblPrefix = global.CVI18n ? global.CVI18n.t("endOfPage") : "End of A4 Page";
+        for (let p = 1; p < pageCount; p++) {
+          const fold = document.createElement("div");
+          fold.className = "cv-page-fold";
+          fold.style.top = `${p * 297}mm`;
+          fold.innerHTML = `<span>${escapeHtml(lblPrefix)} ${p} (${p * 297}mm)</span>`;
+          sheet.appendChild(fold);
+        }
+      }
+    }
+
+    return { scale, pageCount, sheetHeight };
   }
 
   global.CVTemplates = {
     LIST,
+    REGIONS,
+    ENGINE_LABELS,
     getById,
     render,
     scaleA4Frame,

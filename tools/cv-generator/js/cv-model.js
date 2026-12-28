@@ -142,6 +142,7 @@
       showPhoto: true,
       showBodyMetrics: true,
       showReferences: false,
+      density: "normal",
       pageSize: "A4"
     };
   }
@@ -419,6 +420,7 @@
     if (!raw || typeof raw !== "object") return def;
     const hex = str(raw.accentColor, def.accentColor);
     const docLang = ["en", "km", "bi"].includes(raw.docLang) ? raw.docLang : def.docLang;
+    const density = raw.density === "compact" ? "compact" : "normal";
     return {
       templateId: str(raw.templateId, def.templateId),
       accentColor: /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : def.accentColor,
@@ -426,6 +428,7 @@
       showPhoto: raw.showPhoto !== false,
       showBodyMetrics: raw.showBodyMetrics !== false,
       showReferences: Boolean(raw.showReferences),
+      density,
       pageSize: "A4"
     };
   }

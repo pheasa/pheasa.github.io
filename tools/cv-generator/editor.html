@@ -23,11 +23,11 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Google Fonts (English + Display + Khmer) -->
+  <!-- Google Fonts (10 Curated Pairings + Khmer) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Lato:wght@400;700&family=Lora:wght@500;700&family=Merriweather:wght@400;700&family=Montserrat:wght@500;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
     rel="stylesheet"
   />
 
@@ -256,6 +256,15 @@
             class="w-7 h-7 rounded-lg cursor-pointer border border-slate-300 dark:border-slate-700 bg-transparent p-0"
             title="Custom accent color"
           />
+          <button
+            id="btnSignatureAccent"
+            type="button"
+            class="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-[10px] font-bold transition"
+            data-i18n-title="signatureColor"
+          >
+            <i class="fa-solid fa-droplet text-violet-500"></i>
+            <span data-i18n="signatureColor">Signature</span>
+          </button>
         </div>
       </div>
 
@@ -710,18 +719,40 @@
     <section id="previewPanel" class="hidden lg:flex flex-col bg-slate-200/80 dark:bg-slate-900/90 lg:sticky lg:top-[var(--hdr-h,64px)] lg:h-[calc(100vh-var(--hdr-h,64px))] overflow-hidden">
       <!-- Preview Toolbar (hidden on print) -->
       <div class="no-print px-4 py-2.5 border-b border-slate-300/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[11px] font-bold">
             <i class="fa-regular fa-file-lines"></i>
-            A4 • 210 × 297 mm
+            <span id="a4PageCountBadge">A4 • 1 Page</span>
           </span>
-          <div id="quickTemplatePills" class="hidden xl:flex items-center gap-1"></div>
+          <div class="inline-flex items-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden">
+            <button id="btnPrevTpl" type="button" class="px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold" title="Previous template">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span id="tplCounterLabel" class="px-2.5 py-1 text-[11px] font-extrabold text-violet-700 dark:text-violet-300 border-x border-slate-200 dark:border-slate-700">#01 / 100</span>
+            <button id="btnNextTpl" type="button" class="px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold" title="Next template">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+          <button
+            id="btnBrowseTemplates"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold transition shadow-sm"
+          >
+            <i class="fa-solid fa-grip"></i>
+            <span data-i18n="browseAllTemplates">Browse 100 Templates</span>
+          </button>
         </div>
-        <div class="flex items-center gap-1">
-          <button data-zoom="fit" class="zoom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white" data-i18n="zoomFit">Fit</button>
-          <button data-zoom="0.75" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">75%</button>
-          <button data-zoom="1" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">100%</button>
-          <button data-zoom="1.25" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">125%</button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="inline-flex items-center rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 overflow-hidden" title="Spacing density">
+            <button id="btnDensityNormal" type="button" class="px-2 py-1 text-[11px] font-bold transition" data-i18n="densityNormal">Normal</button>
+            <button id="btnDensityCompact" type="button" class="px-2 py-1 text-[11px] font-bold transition" data-i18n="densityCompact">Compact</button>
+          </div>
+          <div class="flex items-center gap-1">
+            <button data-zoom="fit" class="zoom-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-600 text-white" data-i18n="zoomFit">Fit</button>
+            <button data-zoom="0.75" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">75%</button>
+            <button data-zoom="1" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">100%</button>
+            <button data-zoom="1.25" class="zoom-btn px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">125%</button>
+          </div>
         </div>
       </div>
 
@@ -734,6 +765,28 @@
     </section>
   </main>
 
+  <!-- In-Editor 100-Template Visual Browser Modal (hidden on print) -->
+  <div id="templateBrowserModal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-6xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white" data-i18n="modalTitleBrowser">Switch Between 100 World CV Templates</h3>
+          <p id="browserCountLabel" class="text-xs text-slate-500 dark:text-slate-400">100 / 100 templates</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="browserSearchInput" type="text" class="form-input !w-52 sm:!w-64" data-i18n-placeholder="searchTemplatesPlaceholder" placeholder="Search 100 templates..." />
+          <button id="btnCloseBrowser" type="button" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="browserRegionTabs" class="px-5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex gap-1.5 overflow-x-auto bg-slate-50/70 dark:bg-slate-950/50 shrink-0"></div>
+      <div id="browserScrollWrap" class="overflow-y-auto min-h-0 flex-1 p-4 sm:p-5">
+        <div id="browserGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden rounded-xl px-4 py-2.5 text-sm font-semibold shadow-2xl"></div>
 
@@ -742,6 +795,7 @@
   <script src="./js/cambodia-geo.js"></script>
   <script src="./js/i18n.js"></script>
   <script src="./js/cv-model.js"></script>
+  <script src="./js/cv-catalog-100.js"></script>
   <script src="./js/cv-templates.js"></script>
 
   <script>
@@ -756,11 +810,18 @@
       let addrCtrl = null;
       let pobCtrl = null;
 
-      // Apply template from URL query param if provided
+      // Apply template (and optional signature accent) from URL query param
       const params = new URLSearchParams(window.location.search);
       const urlTpl = params.get("template");
+      const urlAccent = params.get("accent");
       if (urlTpl && CVTemplates.LIST.some((t) => t.id === urlTpl)) {
         settings.templateId = urlTpl;
+        if (urlAccent === "default") {
+          settings.accentColor = CVTemplates.getById(urlTpl).defaultAccent;
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete("accent");
+          window.history.replaceState({}, "", cleanUrl.toString());
+        }
         settings = CVModel.saveSettings(settings);
       }
 
@@ -824,19 +885,26 @@
         const stage = document.getElementById("previewStage");
         if (!frame || !stage) return;
 
+        let info;
         if (zoomMode === "fit") {
           const pad = window.innerWidth >= 640 ? 48 : 32;
           const availW = Math.max(240, stage.clientWidth - pad);
           const scale = Math.min(1.05, Math.max(0.22, availW / 793.7));
-          CVTemplates.scaleA4Frame(frame, scale);
+          info = CVTemplates.scaleA4Frame(frame, scale, { showDynamicFolds: true });
         } else {
-          CVTemplates.scaleA4Frame(frame, Number(zoomMode));
+          info = CVTemplates.scaleA4Frame(frame, Number(zoomMode), { showDynamicFolds: true });
+        }
+
+        const badge = document.getElementById("a4PageCountBadge");
+        if (badge && info && info.pageCount) {
+          const unit = info.pageCount === 1 ? CVI18n.t("pageUnit") : CVI18n.t("pagesUnit");
+          badge.textContent = `A4 • ${info.pageCount} ${unit}`;
         }
       }
 
       function renderPreview() {
         const frame = document.getElementById("liveScalerFrame");
-        frame.innerHTML = CVTemplates.render(settings.templateId, cvData, settings, { showPageFold: true });
+        frame.innerHTML = CVTemplates.render(settings.templateId, cvData, settings);
         updateAddressPreviews();
         updatePhotoThumb();
         requestAnimationFrame(scaleLivePreview);
@@ -845,13 +913,38 @@
       function populateToolbar() {
         const tplSelect = document.getElementById("toolbarTemplateSelect");
         const uiLang = CVI18n.getLang();
-        tplSelect.innerHTML = CVTemplates.LIST.map((t) => {
-          const sel = t.id === settings.templateId ? " selected" : "";
-          return `<option value="${escapeAttr(t.id)}"${sel}>${escapeAttr(t.name[uiLang] || t.name.en)}</option>`;
+        tplSelect.innerHTML = CVTemplates.REGIONS.map((reg) => {
+          const items = CVTemplates.LIST.filter((t) => t.region === reg.id);
+          const groupLabel = reg[uiLang] || reg.en;
+          return `<optgroup label="${escapeAttr(groupLabel)}">${items
+            .map((t) => {
+              const sel = t.id === settings.templateId ? " selected" : "";
+              const numStr = String(t.num).padStart(2, "0");
+              return `<option value="${escapeAttr(t.id)}"${sel}>#${numStr} ${escapeAttr(t.name[uiLang] || t.name.en)}</option>`;
+            })
+            .join("")}</optgroup>`;
         }).join("");
 
+        const activeTpl = CVTemplates.getById(settings.templateId);
+        const counterEl = document.getElementById("tplCounterLabel");
+        if (counterEl) {
+          counterEl.textContent = `#${String(activeTpl.num).padStart(2, "0")} / ${CVTemplates.LIST.length}`;
+        }
+
+        const isCompact = settings.density === "compact";
+        const btnNormal = document.getElementById("btnDensityNormal");
+        const btnCompact = document.getElementById("btnDensityCompact");
+        if (btnNormal && btnCompact) {
+          btnNormal.className = !isCompact
+            ? "px-2 py-1 text-[11px] font-bold bg-violet-600 text-white transition"
+            : "px-2 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition";
+          btnCompact.className = isCompact
+            ? "px-2 py-1 text-[11px] font-bold bg-violet-600 text-white transition"
+            : "px-2 py-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition";
+        }
+
         document.getElementById("toolbarDocLang").value = settings.docLang || "en";
-        document.getElementById("accentCustomInput").value = settings.accentColor || "#2563eb";
+        document.getElementById("accentCustomInput").value = settings.accentColor || activeTpl.defaultAccent || "#2563eb";
 
         const swatches = document.getElementById("accentSwatches");
         swatches.innerHTML = CVModel.ACCENT_PRESETS.map((p) => {
@@ -866,26 +959,133 @@
             renderPreview();
           });
         });
-
-        const pills = document.getElementById("quickTemplatePills");
-        pills.innerHTML = CVTemplates.LIST.map((t, i) => {
-          const active = t.id === settings.templateId;
-          return `<button type="button" data-quick-tpl="${t.id}" title="${escapeAttr(t.name.en)}" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition ${active ? "bg-violet-600 text-white" : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700"}">${i + 1}</button>`;
-        }).join("");
-        pills.querySelectorAll("[data-quick-tpl]").forEach((btn) => {
-          btn.addEventListener("click", () => switchTemplate(btn.getAttribute("data-quick-tpl")));
-        });
       }
 
-      function switchTemplate(templateId) {
+      function switchTemplate(templateId, useTemplateAccent) {
         if (!CVTemplates.LIST.some((t) => t.id === templateId)) return;
         settings.templateId = templateId;
+        if (useTemplateAccent) {
+          settings.accentColor = CVTemplates.getById(templateId).defaultAccent;
+        }
         CVModel.saveSettings(settings);
         const url = new URL(window.location.href);
         url.searchParams.set("template", templateId);
         window.history.replaceState({}, "", url.toString());
         populateToolbar();
         renderPreview();
+      }
+
+      function stepActiveTemplate(delta) {
+        const idx = Math.max(0, CVTemplates.LIST.findIndex((t) => t.id === settings.templateId));
+        const nextIdx = (idx + delta + CVTemplates.LIST.length) % CVTemplates.LIST.length;
+        switchTemplate(CVTemplates.LIST[nextIdx].id, true);
+      }
+
+      // In-Editor 100-Template Visual Browser Modal (all templates, lazy hydrated)
+      let browserRegion = "All";
+      let browserSearch = "";
+      let browserObserver = null;
+
+      function hydrateBrowserFrame(frame) {
+        if (!frame || frame.getAttribute("data-hydrated") === "1") return;
+        const tplId = frame.getAttribute("data-tpl-id");
+        frame.innerHTML = CVTemplates.render(tplId, cvData, settings, {
+          useTemplateAccent: true
+        });
+        frame.setAttribute("data-hydrated", "1");
+        frame.style.minHeight = "";
+        requestAnimationFrame(() => CVTemplates.scaleA4Frame(frame, undefined, { clipToFirstPage: true }));
+      }
+
+      function renderBrowserModal() {
+        const uiLang = CVI18n.getLang();
+        const tabs = document.getElementById("browserRegionTabs");
+        const tabItems = [{ id: "All", label: CVI18n.t("filterAll") }].concat(
+          CVTemplates.REGIONS.map((r) => ({ id: r.id, label: r[uiLang] || r.en }))
+        );
+        tabs.innerHTML = tabItems
+          .map((item) => {
+            const active = item.id === browserRegion;
+            return `<button type="button" data-br-reg="${item.id}" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-bold transition ${active ? "bg-violet-600 text-white" : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"}">${escapeAttr(item.label)}</button>`;
+          })
+          .join("");
+        tabs.querySelectorAll("[data-br-reg]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            browserRegion = btn.getAttribute("data-br-reg");
+            renderBrowserModal();
+          });
+        });
+
+        const q = browserSearch.trim().toLowerCase().replace(/^#/, "");
+        const list = CVTemplates.LIST.filter((t) => {
+          if (browserRegion !== "All" && t.region !== browserRegion) return false;
+          if (!q) return true;
+          return [String(t.num), t.name.en, t.name.km, t.country, t.category, t.id, (t.badges || []).join(" ")]
+            .join(" ")
+            .toLowerCase()
+            .includes(q);
+        });
+
+        document.getElementById("browserCountLabel").textContent =
+          `${list.length} / ${CVTemplates.LIST.length} ${CVI18n.t("templatesUnit")}`;
+
+        const grid = document.getElementById("browserGrid");
+        const scrollWrap = document.getElementById("browserScrollWrap");
+        if (browserObserver) browserObserver.disconnect();
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500">${escapeAttr(CVI18n.t("noTemplatesMatch"))}</div>`;
+          return;
+        }
+
+        grid.innerHTML = list
+          .map((t) => {
+            const isCur = t.id === settings.templateId;
+            const numStr = String(t.num).padStart(2, "0");
+            return `
+              <div role="button" tabindex="0" data-pick-tpl="${t.id}" class="cursor-pointer text-left rounded-2xl border ${isCur ? "border-violet-500 ring-2 ring-violet-500/25" : "border-slate-200 dark:border-slate-700 hover:border-violet-400"} overflow-hidden bg-white dark:bg-slate-800/40 transition shadow-sm hover:shadow-md">
+                <div class="px-3 py-1.5 flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800 border-b border-slate-100 dark:border-slate-700">
+                  <span class="text-[10px] font-extrabold text-violet-600 dark:text-violet-300">#${numStr} • ${escapeAttr(t.country)}</span>
+                  <span class="w-3.5 h-3.5 rounded-full border border-white shadow-sm shrink-0" style="background:${t.defaultAccent};"></span>
+                </div>
+                <div class="p-2 bg-slate-200/70 dark:bg-slate-950">
+                  <div class="w-full flex justify-center overflow-hidden rounded bg-white shadow-sm">
+                    <div class="a4-scaler-frame browser-tpl-scaler" data-tpl-id="${t.id}" style="min-height:266px;"></div>
+                  </div>
+                </div>
+                <div class="px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800">
+                  <span class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeAttr(t.name[uiLang] || t.name.en)}</span>
+                  ${isCur ? `<span class="text-[10px] font-bold text-emerald-600 shrink-0">Active</span>` : `<span class="text-[10px] font-bold text-violet-600 shrink-0">${escapeAttr(CVI18n.t("applyTemplate"))}</span>`}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        const frames = grid.querySelectorAll(".browser-tpl-scaler");
+        if (typeof IntersectionObserver === "function") {
+          browserObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  hydrateBrowserFrame(entry.target);
+                  browserObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { root: scrollWrap, rootMargin: "260px 0px" }
+          );
+          frames.forEach((f) => browserObserver.observe(f));
+        } else {
+          frames.forEach(hydrateBrowserFrame);
+        }
+
+        grid.querySelectorAll("[data-pick-tpl]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            switchTemplate(btn.getAttribute("data-pick-tpl"), true);
+            document.getElementById("templateBrowserModal").classList.add("hidden");
+          });
+        });
       }
 
       function populateStaticDropdowns() {
@@ -1332,7 +1532,33 @@
       });
 
       // Toolbar Controls
-      document.getElementById("toolbarTemplateSelect").addEventListener("change", (e) => switchTemplate(e.target.value));
+      document.getElementById("toolbarTemplateSelect").addEventListener("change", (e) => switchTemplate(e.target.value, true));
+      document.getElementById("btnPrevTpl").addEventListener("click", () => stepActiveTemplate(-1));
+      document.getElementById("btnNextTpl").addEventListener("click", () => stepActiveTemplate(1));
+      document.getElementById("btnSignatureAccent").addEventListener("click", () => {
+        settings.accentColor = CVTemplates.getById(settings.templateId).defaultAccent;
+        CVModel.saveSettings(settings);
+        populateToolbar();
+        renderPreview();
+      });
+      document.getElementById("btnBrowseTemplates").addEventListener("click", () => {
+        browserSearch = "";
+        document.getElementById("browserSearchInput").value = "";
+        document.getElementById("templateBrowserModal").classList.remove("hidden");
+        renderBrowserModal();
+      });
+      document.getElementById("btnCloseBrowser").addEventListener("click", () => {
+        document.getElementById("templateBrowserModal").classList.add("hidden");
+      });
+      document.getElementById("templateBrowserModal").addEventListener("click", (e) => {
+        if (e.target.id === "templateBrowserModal") {
+          document.getElementById("templateBrowserModal").classList.add("hidden");
+        }
+      });
+      document.getElementById("browserSearchInput").addEventListener("input", (e) => {
+        browserSearch = e.target.value;
+        renderBrowserModal();
+      });
       document.getElementById("toolbarDocLang").addEventListener("change", (e) => {
         settings.docLang = e.target.value;
         CVModel.saveSettings(settings);
@@ -1433,15 +1659,17 @@
         sheet.style.boxShadow = "none";
         sheet.style.transform = "none";
 
+        const isMultiPage = sheet.scrollHeight > 1128;
         const slug = (cvData.fullName || "cv").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "cv";
         try {
           await window
             .html2pdf()
             .set({
-              margin: 0,
+              margin: isMultiPage ? [8, 0, 8, 0] : 0,
               filename: `${slug}-A4-CV.pdf`,
               image: { type: "jpeg", quality: 0.98 },
               html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+              pagebreak: { mode: ["css", "legacy"], avoid: [".cv-avoid-break", ".exp-item", "tr", ".sec-h"] },
               jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
             })
             .from(sheet)
@@ -1453,6 +1681,20 @@
           btn.disabled = false;
           btn.innerHTML = origHtml;
         }
+      });
+
+      // Density toggle (Normal / Compact)
+      document.getElementById("btnDensityNormal").addEventListener("click", () => {
+        settings.density = "normal";
+        CVModel.saveSettings(settings);
+        populateToolbar();
+        renderPreview();
+      });
+      document.getElementById("btnDensityCompact").addEventListener("click", () => {
+        settings.density = "compact";
+        CVModel.saveSettings(settings);
+        populateToolbar();
+        renderPreview();
       });
 
       // Zoom controls
