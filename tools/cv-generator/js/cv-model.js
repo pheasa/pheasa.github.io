@@ -546,6 +546,49 @@
         }))
       : [];
 
+    // Auto-migrate legacy experience items that only have a free-text `period` (e.g. "3 Years" or "Jan 2024 ↔ Present")
+    if (experience.length > 0) {
+      const now = new Date();
+      let cursorIdx = now.getFullYear() * 12 + now.getMonth() + 1; // exclusive end of current month
+      const monthMap = {
+        jan: "01", feb: "02", mar: "03", apr: "04", may: "05", jun: "06",
+        jul: "07", aug: "08", sep: "09", oct: "10", nov: "11", dec: "12"
+      };
+
+      for (const exp of experience) {
+        const sy = parseInt(exp.startYear, 10);
+        if (Number.isFinite(sy)) {
+          const smRaw = parseInt(exp.startMonth, 10);
+          const sm = Number.isFinite(smRaw) && smRaw >= 1 && smRaw <= 12 ? smRaw : 1;
+          cursorIdx = sy * 12 + (sm - 1);
+          continue;
+        }
+        if (!exp.period) continue;
+
+        const mDate = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+((?:19|20)\d{2})\b/i.exec(exp.period);
+        if (mDate) {
+          exp.startMonth = monthMap[mDate[1].toLowerCase()] || "01";
+          exp.startYear = mDate[2];
+          cursorIdx = parseInt(exp.startYear, 10) * 12 + (parseInt(exp.startMonth, 10) - 1);
+          continue;
+        }
+
+        const mYears = /(\d+)\s*(?:y|yr|yrs|year|years)\b/i.exec(exp.period);
+        const mMonths = /(\d+)\s*(?:m|mo|mos|month|months)\b/i.exec(exp.period);
+        const totalMonths = (mYears ? parseInt(mYears[1], 10) * 12 : 0) + (mMonths ? parseInt(mMonths[1], 10) : 0);
+        if (totalMonths > 0) {
+          cursorIdx -= totalMonths;
+          const y = Math.floor(cursorIdx / 12);
+          const m = (cursorIdx % 12) + 1;
+          if (y >= 1970) {
+            exp.startYear = String(y);
+            exp.startMonth = String(m).padStart(2, "0");
+            exp.period = formatMonthYear(exp.startMonth, exp.startYear, "en");
+          }
+        }
+      }
+    }
+
     const education = Array.isArray(raw.education)
       ? raw.education.map((item) => ({
           id: str(item && item.id) || uid("edu"),
@@ -646,7 +689,19 @@
         saveData(sample);
         return sample;
       }
-      return normalizeData(JSON.parse(raw));
+      const parsed = JSON.parse(raw);
+      const needsMigration =
+        parsed &&
+        Array.isArray(parsed.experience) &&
+        parsed.experience.some((item) => !str(item && item.startYear).trim() && Boolean(str(item && item.period).trim()));
+      const normalized = normalizeData(parsed);
+      if (needsMigration) {
+        const migratedAny = normalized.experience.some((item) => Boolean(item.startYear));
+        if (migratedAny) {
+          saveData(normalized);
+        }
+      }
+      return normalized;
     } catch (_) {
       return getDefaultSampleData();
     }
