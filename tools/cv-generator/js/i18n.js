@@ -131,7 +131,11 @@
       densityCompact: "បង្រួម",
       pageUnit: "ទំព័រ",
       pagesUnit: "ទំព័រ",
-      endOfPage: "ចុងទំព័រ A4 ទី"
+      endOfPage: "ចុងទំព័រ A4 ទី",
+      expStart: "ចាប់ផ្ដើម",
+      expEnd: "បញ្ចប់",
+      expPresent: "បច្ចុប្បន្ន",
+      expAutoSortedHint: "តម្រៀបដោយស្វ័យប្រវត្តិ៖ ថ្មីបំផុត → ចាស់បំផុត"
     },
     en: {
       backToTools: "Back to Tools",
@@ -255,7 +259,11 @@
       densityCompact: "Compact",
       pageUnit: "Page",
       pagesUnit: "Pages",
-      endOfPage: "End of A4 Page"
+      endOfPage: "End of A4 Page",
+      expStart: "Start",
+      expEnd: "End",
+      expPresent: "Present",
+      expAutoSortedHint: "Auto-sorted in preview: Latest → Earliest"
     }
   };
 

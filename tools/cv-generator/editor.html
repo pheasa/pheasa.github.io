@@ -560,22 +560,26 @@
           <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
         </button>
         <div id="secBodyExperience" class="editor-section-body pt-3 space-y-2.5">
-          <div class="flex justify-end">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 rounded-full px-2.5 py-1">
+              <i class="fa-solid fa-arrow-down-wide-short"></i>
+              <span data-i18n="expAutoSortedHint">Auto-sorted in preview: Latest → Earliest</span>
+            </span>
             <button id="btnAddExperience" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm">
               <i class="fa-solid fa-plus"></i>
               <span data-i18n="addRow">Add Row</span>
             </button>
           </div>
           <div class="overflow-x-auto -mx-1 px-1">
-            <table class="editor-table min-w-[680px]">
+            <table class="editor-table min-w-[700px]">
               <thead>
                 <tr>
-                  <th style="width:17%;" data-i18n="colRole">Position / Role</th>
-                  <th style="width:17%;" data-i18n="colCompany">Company</th>
-                  <th style="width:12%;" data-i18n="colPeriod">Duration / Period</th>
-                  <th style="width:14%;" data-i18n="colLocation">Location</th>
+                  <th style="width:16%;" data-i18n="colRole">Position / Role</th>
+                  <th style="width:15%;" data-i18n="colCompany">Company</th>
+                  <th style="width:21%;" data-i18n="colPeriod">Duration / Period</th>
+                  <th style="width:13%;" data-i18n="colLocation">Location</th>
                   <th data-i18n="colHighlights">Responsibilities / Highlights</th>
-                  <th style="width:78px;" data-i18n="colActions">Actions</th>
+                  <th style="width:74px;" data-i18n="colActions">Actions</th>
                 </tr>
               </thead>
               <tbody id="experienceTableBody"></tbody>
@@ -1120,19 +1124,78 @@
         populateStaticDropdowns();
       }
 
+      function buildMonthOptionsHtml(selectedVal) {
+        const uiLang = CVI18n.getLang();
+        return (
+          `<option value="">—</option>` +
+          CVModel.MONTHS.map((m) => {
+            const label = uiLang === "km" ? m.km : m.en;
+            const sel = m.value === selectedVal ? " selected" : "";
+            return `<option value="${m.value}"${sel}>${escapeAttr(label)}</option>`;
+          }).join("")
+        );
+      }
+
+      function buildYearOptionsHtml(selectedVal) {
+        return (
+          `<option value="">—</option>` +
+          CVModel.getYearOptions()
+            .map((y) => {
+              const sel = y === selectedVal ? " selected" : "";
+              return `<option value="${y}"${sel}>${y}</option>`;
+            })
+            .join("")
+        );
+      }
+
+      function getStageMapById() {
+        const docLang = settings.docLang || "en";
+        const stages = CVModel.computeExperienceStages(cvData.experience, docLang);
+        const map = new Map();
+        for (const s of stages) {
+          if (s.exp && s.exp.id) map.set(s.exp.id, s);
+        }
+        return map;
+      }
+
+      function refreshExpSummaryBadges() {
+        const stageMap = getStageMapById();
+        document.querySelectorAll("#experienceTableBody tr[data-exp-idx]").forEach((tr) => {
+          const idx = Number(tr.getAttribute("data-exp-idx"));
+          const exp = cvData.experience[idx];
+          const el = tr.querySelector("[data-exp-summary]");
+          if (!exp || !el) return;
+          const stage = stageMap.get(exp.id);
+          const text = stage && stage.duration ? stage.duration : "—";
+          el.textContent = text;
+        });
+      }
+
       function renderExperienceTable() {
         const tbody = document.getElementById("experienceTableBody");
         if (!cvData.experience.length) {
           tbody.innerHTML = `<tr><td colspan="6" class="text-center text-xs text-slate-400 py-5">${escapeAttr(CVI18n.t("emptyRows"))}</td></tr>`;
           return;
         }
+        const stageMap = getStageMapById();
+
         tbody.innerHTML = cvData.experience
-          .map(
-            (exp, idx) => `
+          .map((exp, idx) => {
+            const stage = stageMap.get(exp.id);
+            const durText = stage && stage.duration ? stage.duration : "—";
+            return `
           <tr data-exp-idx="${idx}">
             <td><input type="text" class="form-input" data-exp-field="role" value="${escapeAttr(exp.role)}" placeholder="Operations Supervisor" /></td>
             <td><input type="text" class="form-input" data-exp-field="company" value="${escapeAttr(exp.company)}" placeholder="Company Name" /></td>
-            <td><input type="text" class="form-input" data-exp-field="period" value="${escapeAttr(exp.period)}" placeholder="2022–2025" /></td>
+            <td>
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-1">
+                  <select class="form-select !py-1 !px-1.5 !text-[11px] !w-[62px]" data-exp-field="startMonth">${buildMonthOptionsHtml(exp.startMonth)}</select>
+                  <select class="form-select !py-1 !px-1.5 !text-[11px] !w-[68px]" data-exp-field="startYear">${buildYearOptionsHtml(exp.startYear)}</select>
+                </div>
+                <div class="inline-block text-[10px] font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 rounded-full px-2 py-0.5 leading-snug" data-exp-summary>${escapeAttr(durText)}</div>
+              </div>
+            </td>
             <td><input type="text" class="form-input" data-exp-field="location" value="${escapeAttr(exp.location)}" placeholder="Pailin" /></td>
             <td><textarea rows="2" class="form-textarea" data-exp-field="highlights" placeholder="One achievement per line...">${escapeAttr(exp.highlights)}</textarea></td>
             <td>
@@ -1142,16 +1205,23 @@
                 <button type="button" data-exp-del title="Delete" class="w-6 h-6 rounded bg-rose-50 dark:bg-rose-950/50 text-rose-600 hover:bg-rose-100 text-[10px]"><i class="fa-solid fa-trash"></i></button>
               </div>
             </td>
-          </tr>`
-          )
+          </tr>`;
+          })
           .join("");
 
         tbody.querySelectorAll("tr[data-exp-idx]").forEach((tr) => {
           const idx = Number(tr.getAttribute("data-exp-idx"));
+
           tr.querySelectorAll("[data-exp-field]").forEach((inp) => {
-            inp.addEventListener("input", () => {
-              const field = inp.getAttribute("data-exp-field");
+            const field = inp.getAttribute("data-exp-field");
+            const evt = inp.tagName === "SELECT" ? "change" : "input";
+            inp.addEventListener(evt, () => {
               cvData.experience[idx][field] = inp.value;
+              if (field === "startMonth" || field === "startYear") {
+                const exp = cvData.experience[idx];
+                exp.period = exp.startYear ? `${(CVModel.MONTHS.find((m) => m.value === (exp.startMonth || "01")) || { en: "Jan" }).en} ${exp.startYear}` : "";
+                refreshExpSummaryBadges();
+              }
               scheduleSave();
               renderPreview();
             });
@@ -1473,7 +1543,21 @@
 
       // Add Row buttons
       document.getElementById("btnAddExperience").addEventListener("click", () => {
-        cvData.experience.push({ id: CVModel.uid("exp"), role: "", company: "", period: "", location: "", highlights: "" });
+        const now = new Date();
+        const nowY = String(now.getFullYear());
+        const nowM = String(now.getMonth() + 1).padStart(2, "0");
+        const mLabel = (CVModel.MONTHS.find((m) => m.value === nowM) || { en: "Dec" }).en;
+        const newExp = {
+          id: CVModel.uid("exp"),
+          role: "",
+          company: "",
+          startMonth: nowM,
+          startYear: nowY,
+          period: `${mLabel} ${nowY}`,
+          location: "",
+          highlights: ""
+        };
+        cvData.experience.unshift(newExp);
         scheduleSave();
         renderExperienceTable();
         renderPreview();
@@ -1562,6 +1646,7 @@
       document.getElementById("toolbarDocLang").addEventListener("change", (e) => {
         settings.docLang = e.target.value;
         CVModel.saveSettings(settings);
+        renderExperienceTable();
         renderPreview();
       });
       document.getElementById("accentCustomInput").addEventListener("input", (e) => {

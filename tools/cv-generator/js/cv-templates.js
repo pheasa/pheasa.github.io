@@ -216,8 +216,13 @@
   }
 
   function renderExperience(ctx, spec, counterRef) {
-    const list = ctx.data.experience;
-    if (!list || !list.length) return "";
+    const rawList = ctx.data.experience;
+    if (!rawList || !rawList.length) return "";
+    const docLang = ctx.settings.docLang || "en";
+    const stages =
+      global.CVModel && typeof global.CVModel.computeExperienceStages === "function"
+        ? global.CVModel.computeExperienceStages(rawList, docLang)
+        : rawList.map((exp, i) => ({ exp, dateLabel: exp.period || "", duration: "", isLatest: i === 0 }));
     const style = spec.expStyle || "timeline";
     const heading = renderSectionTitle(ctx.labels.experience, "fa-solid fa-briefcase", spec, counterRef);
 
@@ -228,17 +233,20 @@
           <table class="cv-data-table is-bordered">
             <thead>
               <tr>
-                <th style="width:16%;">${escapeHtml(ctx.labels.period)}</th>
-                <th style="width:29%;">${escapeHtml(ctx.labels.roleCompany)}</th>
+                <th style="width:18%;">${escapeHtml(ctx.labels.period)}</th>
+                <th style="width:28%;">${escapeHtml(ctx.labels.roleCompany)}</th>
                 <th>${escapeHtml(ctx.labels.highlights)}</th>
               </tr>
             </thead>
             <tbody>
-              ${list
+              ${stages
                 .map(
-                  (exp) => `
+                  ({ exp, dateLabel, duration }) => `
                 <tr class="cv-avoid-break">
-                  <td style="font-weight:700;color:var(--cv-accent-dark);">${escapeHtml(exp.period || "—")}</td>
+                  <td>
+                    <div style="font-weight:700;color:var(--cv-accent-dark);font-size:7.6pt;line-height:1.3;">${escapeHtml(dateLabel || "—")}</div>
+                    ${duration ? `<span class="cv-duration-tag" style="margin-top:3px;">${escapeHtml(duration)}</span>` : ""}
+                  </td>
                   <td>
                     <div style="font-weight:700;color:#0f172a;">${escapeHtml(exp.role)}</div>
                     <div style="color:#475569;font-size:7.6pt;">${escapeHtml(exp.company)}</div>
@@ -259,12 +267,13 @@
         <section>
           ${heading}
           <div class="exp-date-rail">
-            ${list
+            ${stages
               .map(
-                (exp) => `
+                ({ exp, dateLabel, duration }) => `
               <div class="exp-item cv-avoid-break">
                 <div>
-                  <div class="exp-date-col">${escapeHtml(exp.period || "—")}</div>
+                  <div class="exp-date-col">${escapeHtml(dateLabel || "—")}</div>
+                  ${duration ? `<div style="margin-top:2px;"><span class="cv-duration-tag">${escapeHtml(duration)}</span></div>` : ""}
                   ${exp.location ? `<div class="exp-loc">${escapeHtml(exp.location)}</div>` : ""}
                 </div>
                 <div>
@@ -279,20 +288,54 @@
       `;
     }
 
+    if (style === "timeline") {
+      return `
+        <section>
+          ${heading}
+          <div class="exp-timeline">
+            ${stages
+              .map(
+                ({ exp, dateLabel, duration, isLatest }) => `
+              <div class="exp-item${isLatest ? " is-present" : ""} cv-avoid-break">
+                <span class="exp-stage-connector" aria-hidden="true"></span>
+                <div class="exp-stage-date">${escapeHtml(dateLabel || "—")}</div>
+                <div class="exp-stage-body">
+                  <div class="cv-item-head">
+                    <span class="cv-item-title">${escapeHtml(exp.role || "Position")}</span>
+                    ${duration ? `<span class="cv-duration-tag">${escapeHtml(duration)}</span>` : ""}
+                  </div>
+                  <div class="cv-item-sub">${escapeHtml([exp.company, exp.location].filter(Boolean).join(" • "))}</div>
+                  ${renderHighlights(exp.highlights)}
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+
     const wrapClass =
-      style === "cards" ? "exp-cards" : style === "accent-border" ? "exp-accent-border" : style === "clean-list" ? "exp-clean-list" : "exp-timeline";
+      style === "cards" ? "exp-cards" : style === "accent-border" ? "exp-accent-border" : "exp-clean-list";
 
     return `
       <section>
         ${heading}
         <div class="${wrapClass}">
-          ${list
+          ${stages
             .map(
-              (exp) => `
+              ({ exp, dateLabel, duration }) => `
             <div class="exp-item cv-avoid-break">
               <div class="cv-item-head">
                 <span class="cv-item-title">${escapeHtml(exp.role || "Position")}</span>
-                ${exp.period ? `<span class="cv-period-badge">${escapeHtml(exp.period)}</span>` : ""}
+                ${
+                  dateLabel || duration
+                    ? `<span class="cv-stage-dates">
+                        ${dateLabel ? `<span class="cv-period-badge">${escapeHtml(dateLabel)}</span>` : ""}
+                        ${duration ? `<span class="cv-duration-tag">${escapeHtml(duration)}</span>` : ""}
+                      </span>`
+                    : ""
+                }
               </div>
               <div class="cv-item-sub">${escapeHtml([exp.company, exp.location].filter(Boolean).join(" • "))}</div>
               ${renderHighlights(exp.highlights)}

@@ -121,6 +121,202 @@
     "Fitness"
   ];
 
+  const MONTHS = [
+    { value: "01", en: "Jan", km: "មករា" },
+    { value: "02", en: "Feb", km: "កុម្ភៈ" },
+    { value: "03", en: "Mar", km: "មីនា" },
+    { value: "04", en: "Apr", km: "មេសា" },
+    { value: "05", en: "May", km: "ឧសភា" },
+    { value: "06", en: "Jun", km: "មិថុនា" },
+    { value: "07", en: "Jul", km: "កក្កដា" },
+    { value: "08", en: "Aug", km: "សីហា" },
+    { value: "09", en: "Sep", km: "កញ្ញា" },
+    { value: "10", en: "Oct", km: "តុលា" },
+    { value: "11", en: "Nov", km: "វិច្ឆិកា" },
+    { value: "12", en: "Dec", km: "ធ្នូ" }
+  ];
+
+  function getYearOptions() {
+    const maxYear = new Date().getFullYear() + 1;
+    const years = [];
+    for (let y = maxYear; y >= 1970; y--) {
+      years.push(String(y));
+    }
+    return years;
+  }
+
+  function formatMonthYear(monthVal, yearVal, docLang) {
+    const y = str(yearVal).trim();
+    if (!y) return "";
+    const mStr = str(monthVal).trim();
+    if (!mStr) return y;
+    const mObj = MONTHS.find((m) => m.value === mStr);
+    if (!mObj) return y;
+    if (docLang === "km") return `${mObj.km} ${y}`;
+    if (docLang === "bi") return `${mObj.en} ${y} / ${mObj.km}`;
+    return `${mObj.en} ${y}`;
+  }
+
+  function formatExperienceRange(exp, docLang) {
+    if (!exp || typeof exp !== "object") return "";
+    const startYear = str(exp.startYear).trim();
+    if (!startYear) {
+      return str(exp.period).trim();
+    }
+    const startText = formatMonthYear(exp.startMonth, startYear, docLang);
+    let endText = "";
+    if (exp.isPresent) {
+      if (docLang === "km") endText = "បច្ចុប្បន្ន";
+      else if (docLang === "bi") endText = "Present / បច្ចុប្បន្ន";
+      else endText = "Present";
+    } else if (str(exp.endYear).trim()) {
+      endText = formatMonthYear(exp.endMonth, exp.endYear, docLang);
+    }
+    if (startText && endText) return `${startText} ↔ ${endText}`;
+    return startText || endText || str(exp.period).trim();
+  }
+
+  function formatExperienceDuration(exp, docLang) {
+    if (!exp || typeof exp !== "object") return "";
+    const sy = parseInt(str(exp.startYear), 10);
+    if (!Number.isFinite(sy)) return "";
+    const smRaw = parseInt(str(exp.startMonth), 10);
+    const sm = Number.isFinite(smRaw) && smRaw >= 1 && smRaw <= 12 ? smRaw : 1;
+
+    let ey;
+    let em;
+    if (exp.isPresent) {
+      const now = new Date();
+      ey = now.getFullYear();
+      em = now.getMonth() + 1;
+    } else {
+      ey = parseInt(str(exp.endYear), 10);
+      if (!Number.isFinite(ey)) return "";
+      const emRaw = parseInt(str(exp.endMonth), 10);
+      em = Number.isFinite(emRaw) && emRaw >= 1 && emRaw <= 12 ? emRaw : 12;
+    }
+
+    const totalMonths = (ey - sy) * 12 + (em - sm) + 1;
+    if (totalMonths <= 0) return "";
+
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+
+    if (docLang === "km") {
+      const parts = [];
+      if (years > 0) parts.push(`${years} ឆ្នាំ`);
+      if (months > 0) parts.push(`${months} ខែ`);
+      return parts.join(" ");
+    }
+
+    const partsEn = [];
+    if (years > 0) partsEn.push(`${years} ${years === 1 ? "Year" : "Years"}`);
+    if (months > 0) partsEn.push(`${months} ${months === 1 ? "Month" : "Months"}`);
+    const enText = partsEn.join(" ");
+
+    if (docLang === "bi") {
+      const partsKm = [];
+      if (years > 0) partsKm.push(`${years} ឆ្នាំ`);
+      if (months > 0) partsKm.push(`${months} ខែ`);
+      return `${enText} / ${partsKm.join(" ")}`;
+    }
+    return enText;
+  }
+
+  function formatDurationMonths(totalMonths, docLang) {
+    if (!Number.isFinite(totalMonths) || totalMonths <= 0) return "";
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+
+    if (docLang === "km") {
+      const parts = [];
+      if (years > 0) parts.push(`${years} ឆ្នាំ`);
+      if (months > 0) parts.push(`${months} ខែ`);
+      return parts.join(" ");
+    }
+
+    const partsEn = [];
+    if (years > 0) partsEn.push(`${years} ${years === 1 ? "Year" : "Years"}`);
+    if (months > 0) partsEn.push(`${months} ${months === 1 ? "Month" : "Months"}`);
+    const enText = partsEn.join(" ");
+
+    if (docLang === "bi") {
+      const partsKm = [];
+      if (years > 0) partsKm.push(`${years} ឆ្នាំ`);
+      if (months > 0) partsKm.push(`${months} ខែ`);
+      return `${enText} / ${partsKm.join(" ")}`;
+    }
+    return enText;
+  }
+
+  function sortExperiencesForDisplay(list) {
+    if (!Array.isArray(list)) return [];
+    const getStartScore = (exp) => {
+      const sy = parseInt(str(exp && exp.startYear), 10);
+      if (!Number.isFinite(sy)) return -1;
+      const smRaw = parseInt(str(exp && exp.startMonth), 10);
+      const sm = Number.isFinite(smRaw) && smRaw >= 1 && smRaw <= 12 ? smRaw : 1;
+      return sy * 12 + sm;
+    };
+
+    return list
+      .map((item, idx) => ({ item, idx, score: getStartScore(item) }))
+      .sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.idx - b.idx;
+      })
+      .map((entry) => entry.item);
+  }
+
+  /**
+   * Computes sorted Experience Stage entries with:
+   * - dateLabel: single 3-letter Month + Year (e.g. "Jan 2024")
+   * - duration: auto-calculated from this row's date to the next newer row (or today for the topmost row)
+   * - isLatest: true for the topmost/newest stage
+   */
+  function computeExperienceStages(list, docLang) {
+    const sorted = sortExperiencesForDisplay(list);
+    const now = new Date();
+    const nowY = now.getFullYear();
+    const nowM = now.getMonth() + 1;
+
+    return sorted.map((exp, i) => {
+      const sy = parseInt(str(exp && exp.startYear), 10);
+      const hasStart = Number.isFinite(sy);
+      const smRaw = parseInt(str(exp && exp.startMonth), 10);
+      const sm = Number.isFinite(smRaw) && smRaw >= 1 && smRaw <= 12 ? smRaw : 1;
+
+      const dateLabel = hasStart
+        ? formatMonthYear(exp.startMonth || "01", String(sy), docLang)
+        : str(exp && exp.period).trim();
+
+      let duration = "";
+      if (hasStart) {
+        let totalMonths = 0;
+        if (i === 0) {
+          totalMonths = (nowY - sy) * 12 + (nowM - sm) + 1;
+        } else {
+          const next = sorted[i - 1];
+          const ny = parseInt(str(next && next.startYear), 10);
+          const nmRaw = parseInt(str(next && next.startMonth), 10);
+          const nm = Number.isFinite(nmRaw) && nmRaw >= 1 && nmRaw <= 12 ? nmRaw : 1;
+          if (Number.isFinite(ny)) {
+            const diff = (ny - sy) * 12 + (nm - sm);
+            totalMonths = diff === 0 ? 1 : diff;
+          }
+        }
+        duration = formatDurationMonths(totalMonths, docLang);
+      }
+
+      return {
+        exp,
+        dateLabel,
+        duration,
+        isLatest: i === 0
+      };
+    });
+  }
+
   const ACCENT_PRESETS = [
     { name: "Royal Blue", hex: "#2563eb" },
     { name: "Deep Teal", hex: "#0f766e" },
@@ -182,7 +378,9 @@
           id: "exp-1",
           role: "Operations Supervisor",
           company: "Diamond Crown & Hotel",
-          period: "3 Years",
+          startMonth: "01",
+          startYear: "2024",
+          period: "Jan 2024",
           location: "Pailin, Cambodia",
           highlights:
             "Supervised daily floor operations and coordinated shift schedules to ensure consistent service standards.\nManaged guest inquiries professionally, resolving issues quickly to strengthen satisfaction and retention.\nCollaborated with management and front-line staff to support promotional activities and smooth venue operations."
@@ -191,7 +389,9 @@
           id: "exp-2",
           role: "CCTV Surveillance Operator",
           company: "The God of Wealth Casino",
-          period: "2 Years",
+          startMonth: "01",
+          startYear: "2022",
+          period: "Jan 2022",
           location: "Pailin, Cambodia",
           highlights:
             "Monitored multi-camera security feeds in real time to maintain venue safety and operational compliance.\nDocumented incidents accurately and delivered timely escalation reports to supervisors.\nWorked closely with security and hospitality teams with high attention to detail and confidentiality."
@@ -335,6 +535,11 @@
           id: str(item && item.id) || uid("exp"),
           role: str(item && item.role),
           company: str(item && item.company),
+          startMonth: str(item && item.startMonth),
+          startYear: str(item && item.startYear),
+          endMonth: str(item && item.endMonth),
+          endYear: str(item && item.endYear),
+          isPresent: Boolean(item && item.isPresent),
           period: str(item && item.period),
           location: str(item && item.location),
           highlights: str(item && item.highlights)
@@ -601,7 +806,14 @@
     MARITAL_STATUSES,
     NATIONALITIES,
     INTEREST_PRESETS,
+    MONTHS,
     ACCENT_PRESETS,
+    getYearOptions,
+    formatExperienceRange,
+    formatExperienceDuration,
+    formatDurationMonths,
+    computeExperienceStages,
+    sortExperiencesForDisplay,
     uid,
     getDefaultSettings,
     getDefaultSampleData,
