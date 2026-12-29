@@ -146,7 +146,7 @@
         <div class="mt-6 flex flex-wrap items-center gap-2.5">
           <a
             id="btnContinueEditing"
-            href="./editor.html?template=modern-sidebar"
+            href="./editor?template=modern-sidebar"
             class="inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-xl font-bold hover:bg-slate-100 transition shadow-sm text-sm"
           >
             <i class="fa-solid fa-pen-to-square text-violet-600"></i>
@@ -262,7 +262,7 @@
           </button>
           <a
             id="modalUseBtn"
-            href="./editor.html"
+            href="./editor"
             class="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-xl font-bold text-sm transition"
           >
             <i class="fa-solid fa-pen-to-square"></i>
@@ -322,7 +322,7 @@
         const settings = CVModel.loadSettings();
         const nameEl = document.getElementById("activeProfileName");
         nameEl.textContent = data.fullName || "Untitled CV";
-        document.getElementById("btnContinueEditing").href = `./editor.html?template=${encodeURIComponent(settings.templateId || "modern-sidebar")}`;
+        document.getElementById("btnContinueEditing").href = `./editor?template=${encodeURIComponent(settings.templateId || "modern-sidebar")}`;
       }
 
       function renderEngineFilter() {
@@ -506,7 +506,7 @@
 
                   <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
                     <a
-                      href="./editor.html?template=${encodeURIComponent(tpl.id)}&accent=default"
+                      href="./editor?template=${encodeURIComponent(tpl.id)}&accent=default"
                       class="flex-1 inline-flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition shadow-sm"
                     >
                       <i class="fa-solid fa-pen-to-square"></i>
@@ -544,7 +544,7 @@
         document.getElementById("modalTplNum").textContent = `#${String(tpl.num).padStart(2, "0")} / ${CVTemplates.LIST.length}`;
         document.getElementById("modalTplName").textContent = tpl.name[uiLang] || tpl.name.en;
         document.getElementById("modalTplMeta").textContent = `${tpl.country} • ${tpl.category} • A4 (210 × 297 mm)`;
-        document.getElementById("modalUseBtn").href = `./editor.html?template=${encodeURIComponent(tpl.id)}&accent=default`;
+        document.getElementById("modalUseBtn").href = `./editor?template=${encodeURIComponent(tpl.id)}&accent=default`;
 
         const frame = document.getElementById("modalScalerFrame");
         frame.innerHTML = CVTemplates.render(tpl.id, data, baseSettings, {
