@@ -398,6 +398,10 @@
                   <span data-i18n="showPhoto">Show Photo / Monogram</span>
                 </label>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
+                  <input id="toggleCirclePhoto" type="checkbox" class="accent-violet-600 rounded" />
+                  <span data-i18n="circlePhoto">Circle Frame</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
                   <input id="toggleShowMetrics" type="checkbox" class="accent-violet-600 rounded" />
                   <span data-i18n="showBodyMetrics">Show Height / Weight</span>
                 </label>
@@ -880,6 +884,9 @@
 
       function updatePhotoThumb() {
         const thumb = document.getElementById("editorPhotoThumb");
+        const isCircle = Boolean(settings.circlePhoto);
+        thumb.classList.toggle("rounded-full", isCircle);
+        thumb.classList.toggle("rounded-xl", !isCircle);
         if (cvData.photoDataUrl) {
           thumb.innerHTML = `<img src="${cvData.photoDataUrl}" alt="Profile" class="w-full h-full object-cover" />`;
         } else {
@@ -1124,6 +1131,7 @@
         document.getElementById("addrStreet").value = (cvData.address && cvData.address.streetDetail) || "";
 
         document.getElementById("toggleShowPhoto").checked = settings.showPhoto !== false;
+        document.getElementById("toggleCirclePhoto").checked = Boolean(settings.circlePhoto);
         document.getElementById("toggleShowMetrics").checked = settings.showBodyMetrics !== false;
         document.getElementById("toggleShowRefs").checked = Boolean(settings.showReferences);
 
@@ -1533,6 +1541,11 @@
       });
       document.getElementById("toggleShowPhoto").addEventListener("change", (e) => {
         settings.showPhoto = e.target.checked;
+        CVModel.saveSettings(settings);
+        renderPreview();
+      });
+      document.getElementById("toggleCirclePhoto").addEventListener("change", (e) => {
+        settings.circlePhoto = e.target.checked;
         CVModel.saveSettings(settings);
         renderPreview();
       });

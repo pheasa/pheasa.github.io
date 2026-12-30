@@ -132,7 +132,13 @@
 
   function renderAvatar(ctx, spec, onDark) {
     if (!ctx.settings.showPhoto) return "";
-    const shapeCls = `av-${spec.avatarShape || "rounded"}`;
+    const rawShape = spec.avatarShape || "rounded";
+    const resolvedShape = ctx.settings.circlePhoto
+      ? "circle"
+      : rawShape === "circle"
+      ? "rounded"
+      : rawShape;
+    const shapeCls = `av-${resolvedShape}`;
     const darkCls = onDark ? " on-dark" : "";
     const photo = safePhotoUrl(ctx.data.photoDataUrl);
     if (photo) {
@@ -161,8 +167,9 @@
     const cls = `hdr-${style === "awesome-split" || style === "monogram-crest" || style === "diagonal" ? (style === "monogram-crest" ? "centered" : "split") : style}`;
     const darkCls = onDark ? " on-dark" : "";
 
+    const hasUploadedPhoto = Boolean(ctx.settings.showPhoto && safePhotoUrl(ctx.data.photoDataUrl));
     const crestHtml =
-      style === "monogram-crest"
+      style === "monogram-crest" && !hasUploadedPhoto
         ? `<div class="cv-monogram-crest${darkCls}">${escapeHtml(getInitials(ctx.data.fullName))}</div>`
         : "";
 
@@ -185,7 +192,8 @@
     `;
 
     if (style === "centered" || style === "monogram-crest") {
-      return `<header class="${cls}">${style === "monogram-crest" ? "" : avatarHtml ? `<div style="margin-bottom:7px;">${avatarHtml}</div>` : ""}${textBlock}</header>`;
+      const showTopAvatar = style !== "monogram-crest" || hasUploadedPhoto;
+      return `<header class="${cls}">${showTopAvatar && avatarHtml ? `<div style="margin-bottom:7px;">${avatarHtml}</div>` : ""}${textBlock}</header>`;
     }
     if (style === "left") {
       return `<header class="${cls}">${avatarHtml}${textBlock}</header>`;
