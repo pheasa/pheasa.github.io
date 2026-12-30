@@ -511,8 +511,8 @@
 .exp-timeline .exp-stage-connector {
   position: absolute;
   left: -12.5px;
-  top: 20px;
-  bottom: -7px;
+  top: 18px;
+  bottom: -11px;
   width: 2px;
   background: var(--cv-accent);
   opacity: 0.72;
@@ -522,7 +522,7 @@
 .exp-timeline .exp-stage-connector::before {
   content: "";
   position: absolute;
-  top: -1px;
+  top: -2px;
   left: 50%;
   transform: translateX(-50%);
   width: 0;
@@ -530,18 +530,6 @@
   border-left: 3.5px solid transparent;
   border-right: 3.5px solid transparent;
   border-bottom: 5px solid var(--cv-accent);
-}
-.exp-timeline .exp-stage-connector::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 3.5px solid transparent;
-  border-right: 3.5px solid transparent;
-  border-top: 5px solid var(--cv-accent);
 }
 .exp-timeline .exp-item:last-child .exp-stage-connector {
   display: none;
@@ -1076,7 +1064,7 @@
 .a4-sheet.is-compact .exp-accent-border,
 .a4-sheet.is-compact .exp-clean-list,
 .a4-sheet.is-compact .exp-date-rail { gap: 5px; }
-.a4-sheet.is-compact .exp-timeline .exp-stage-connector { top: 18px; bottom: -4px; }
+.a4-sheet.is-compact .exp-timeline .exp-stage-connector { top: 17px; bottom: -7px; }
 .a4-sheet.is-compact .exp-timeline .exp-item { grid-template-columns: 52px 1fr; gap: 8px; }
 .a4-sheet.is-compact .exp-timeline .exp-stage-date { font-size: 7pt; }
 .a4-sheet.is-compact .exp-cards .exp-item { padding: 5px 8px; }
