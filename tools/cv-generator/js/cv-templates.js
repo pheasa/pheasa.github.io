@@ -20,6 +20,8 @@
     "tr",
     ".sec-h",
     ".sb-sec-title",
+    ".exp-now-marker",
+    ".exp-stage-date",
     ".cv-item-head",
     ".cv-item-sub",
     ".sb-contact-item",
@@ -361,14 +363,18 @@
     }
 
     if (style === "timeline") {
+      const nowLabel = ctx.labels.nowadays || "Nowadays";
       return `
         <section>
           ${heading}
           <div class="exp-timeline">
+            <div class="exp-now-marker">
+              <span class="exp-stage-date">${escapeHtml(nowLabel)}</span>
+            </div>
             ${stages
               .map(
-                ({ exp, dateLabel, duration, isLatest }) => `
-              <div class="exp-item${isLatest ? " is-present" : ""} cv-avoid-break">
+                ({ exp, dateLabel, duration }) => `
+              <div class="exp-item cv-avoid-break">
                 <span class="exp-stage-connector" aria-hidden="true"></span>
                 <div class="exp-stage-date">${escapeHtml(dateLabel || "—")}</div>
                 <div class="exp-stage-body">

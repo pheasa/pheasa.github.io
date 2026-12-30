@@ -301,7 +301,8 @@
       roleCompany: "Role & Organization",
       highlights: "Key Highlights",
       degreeSchool: "Qualification & Institution",
-      applyingFor: "Target Role"
+      applyingFor: "Target Role",
+      nowadays: "Nowadays"
     },
     km: {
       summary: "សង្ខេបវិជ្ជាជីវៈ",
@@ -334,7 +335,8 @@
       roleCompany: "តំណែង និងស្ថាប័ន",
       highlights: "ភារកិច្ច និងសមិទ្ធផល",
       degreeSchool: "កម្រិតសិក្សា និងគ្រឹះស្ថាន",
-      applyingFor: "តំណែងដាក់ពាក្យ"
+      applyingFor: "តំណែងដាក់ពាក្យ",
+      nowadays: "បច្ចុប្បន្ន"
     },
     bi: {
       summary: "Profile Summary / សង្ខេបវិជ្ជាជីវៈ",
@@ -367,7 +369,8 @@
       roleCompany: "Role & Company / តំណែង និងក្រុមហ៊ុន",
       highlights: "Highlights / សមិទ្ធផល",
       degreeSchool: "Qualification / ការសិក្សា",
-      applyingFor: "Target Role / តំណែង"
+      applyingFor: "Target Role / តំណែង",
+      nowadays: "Nowadays / បច្ចុប្បន្ន"
     }
   };
 

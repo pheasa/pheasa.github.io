@@ -1943,8 +1943,8 @@
               .map((el) => {
                 const r = el.getBoundingClientRect();
                 let bottom = r.bottom - baseTop;
-                // Keep section/table headings paired with their first item (no orphan headings at page bottom)
-                if (el.matches(".sec-h, .sb-sec-title, thead")) {
+                // Keep section/table headings and timeline top marker paired with their first item
+                if (el.matches(".sec-h, .sb-sec-title, thead, .exp-now-marker")) {
                   const sec = el.closest("section, div, table");
                   if (sec) {
                     const secRect = sec.getBoundingClientRect();
