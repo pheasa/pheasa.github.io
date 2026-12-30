@@ -48,6 +48,7 @@
   transform-origin: top left;
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
   -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
 }
 
 .a4-sheet *,
@@ -224,7 +225,7 @@
   display: block;
 }
 .av-rounded { width: 82px; height: 82px; border-radius: 16px; }
-.av-circle { width: 82px; height: 82px; border-radius: 999px; }
+.av-circle { width: 82px; height: 82px; border-radius: 50%; }
 .av-square { width: 80px; height: 80px; border-radius: 4px; }
 .av-portrait-id { width: 72px; height: 92px; border-radius: 5px; }
 .av-hexagon {
@@ -1131,25 +1132,26 @@
 }
 
 /* =========================================================
-   PRINT RULES — Multi-Page Crisp A4 Portrait
+   PRINT RULES — Exact A4 Portrait Parity (Zero Blank Pages)
    ========================================================= */
 @page {
   size: A4 portrait;
-  margin: 12mm 0;
-}
-
-@page :first {
-  margin-top: 0;
+  margin: 0;
 }
 
 @media print {
   html,
   body {
     background: #ffffff !important;
+    color: #0f172a !important;
     margin: 0 !important;
     padding: 0 !important;
     width: 210mm !important;
+    min-height: 0 !important;
     height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .no-print,
@@ -1158,22 +1160,36 @@
     display: none !important;
   }
 
+  #editorWorkspace,
+  body > main,
+  #previewPanel,
+  #previewStage,
   .print-root {
     display: block !important;
     position: static !important;
     width: 210mm !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
     background: #ffffff !important;
     border: none !important;
+    box-shadow: none !important;
   }
 
   .a4-scaler-frame {
+    display: block !important;
+    position: static !important;
     width: 210mm !important;
+    min-height: 0 !important;
     height: auto !important;
+    max-height: none !important;
     transform: none !important;
     margin: 0 !important;
+    padding: 0 !important;
     overflow: visible !important;
     box-shadow: none !important;
   }
@@ -1182,10 +1198,38 @@
     transform: none !important;
     box-shadow: none !important;
     border-radius: 0 !important;
+    margin: 0 !important;
     width: 210mm !important;
-    min-height: 297mm !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  /* Single-page lock: 296.8mm avoids 0.5px subpixel overflow onto a blank 2nd page */
+  .a4-scaler-frame[data-page-count="1"],
+  .a4-sheet.is-single-page {
+    height: 296.8mm !important;
+    min-height: 296.8mm !important;
+    max-height: 296.8mm !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .a4-sheet.is-single-page > [class^="eng-"] {
+    height: 296.8mm !important;
+    min-height: 296.8mm !important;
+    max-height: 296.8mm !important;
+  }
+
+  /* Multi-page flow: fill up to exact N pages without forcing an extra blank page */
+  .a4-sheet.is-multi-page,
+  .a4-sheet.is-multi-page > [class^="eng-"] {
+    min-height: var(--cv-print-min-h, 0) !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 
   thead { display: table-header-group; }

@@ -805,29 +805,51 @@
   }
 
   function compressPhotoFile(file, maxSize) {
-    const limit = maxSize || 360;
+    const targetShortSide = maxSize || 720;
+    const maxLongSide = targetShortSide * 2;
     return new Promise((resolve, reject) => {
       if (!file || !file.type || !file.type.startsWith("image/")) {
         reject(new Error("Please select an image file."));
         return;
       }
+      const keepPng = file.type === "image/png";
       const reader = new FileReader();
       reader.onerror = () => reject(new Error("Failed to read image."));
       reader.onload = () => {
         const img = new Image();
         img.onerror = () => reject(new Error("Invalid image data."));
         img.onload = () => {
-          const scale = Math.min(1, limit / Math.max(img.width, img.height));
+          const shortSide = Math.max(1, Math.min(img.width, img.height));
+          const longSide = Math.max(1, Math.max(img.width, img.height));
+          const scale = Math.min(1, targetShortSide / shortSide, maxLongSide / longSide);
           const w = Math.max(1, Math.round(img.width * scale));
           const h = Math.max(1, Math.round(img.height * scale));
+
+          // Preserve original file untouched when no downscaling is needed and size is already compact
+          if (scale === 1 && file.size <= 450 * 1024 && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(String(reader.result || ""))) {
+            resolve(String(reader.result));
+            return;
+          }
+
           const canvas = document.createElement("canvas");
           canvas.width = w;
           canvas.height = h;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          if (!keepPng) {
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+          }
           ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", 0.85));
+          if (keepPng) {
+            const pngUrl = canvas.toDataURL("image/png");
+            if (pngUrl.length <= 900 * 1024) {
+              resolve(pngUrl);
+              return;
+            }
+          }
+          resolve(canvas.toDataURL("image/jpeg", 0.92));
         };
         img.src = reader.result;
       };

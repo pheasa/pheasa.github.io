@@ -200,6 +200,12 @@
       padding: 0.38rem 0.5rem;
       border-radius: 0.5rem;
     }
+    /* Prevent html2pdf overlay container auto-centering offset on wide screens */
+    .html2pdf__container {
+      left: 0 !important;
+      right: auto !important;
+      margin: 0 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
@@ -354,10 +360,10 @@
   </header>
 
   <!-- Main Split-Screen Workspace -->
-  <main class="grid grid-cols-1 lg:grid-cols-[minmax(440px,49%)_1fr] min-h-[calc(100vh-64px)]">
+  <main id="editorWorkspace" class="grid grid-cols-1 lg:grid-cols-[minmax(440px,49%)_1fr] min-h-[calc(100vh-64px)]">
 
     <!-- LEFT: Editor Form Panel (hidden on print) -->
-    <section id="editorPanel" class="no-print p-3 sm:p-5 space-y-3.5 overflow-y-auto lg:max-h-[calc(100vh-var(--hdr-h,64px))] border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950">
+    <section id="editorPanel" class="no-print lg:block p-3 sm:p-5 space-y-3.5 overflow-y-auto lg:max-h-[calc(100vh-var(--hdr-h,64px))] border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950">
 
       <!-- 1. Personal Info & Contact -->
       <div class="editor-section">
@@ -1512,7 +1518,7 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         try {
-          cvData.photoDataUrl = await CVModel.compressPhotoFile(file, 360);
+          cvData.photoDataUrl = await CVModel.compressPhotoFile(file, 720);
           scheduleSave();
           renderPreview();
         } catch (_) {
@@ -1714,15 +1720,153 @@
         showToast(CVI18n.t("toastCleared"));
       });
 
+      // Sync exact unscaled A4 page count right before/after browser print (Cmd+P or button)
+      function prepareForPrint() {
+        const frame = document.getElementById("liveScalerFrame");
+        const sheet = frame && frame.querySelector(".a4-sheet");
+        if (!frame || !sheet) return;
+        sheet.style.transform = "none";
+        sheet.querySelectorAll(".cv-page-fold").forEach((el) => el.remove());
+        const metrics = CVTemplates.measureSheetPages(sheet);
+        const pages = metrics.pageCount;
+        frame.dataset.pageCount = String(pages);
+        sheet.classList.toggle("is-single-page", pages === 1);
+        sheet.classList.toggle("is-multi-page", pages > 1);
+        sheet.style.setProperty("--cv-print-min-h", `${(pages * 296.7).toFixed(1)}mm`);
+        frame.style.width = "";
+        frame.style.height = "";
+      }
+
+      window.addEventListener("beforeprint", prepareForPrint);
+      window.addEventListener("afterprint", () => {
+        requestAnimationFrame(scaleLivePreview);
+      });
+
       // Print & Direct PDF Download
       document.getElementById("btnPrintPdf").addEventListener("click", () => {
         CVModel.saveData(cvData);
+        prepareForPrint();
         window.print();
       });
+
+      function clipRoundedRect(ctx, w, h, r) {
+        const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(radius, 0);
+        ctx.arcTo(w, 0, w, h, radius);
+        ctx.arcTo(w, h, 0, h, radius);
+        ctx.arcTo(0, h, 0, 0, radius);
+        ctx.arcTo(0, 0, w, 0, radius);
+        ctx.closePath();
+        ctx.clip();
+      }
+
+      // Pre-crop all profile avatars with true `object-fit: cover` (html2canvas ignores CSS object-fit)
+      async function rasterizeProfileAvatars(rootEl) {
+        const avatars = Array.from(rootEl.querySelectorAll(".cv-avatar"));
+        for (const avEl of avatars) {
+          const isHex = avEl.classList.contains("av-hexagon");
+          const img = avEl.querySelector("img");
+          if (!isHex && (!img || !img.complete || img.naturalWidth <= 0)) continue;
+
+          const targetRect = !isHex && img ? img.getBoundingClientRect() : avEl.getBoundingClientRect();
+          const dpr = 4;
+          const w = Math.max(1, Math.round((targetRect.width || 82) * dpr));
+          const h = Math.max(1, Math.round((targetRect.height || 82) * dpr));
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          if (!ctx) continue;
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+
+          const cs = window.getComputedStyle(avEl);
+          if (isHex) {
+            const pts = [
+              [0.25, 0.05],
+              [0.75, 0.05],
+              [0.97, 0.5],
+              [0.75, 0.95],
+              [0.25, 0.95],
+              [0.03, 0.5]
+            ];
+            ctx.beginPath();
+            pts.forEach(([px, py], i) => {
+              if (i === 0) ctx.moveTo(px * w, py * h);
+              else ctx.lineTo(px * w, py * h);
+            });
+            ctx.closePath();
+            ctx.clip();
+            ctx.fillStyle = cs.backgroundColor || "#eff6ff";
+            ctx.fillRect(0, 0, w, h);
+          } else if (avEl.classList.contains("av-circle")) {
+            ctx.beginPath();
+            ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+          } else {
+            const outerR = parseFloat(cs.borderTopLeftRadius) || 0;
+            const borderW = parseFloat(cs.borderTopWidth) || 0;
+            const innerR = Math.max(0, (outerR - borderW) * dpr);
+            if (innerR > 0) {
+              clipRoundedRect(ctx, w, h, innerR);
+            }
+          }
+
+          if (img && img.complete && img.naturalWidth > 0) {
+            const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+            const dw = img.naturalWidth * scale;
+            const dh = img.naturalHeight * scale;
+            ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+          } else if (isHex) {
+            const txt = (avEl.textContent || "").trim();
+            ctx.fillStyle = cs.color || "#1d4ed8";
+            ctx.font = `${cs.fontWeight || "800"} ${Math.round(parseFloat(cs.fontSize || "26") * dpr)}px ${cs.fontFamily || "Inter, sans-serif"}`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(txt, w / 2, h / 2);
+          }
+
+          const croppedUrl = c.toDataURL("image/png");
+          if (isHex) {
+            avEl.style.clipPath = "none";
+            avEl.style.background = "transparent";
+            avEl.innerHTML = `<img src="${croppedUrl}" alt="" style="width:100%;height:100%;display:block;" />`;
+          } else if (img) {
+            await new Promise((res) => {
+              img.onload = res;
+              img.onerror = res;
+              img.src = croppedUrl;
+            });
+          }
+        }
+      }
+
+      async function createBlankA4JsPdf() {
+        const JsPdfCtor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (typeof JsPdfCtor === "function") {
+          return new JsPdfCtor({ unit: "mm", format: "a4", orientation: "portrait" });
+        }
+        const dummy = document.createElement("div");
+        dummy.style.width = "4px";
+        dummy.style.height = "4px";
+        const pdf = await window
+          .html2pdf()
+          .set({ margin: 0, pagebreak: { mode: [] }, jsPDF: { unit: "mm", format: "a4", orientation: "portrait" } })
+          .from(dummy)
+          .toPdf()
+          .get("pdf");
+        pdf.addPage("a4", "portrait");
+        pdf.deletePage(1);
+        return pdf;
+      }
 
       document.getElementById("btnDownloadPdf").addEventListener("click", async () => {
         CVModel.saveData(cvData);
         if (typeof window.html2pdf !== "function") {
+          prepareForPrint();
           window.print();
           return;
         }
@@ -1731,38 +1875,228 @@
         btn.disabled = true;
         btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span class="hidden sm:inline">${CVI18n.t("generatingPdf")}</span>`;
 
-        // Render an unscaled off-screen A4 clone for clean PDF capture
+        // Zero-flicker 1:1 unscaled A4 container at (0,0) for exact Preview-matching layout
+        const wrap = document.createElement("div");
+        wrap.id = "cvPdfExportWrap";
+        wrap.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;z-index:-1;";
         const holder = document.createElement("div");
-        holder.style.position = "fixed";
-        holder.style.left = "-99999px";
-        holder.style.top = "0";
-        holder.style.width = "210mm";
-        holder.style.background = "#ffffff";
+        holder.id = "cvPdfExportHolder";
+        holder.style.cssText = "width:210mm;background:#ffffff;margin:0;padding:0;";
         holder.innerHTML = CVTemplates.render(settings.templateId, cvData, settings, { showPageFold: false });
-        document.body.appendChild(holder);
+        wrap.appendChild(holder);
+        document.body.appendChild(wrap);
+
         const sheet = holder.querySelector(".a4-sheet");
         sheet.style.boxShadow = "none";
         sheet.style.transform = "none";
 
-        const isMultiPage = sheet.scrollHeight > 1128;
-        const slug = (cvData.fullName || "cv").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "cv";
         try {
-          await window
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+          const imgs = Array.from(sheet.querySelectorAll("img"));
+          await Promise.all(
+            imgs.map((img) =>
+              img.complete
+                ? Promise.resolve()
+                : new Promise((res) => {
+                    img.onload = res;
+                    img.onerror = res;
+                  })
+            )
+          );
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+          await rasterizeProfileAvatars(sheet);
+
+          const metrics = CVTemplates.measureSheetPages(sheet);
+          const sheetW = metrics.naturalW;
+          const exactA4H = metrics.naturalA4H;
+          const isSinglePage = metrics.pageCount === 1;
+          const surfaceBg = window.getComputedStyle(sheet).backgroundColor || "#ffffff";
+          const isFramed = Boolean(sheet.querySelector(".eng-framed-border"));
+
+          let leafBoundsCss = [];
+          if (isSinglePage) {
+            sheet.style.height = `${exactA4H}px`;
+            sheet.style.minHeight = `${exactA4H}px`;
+            sheet.style.maxHeight = `${exactA4H}px`;
+            sheet.style.overflow = "hidden";
+          } else {
+            sheet.style.minHeight = "0";
+            sheet.style.height = "auto";
+            const baseTop = sheet.getBoundingClientRect().top;
+            leafBoundsCss = Array.from(sheet.querySelectorAll(CVTemplates.LEAF_CONTENT_SELECTOR))
+              .map((el) => {
+                const r = el.getBoundingClientRect();
+                let bottom = r.bottom - baseTop;
+                // Keep section/table headings paired with their first item (no orphan headings at page bottom)
+                if (el.matches(".sec-h, .sb-sec-title, thead")) {
+                  const sec = el.closest("section, div, table");
+                  if (sec) {
+                    const secRect = sec.getBoundingClientRect();
+                    bottom = Math.min(secRect.bottom - baseTop, bottom + 48);
+                  } else {
+                    bottom += 42;
+                  }
+                }
+                return { top: r.top - baseTop, bottom };
+              })
+              .filter((b) => b.bottom > b.top && b.bottom - b.top < exactA4H * 0.45);
+          }
+
+          const captureScale = 2.5;
+          const fullCanvas = await window
             .html2pdf()
             .set({
-              margin: isMultiPage ? [8, 0, 8, 0] : 0,
-              filename: `${slug}-A4-CV.pdf`,
-              image: { type: "jpeg", quality: 0.98 },
-              html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-              pagebreak: { mode: ["css", "legacy"], avoid: [".cv-avoid-break", ".exp-item", "tr", ".sec-h"] },
+              margin: 0,
+              pagebreak: { mode: [] },
+              html2canvas: {
+                scale: captureScale,
+                useCORS: true,
+                backgroundColor: surfaceBg,
+                scrollX: 0,
+                scrollY: 0,
+                onclone: (clonedDoc) => {
+                  // Fix Tailwind Preflight `img { display: block }` baseline shift & lock container to left:0
+                  const fixStyle = clonedDoc.createElement("style");
+                  fixStyle.textContent =
+                    "img { display: inline !important; } .cv-avatar img { display: block !important; } .html2pdf__container { left: 0 !important; right: auto !important; margin: 0 !important; }";
+                  clonedDoc.head.appendChild(fixStyle);
+
+                  // Emulate diagonal banner clip-path for html2canvas
+                  clonedDoc.querySelectorAll(".eng-banner-hero.is-diagonal").forEach((hero) => {
+                    hero.style.clipPath = "none";
+                    const svgNs = "http://www.w3.org/2000/svg";
+                    const svg = clonedDoc.createElementNS(svgNs, "svg");
+                    svg.setAttribute("viewBox", "0 0 100 100");
+                    svg.setAttribute("preserveAspectRatio", "none");
+                    svg.style.cssText =
+                      "position:absolute;left:0;right:0;bottom:-1px;width:100%;height:13%;pointer-events:none;display:block;";
+                    const poly = clonedDoc.createElementNS(svgNs, "polygon");
+                    poly.setAttribute("points", "0,100 100,0 100,100");
+                    poly.setAttribute("fill", surfaceBg);
+                    svg.appendChild(poly);
+                    hero.appendChild(svg);
+                  });
+                }
+              },
               jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
             })
             .from(sheet)
-            .save();
+            .toCanvas()
+            .get("canvas");
+
+          const pdf = await createBlankA4JsPdf();
+          const pageW = fullCanvas.width;
+          const pageH = Math.round(pageW * (297 / 210));
+          const pxScale = pageW / sheetW;
+          const slug =
+            (cvData.fullName || "cv")
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-+|-+$/g, "") || "cv";
+
+          if (isSinglePage) {
+            const pageCanvas = document.createElement("canvas");
+            pageCanvas.width = pageW;
+            pageCanvas.height = pageH;
+            const pCtx = pageCanvas.getContext("2d");
+            pCtx.fillStyle = surfaceBg;
+            pCtx.fillRect(0, 0, pageW, pageH);
+            pCtx.drawImage(fullCanvas, 0, 0, pageW, Math.min(fullCanvas.height, pageH), 0, 0, pageW, Math.min(fullCanvas.height, pageH));
+            pdf.addImage(pageCanvas.toDataURL("image/jpeg", 0.98), "JPEG", 0, 0, 210, 297);
+          } else {
+            const scaledBounds = leafBoundsCss.map((b) => ({
+              top: b.top * pxScale,
+              bottom: b.bottom * pxScale
+            }));
+            const contentEndY = Math.min(
+              fullCanvas.height,
+              Math.ceil(metrics.maxContentBottom * pxScale) + Math.round(6 * pxScale)
+            );
+            const topPadNext = Math.round(10 * (pageW / 210)); // 10mm breathing room on page 2+
+            const minRemainPx = Math.round(4 * pxScale);
+            const bgSampleY = Math.max(0, fullCanvas.height - Math.round(3 * pxScale));
+            let curY = 0;
+            let pageIndex = 0;
+
+            while (curY < contentEndY - minRemainPx) {
+              const topOffset = pageIndex === 0 ? 0 : topPadNext;
+              const availH = pageH - topOffset;
+              let nextY;
+
+              if (contentEndY - curY <= availH + Math.round(2 * pxScale)) {
+                nextY = Math.min(fullCanvas.height, curY + availH);
+              } else {
+                nextY = curY + availH;
+                const minCutY = curY + Math.round(availH * 0.62);
+                let adjusted = true;
+                let guard = 0;
+                while (adjusted && guard < 40) {
+                  adjusted = false;
+                  guard += 1;
+                  for (const b of scaledBounds) {
+                    if (b.top < nextY && b.bottom > nextY) {
+                      const candidate = Math.floor(b.top) - Math.round(2 * pxScale);
+                      if (candidate >= minCutY && candidate < nextY) {
+                        nextY = candidate;
+                        adjusted = true;
+                      }
+                    }
+                  }
+                }
+              }
+
+              const sliceH = Math.min(availH, nextY - curY);
+              if (sliceH <= 0) break;
+
+              const pageCanvas = document.createElement("canvas");
+              pageCanvas.width = pageW;
+              pageCanvas.height = pageH;
+              const pCtx = pageCanvas.getContext("2d");
+              pCtx.fillStyle = surfaceBg;
+              pCtx.fillRect(0, 0, pageW, pageH);
+
+              if (!isFramed) {
+                // Extend sidebar & paper surface background seamlessly across top/bottom margins
+                if (topOffset > 0) {
+                  const topSampleY = Math.min(curY, bgSampleY);
+                  pCtx.drawImage(fullCanvas, 0, topSampleY, pageW, 1, 0, 0, pageW, topOffset);
+                }
+                if (topOffset + sliceH < pageH) {
+                  pCtx.drawImage(
+                    fullCanvas,
+                    0,
+                    bgSampleY,
+                    pageW,
+                    1,
+                    0,
+                    topOffset + sliceH,
+                    pageW,
+                    pageH - (topOffset + sliceH)
+                  );
+                }
+              }
+
+              pCtx.drawImage(fullCanvas, 0, curY, pageW, sliceH, 0, topOffset, pageW, sliceH);
+
+              if (pageIndex > 0) {
+                pdf.addPage("a4", "portrait");
+              }
+              pdf.addImage(pageCanvas.toDataURL("image/jpeg", 0.98), "JPEG", 0, 0, 210, 297);
+
+              curY = nextY;
+              pageIndex += 1;
+            }
+          }
+
+          pdf.save(`${slug}-A4-CV.pdf`);
         } catch (_) {
+          prepareForPrint();
           window.print();
         } finally {
-          holder.remove();
+          wrap.remove();
           btn.disabled = false;
           btn.innerHTML = origHtml;
         }
@@ -1860,6 +2194,11 @@
       CVI18n.applyUiText(CVI18n.getLang());
       initGeoSelects();
       hydrateAll();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          scaleLivePreview();
+        });
+      }
     })();
   </script>
 </body>

@@ -11,6 +11,70 @@
   const REGIONS = Array.isArray(global.CV_TEMPLATE_REGIONS) ? global.CV_TEMPLATE_REGIONS : [];
   const ENGINE_LABELS = Array.isArray(global.CV_ENGINE_LABELS) ? global.CV_ENGINE_LABELS : [];
 
+  const LEAF_CONTENT_SELECTOR = [
+    "h1",
+    "h2",
+    "h3",
+    "p",
+    "li",
+    "tr",
+    ".sec-h",
+    ".sb-sec-title",
+    ".cv-item-head",
+    ".cv-item-sub",
+    ".sb-contact-item",
+    ".sb-meta-row",
+    ".sk-top",
+    ".sk-bar-track",
+    ".sk-grid-card",
+    ".sk-pill",
+    ".cv-chip",
+    ".sb-chip",
+    ".cv-lang-card",
+    ".cv-info-pair",
+    ".cv-meta-grid",
+    ".cv-signature-footer",
+    ".cv-avatar"
+  ].join(",");
+
+  function measureSheetPages(sheet) {
+    if (!sheet) {
+      return { naturalW: A4_PX_WIDTH, naturalA4H: A4_PX_HEIGHT, maxContentBottom: A4_PX_HEIGHT, effectiveH: A4_PX_HEIGHT, pageCount: 1 };
+    }
+    const naturalW = sheet.offsetWidth || A4_PX_WIDTH;
+    const naturalA4H = naturalW * (297 / 210);
+    const sheetRect = sheet.getBoundingClientRect();
+    const currentScale = sheetRect.width > 0 ? sheetRect.width / naturalW : 1;
+
+    let maxContentBottom = 0;
+    const leaves = sheet.querySelectorAll(LEAF_CONTENT_SELECTOR);
+    for (let i = 0; i < leaves.length; i++) {
+      const r = leaves[i].getBoundingClientRect();
+      if (r.height > 0 && r.width > 0) {
+        const bottomUnscaled = (r.bottom - sheetRect.top) / currentScale;
+        if (bottomUnscaled > maxContentBottom) {
+          maxContentBottom = bottomUnscaled;
+        }
+      }
+    }
+
+    const rawScrollH = sheet.scrollHeight;
+    const BOTTOM_SAFE_PX = 6;
+    const effectiveH =
+      maxContentBottom > 0 ? Math.min(rawScrollH, maxContentBottom + BOTTOM_SAFE_PX) : rawScrollH;
+    const isSingle = effectiveH <= Math.ceil(naturalA4H) + 1;
+    const pageCount = isSingle ? 1 : Math.max(2, Math.ceil((effectiveH - 1) / naturalA4H));
+
+    return {
+      naturalW,
+      naturalA4H,
+      maxContentBottom: maxContentBottom || naturalA4H,
+      rawScrollH,
+      effectiveH,
+      pageCount
+    };
+  }
+
   function getById(id) {
     return LIST.find((t) => t.id === id) || LIST[0];
   }
@@ -951,29 +1015,36 @@
     const sheet = frameEl.querySelector(".a4-sheet");
     if (!sheet) return { scale: 1, pageCount: 1, sheetHeight: A4_PX_HEIGHT };
 
+    // Remove previous dynamic fold lines and page badges BEFORE measuring height
+    sheet.querySelectorAll(".cv-page-fold").forEach((el) => el.remove());
+    frameEl.querySelectorAll(".cv-thumb-pages-badge").forEach((el) => el.remove());
+
     const parent = frameEl.parentElement;
-    const availableW = parent ? parent.clientWidth : A4_PX_WIDTH;
+    const metrics = measureSheetPages(sheet);
+    const naturalW = metrics.naturalW;
+    const naturalA4H = metrics.naturalA4H;
+    const availableW = parent ? parent.clientWidth : naturalW;
 
     let scale;
     if (typeof modeOrScale === "number" && modeOrScale > 0) {
       scale = modeOrScale;
     } else {
-      scale = Math.min(1.15, Math.max(0.18, availableW / A4_PX_WIDTH));
+      scale = Math.min(1.15, Math.max(0.18, availableW / naturalW));
     }
 
-    sheet.style.transform = `scale(${scale})`;
-    const sheetHeight = Math.max(sheet.scrollHeight, A4_PX_HEIGHT);
-    const pageCount = Math.max(1, Math.ceil((sheetHeight - 6) / A4_PX_HEIGHT));
+    const pageCount = metrics.pageCount;
+    const sheetHeight = pageCount === 1 ? naturalA4H : Math.max(metrics.rawScrollH, naturalA4H);
+
     frameEl.dataset.pageCount = String(pageCount);
+    sheet.classList.toggle("is-single-page", pageCount === 1);
+    sheet.classList.toggle("is-multi-page", pageCount > 1);
+    sheet.style.setProperty("--cv-print-min-h", `${(pageCount * 296.7).toFixed(1)}mm`);
+    sheet.style.transform = `scale(${scale})`;
 
-    // Clear old dynamic fold lines and page badges
-    sheet.querySelectorAll(".cv-page-fold").forEach((el) => el.remove());
-    frameEl.querySelectorAll(".cv-thumb-pages-badge").forEach((el) => el.remove());
-
-    frameEl.style.width = `${Math.round(A4_PX_WIDTH * scale)}px`;
+    frameEl.style.width = `${Math.round(naturalW * scale)}px`;
 
     if (options && options.clipToFirstPage) {
-      frameEl.style.height = `${Math.round(A4_PX_HEIGHT * scale)}px`;
+      frameEl.style.height = `${Math.round(naturalA4H * scale)}px`;
       if (pageCount > 1) {
         const badge = document.createElement("span");
         badge.className = "cv-thumb-pages-badge";
@@ -1002,9 +1073,11 @@
     LIST,
     REGIONS,
     ENGINE_LABELS,
+    LEAF_CONTENT_SELECTOR,
     getById,
     render,
     scaleA4Frame,
+    measureSheetPages,
     escapeHtml
   };
 })(window);
